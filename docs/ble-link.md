@@ -41,7 +41,8 @@ session (restart after a change), writing sets and the firmware update. What sta
 
 - **Firmware update over Bluetooth and USB: tried on the real module** (see the last sections); until then it has the risk that a
   new firmware that does not start can only be rescued over USB.
-- **No trigger from the transmitter**: tried to think through and dropped as overkill (see "Decision: no trigger from the transmitter").
+- **No trigger from the transmitter**: tried to think through and dropped as overkill (see "Decision: no trigger from the transmitter"); reopened as an
+  idea on 2026-11-28 (`roadmap.md`).
 - **The firmware is one**: Bluetooth is part of `engine_sets`; there is no variant without it (it can be left out with `-DBLE_LINK_ENABLED=0`).
 
 ## Several modules: name and PIN (decided 2026-11-22, built)
@@ -132,6 +133,10 @@ by the beep. The same treatment may help the spoken names of the sets (`name.wav
 Starting Bluetooth from the transmitter (the free stick R3 held, an extra button) is judged overkill and is **dropped**. The way is
 the window of 3 minutes after the power-up of the receiver, with the spoken PIN, the reconnecting within the window and the
 restart after a change (see above). The rejected idea and its reasons: `rejected-ideas.md`.
+
+**Reopened as an idea (2026-11-28):** the project owner wants a setup mode that starts only on request, by a combination of controls on the
+transmitter, instead of Bluetooth after every power-up. Nothing is built; the firmware behaves as described here. The proposal: `roadmap.md`
+("Later").
 
 **Digits of the PIN (2026-11-22, "much better"):** a PIN with five, six, seven and nine (5679) was hard to hear on the small speaker (five
 and nine rhyme, six and seven begin alike). The PIN is now drawn only from the digits 0, 1, 2, 3, 4, 6 and 8 (2401 PINs, enough
