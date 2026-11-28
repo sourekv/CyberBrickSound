@@ -52,7 +52,8 @@ Not started; recorded so the design does not block them.
 - **A setup mode on request, started from the transmitter** (idea, noted 2026-11-25, extended 2026-11-28; not designed, nothing built or measured):
   **one** setup mode for the sound programming over Bluetooth and for learning the controls (next item), entered only on request, by a combination of
   controls on the transmitter. A power-up without it stays quiet: no Bluetooth and no spoken PIN (today both come after every power-up,
-  `ble-link.md`). This reopens the decision of 2026-11-22 against a trigger from the transmitter (`ble-link.md`, `rejected-ideas.md`).
+  `ble-link.md`). A trigger from the transmitter was dropped as overkill on 2026-11-22 and is an open idea again (`ble-link.md`,
+  "Trigger from the transmitter").
   - Proposed combination: the right stick up or down (R3) **and** the right shoulder stick to a side (R1), both at the end stop, held for 3 s.
     In today's CyberBrick configuration neither moves anything on the truck (`controls.md`), no new part is needed, and the long press of K1 is not
     touched. It is tied to the fixed channels R3 and R1, so it does not depend on what has been learned; it must not depend on the ignition or the
@@ -104,8 +105,8 @@ The detail is in the document named at the end of each line.
   file the user chooses, checked and confirmed first. Not by esptool-js: the page's own protocol (`@fwput`, `@fww`, `@fwend`) was simpler and is tried on the
   real module (`ble-link.md`).
 - **Sound sets and firmware update over Bluetooth Low Energy** (2026-11-22): in the one firmware `engine_sets`; a window of 3 minutes after the power-up, a
-  spoken random PIN (digits that are easy to hear), a name of the module, reconnecting, a restart after a change; no trigger from the transmitter (dropped as
-  overkill, `rejected-ideas.md`; reopened as an idea, see "Later") (`ble-link.md`). Why Bluetooth rather than Wi-Fi is in the same document.
+  spoken random PIN (digits that are easy to hear), a name of the module, reconnecting, a restart after a change; no trigger from the transmitter (an open idea
+  again since 2026-11-28, see "Later") (`ble-link.md`). Why Bluetooth rather than Wi-Fi is in the same document.
 - **Sample layers by rpm** (2026-11-22): several loops at different steady speeds, crossfaded; sets without them play as before; the page edits and previews
   them (`layers-design.md`).
 - **Overall volume of the module** (2026-11-22): `@volume`, kept in NVS, a slider on the page (`ble-link.md`, `user-guide.md`).
