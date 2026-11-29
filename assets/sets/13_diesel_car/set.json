@@ -1,0 +1,23 @@
+{
+ "name": "Diesel car",
+ "type": "sample",
+ "rate": [
+  1.0,
+  3.0
+ ],
+ "loaded_rate_scale": 1.0,
+ "loaded_gain": 1.0,
+ "level": 0.85,
+ "stop_s": 1.4,
+ "gearbox": true,
+ "sources": {
+  "name": {
+   "text": "Thirteen. Diesel car."
+  },
+  "start": "render:starter",
+  "horn": "render:horn",
+  "shift": "header:shift_sound",
+  "idle": "assets/samples/diesel_idle_loop.wav",
+  "loaded": "assets/samples/diesel_idle_loop.wav"
+ }
+}

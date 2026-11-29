@@ -23,7 +23,8 @@ other documents describe what exists and link here for what is missing. Ideas th
   Keep an eye on it in the long run; 44.1 kHz would be the fallback.
 - **Lower sockets** (option, open): 3.5 mm female strips with short pins would make the stack about 5 mm lower; try one pair first (`shield-pcb.md`, "lower sockets").
 - **The loaded layer** of the truck sound (`LOADED_GAIN`, `LOADED_RATE_SCALE`): set from measured values, not by ear.
-- **`engine_diesel`** (an earlier variant): never run on hardware.
+- **`engine_diesel`** (an earlier variant): the firmware never ran on hardware; its recording is the default set `13_diesel_car` (`user-sounds.md`).
+- **Release firmware 0.2.1** (reading over Bluetooth; on the module and tried 2026-11-29, not released; `ble-link.md`, `firmware-release.md`).
 - **The Bluetooth window of 90 s:** whether it is enough in use (the quiet start itself is confirmed on the module with 0.2.0, 2026-11-29;
   `ble-link.md`).
 
@@ -96,6 +97,6 @@ The detail is in the document named at the end of each line.
 - **Sample layers by rpm** (2026-11-22): several loops at different steady speeds, crossfaded; sets without them play as before; the page edits and previews
   them (`layers-design.md`).
 - **Overall volume of the module** (2026-11-22): `@volume`, kept in NVS, a slider on the page (`ble-link.md`, `user-guide.md`).
-- **Set numbers without the hard to hear digits 5, 7, 9** (2026-11-22): the default sets are 01, 02, 03, 04, 06, 08 and 10; the page gives only such numbers
+- **Set numbers without the hard to hear digits 5, 7, 9** (2026-11-22): the default sets are 01, 02, 03, 04, 06, 08, 10 and 13; the page gives only such numbers
   (`user-sounds.md`).
 - **Spoken names and the PIN made clearer for the 40 mm speaker** (2026-11-22): `tools/voice_clarify.py`, the same chain in the page (`ble-link.md`).

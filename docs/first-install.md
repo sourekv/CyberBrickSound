@@ -46,13 +46,13 @@ cd firmware
 pio run -e engine_sets -t uploadfs
 ```
 
-`make_default_sets.py` builds the seven default sets (`01_truck` ... `10_v12`, about 2 MB) into `firmware/data/sets`; `uploadfs` writes
+`make_default_sets.py` builds the eight default sets (`01_truck` ... `13_diesel_car`, about 2.5 MB) into `firmware/data/sets`; `uploadfs` writes
 the whole data partition (about 5 MB, 40 seconds) and restarts the module. It overwrites all sets, so do it only on a new module or when
 you want the default sets back.
 
 ## 3. Check that it works
 
-- **The log:** `pio device monitor` (115200) shows at start `cyberbrick_sound engine_sets 0.1.0+<hash>`, `sets: 7 found` and the name of the set that
+- **The log:** `pio device monitor` (115200) shows at start `cyberbrick_sound engine_sets 0.1.0+<hash>`, `sets: 8 found` and the name of the set that
   is chosen. Close the monitor afterwards.
 - **The sound:** the module speaks the number and the name of the set (for example "One. Truck.") and, with the speaker, you hear it. The amplifier is
   powered only from the receiver, so with USB alone you hear **nothing**: connect the servo cable to the receiver's S4 and switch the receiver on

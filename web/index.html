@@ -58,7 +58,7 @@ td.actions { white-space: nowrap; text-align: right; }
 .bar > div { height: 100%; background: var(--accent); width: 0; }
 .progress { height: 24px; background: var(--chip); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; margin-top: 4px; }
 .progress > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
-#secFw .progtext:empty { display: none; }
+#secFw .progtext:empty, #readProgText:empty { display: none; }
 .progtext { margin-top: 12px; font-weight: 600; min-height: 1.4em; }
 #toast { position: fixed; right: 16px; bottom: 16px; max-width: min(420px, calc(100vw - 32px)); padding: 14px 18px; border-radius: 10px; font-weight: 600;
   background: var(--ok); color: var(--accent-ink); box-shadow: 0 6px 24px rgba(0,0,0,.28); opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .25s; pointer-events: none; z-index: 50; }
@@ -133,7 +133,7 @@ details.guide li { margin-bottom: 4px; }
       <li><strong>Test</strong> chooses the set on the module, which says its name and plays a demo of about 25 s
         (starter, engine, gears, horn, stop); no receiver is needed. <strong>Stop</strong> silences it at once. Test
         does not change which set the module starts with.</li>
-      <li><strong>Activate</strong> makes the set the active one: the module starts with it after power-up (the green
+      <li><strong>Activate</strong> makes the set the active one and switches the module to it: the module starts with it after power-up (the green
         "active" mark). The BOOT button on the module steps to the next set and also makes it the active set.</li>
       <li><strong>Copy</strong> is the easy way to a new set: the starter, horn and shift come along and only the engine
         changes. <strong>Edit</strong> changes a set in place. <strong>New empty set</strong> starts from nothing.</li>
@@ -200,12 +200,16 @@ details.guide li { margin-bottom: 4px; }
       <h2 style="margin:0">On the module</h2>
       <div class="row"><button id="btnRefresh" class="small">Refresh</button><button id="btnName" class="small" title="the name of this module (for several modules); kept in the module, shown when connecting over Bluetooth">Module name</button><button id="btnNew" class="small">New empty set</button></div>
     </div>
+    <div id="readProgText" class="progtext"></div>
+    <div class="progress hidden" id="readProg"><div id="readBar"></div></div>
     <div class="tablewrap" style="margin-top:8px">
       <table>
         <thead><tr><th>#</th><th>Name</th><th>Type</th><th>Size</th><th>Folder</th><th></th></tr></thead>
         <tbody id="setRows"></tbody>
       </table>
     </div>
+    <div class="hint hidden" id="markHint" style="margin-top:6px"><span class="ok">&#9679;</span> the set the module has chosen now, for example after Test;
+      after the next power-up it starts with the <span class="defbadge">active</span> one again</div>
     <div class="row" style="margin-top:12px">
       <label for="volRange" style="min-width:5em"><strong>Volume</strong></label>
       <input id="volRange" type="range" min="0" max="100" step="5" style="flex:1;max-width:320px">
@@ -289,7 +293,7 @@ details.guide li { margin-bottom: 4px; }
 <script>
 "use strict";
 const RATE = 22050;
-const PAGE_VERSION = "2026-11-29 e (new title; the PIN is typed into the page; a broken Bluetooth connect is tried again)";   // shown in the log, to tell a cached old page from a new one
+const PAGE_VERSION = "2026-11-29 f (Activate also switches the module to the set, the dot marks only a chosen set that is not the active one; a damaged read of a file is read again; Edit and Copy show their progress at once)";   // shown in the log, to tell a cached old page from a new one
 const CHUNK = 3072;                       // bytes per @w line (4096 base64 characters, set_link.h)
 const SPEAKER_BOX_EQ = [                  // LAB_EQ (firmware/include/engine_lab_data.h): the 30 ml box, 40 mm speaker
   [1.10869112, -2.21738224, 1.10869112, -1.92739111, 0.928925821],
@@ -898,12 +902,14 @@ class Link {
     if (!p) { log("unexpected: " + l.slice(0, 80), "warn"); return; }
     if (l === "@ok" || l.startsWith("@ok ")) { this.pending = null; clearTimeout(p.timer); p.resolve({ data: p.data, ok: l.slice(3).trim() }); }
     else if (l.startsWith("@err")) { this.pending = null; clearTimeout(p.timer); p.reject(new Error(l.slice(5) || "error")); }
-    else p.data.push(l);
+    else { p.data.push(l); p.arm(); if (p.onData) p.onData(l); }     // a long reply: the time counts from its last line
   }
   // Sends one command and waits for its @ok / @err; commands go one after another.
-  cmd(text, timeout = 6000) {
+  cmd(text, timeout = 6000, onData = null) {
     const run = () => new Promise((resolve, reject) => {
-      this.pending = { resolve, reject, data: [], timer: setTimeout(() => { this.pending = null; reject(new Error("no answer to " + text.split(" ")[0])); }, timeout) };
+      const p = this.pending = { resolve, reject, data: [], onData, timer: 0 };
+      p.arm = () => { clearTimeout(p.timer); p.timer = setTimeout(() => { this.pending = null; reject(new Error("no answer to " + text.split(" ")[0])); }, timeout); };
+      p.arm();
       this.t.write(text + "\n").catch((e) => { clearTimeout(this.pending && this.pending.timer); this.pending = null; reject(e); });
     });
     const r = this.queue.then(run, run);
@@ -929,11 +935,26 @@ class Link {
     const r = await this.cmd("@files " + folder);
     return r.data.filter((l) => l.startsWith("@file ")).map((l) => { const p = l.split(" "); return { bytes: +p[1], name: p.slice(2).join(" ") }; });
   }
-  async get(path) {
-    const r = await this.cmd("@get " + path, 20000);
-    const data = concat(r.data.filter((l) => l.startsWith("@d ")).map((l) => b64dec(l.slice(3))));
+  // A file read over Bluetooth can arrive damaged (a piece lost on the way): the size and the CRC show it, and the
+  // file is read again, three times in all.
+  async get(path, progress) {
+    for (let attempt = 1; ; attempt++) {
+      try { return await this.getOnce(path, progress); }
+      catch (e) {
+        if (attempt === 3 || !/damaged in transfer|no answer/.test(e.message)) throw e;
+        log(path + ": " + e.message + "; reading it again", "warn");
+      }
+    }
+  }
+  async getOnce(path, progress) {
+    let got = 0;
+    const count = progress && ((l) => { if (l.startsWith("@d ")) progress(got += Math.floor((l.length - 3) * 3 / 4)); });
+    const r = await this.cmd("@get " + path, 20000, count), damaged = () => new Error(path + ": damaged in transfer");
+    let data;
+    try { data = concat(r.data.filter((l) => l.startsWith("@d ")).map((l) => b64dec(l.slice(3)))); }
+    catch (e) { throw damaged(); }                                     // two lines run into one are not base64
     const [size, crc] = r.ok.split(" ");
-    if (data.length !== +size || crc32(data) !== parseInt(crc, 16) >>> 0) throw new Error(path + ": damaged in transfer");
+    if (data.length !== +size || crc32(data) !== parseInt(crc, 16) >>> 0) throw damaged();
     return data;
   }
   async put(path, bytes, progress) {
@@ -1005,7 +1026,8 @@ async function connect(sim, ble) {
     transport = sim ? new MockTransport() : ble ? new BleTransport() : new SerialTransport();
     await transport.open();
     link = new Link(transport);
-    transport.onClose = () => { if (transport) { log("disconnected", "warn"); disconnected(transport instanceof BleTransport); } };
+    const mine = transport;                                  // a late event of an earlier connection must not end this one
+    mine.onClose = () => { if (transport === mine) { log("disconnected", "warn"); disconnected(mine instanceof BleTransport); } };
     const v = await link.hello();
     log("connected: " + v + (sim ? " (simulated)" : ble ? " (Bluetooth)" : ""), "ok");
     log("page version " + PAGE_VERSION, "muted");
@@ -1099,7 +1121,8 @@ function renderSets() {
     for (const c of cells) { const td = document.createElement("td"); td.textContent = c; tr.appendChild(td); }
     const isDef = s.folder === info.default;
     if (isDef) { tr.className = "isdef"; tr.children[1].insertAdjacentHTML("beforeend", ' <span class="defbadge" title="the active set: the module starts with it after power-up">active</span>'); }
-    if (s.folder === info.set) tr.children[1].insertAdjacentHTML("beforeend", ' <span class="ok" title="chosen on the module now">&#9679;</span>');
+    // the dot only where it says something: a chosen set (after Test or BOOT) that is not the active one
+    if (s.folder === info.set && !isDef) tr.children[1].insertAdjacentHTML("beforeend", ' <span class="ok chosen" title="the module has this set chosen now; it starts with the active one">&#9679;</span>');
     if (note) tr.children[1].insertAdjacentHTML("beforeend", `<div class="warn hint">${note}</div>`);
     const td = document.createElement("td"); td.className = "actions";
     const btn = (label, fn, title) => { const b = document.createElement("button"); b.className = "small"; b.textContent = label; b.title = title || ""; b.onclick = fn; td.appendChild(b); td.appendChild(document.createTextNode(" ")); return b; };
@@ -1112,15 +1135,23 @@ function renderSets() {
     btn("Stop", () => guarded(async () => { await link.stop(); stopPlay(); log("stopped"); }),
         sim ? "stop the name or the demo" : "silence the name and the demo that the module is playing (the engine winds down)");
     if (sim) td.lastChild.previousSibling.dataset.owner = "set:" + s.folder;   // plays here, in the browser
-    const bd = btn("Activate", () => guarded(async () => { await link.setDefault(s.folder); info.default = s.folder; renderSets(); log(s.folder + " is now the active set (the module starts with it)"); }),
-        isDef ? "this is the active set: the module starts with it after power-up" : "make this the active set: the module starts with it after power-up (Test does not change it)");
-    if (isDef) { bd.disabled = true; bd.dataset.never = "1"; }
+    // Activate: the set the module starts with, and at once the one it has chosen (otherwise a tested set stays chosen)
+    const inUse = isDef && s.folder === info.set;
+    const bd = btn("Activate", () => guarded(async () => {
+      await link.setDefault(s.folder); info.default = s.folder;
+      await link.select(s.folder); info.set = s.folder;
+      renderSets(); log(s.folder + " is now the active set: the module has switched to it and starts with it");
+    }), inUse ? "this is the active set and the module has it chosen" :
+        isDef ? "switch the module back to the active set" :
+        "make this the active set: the module switches to it, says its name and starts with it after power-up (Test does not change the active set)");
+    if (inUse) { bd.disabled = true; bd.dataset.never = "1"; }
     btn("Edit", () => openSet(s.folder, false));
     btn("Copy", () => openSet(s.folder, true), "a new set made from this one");
     btn("Delete", () => removeSet(s.folder));
     tr.appendChild(td);
     tb.appendChild(tr);
   }
+  $("markHint").classList.toggle("hidden", !tb.querySelector(".chosen"));
   { const known = info.volume !== undefined, v = known ? +info.volume : 60;
     $("volRange").value = v; $("volText").textContent = known ? v + " %" : "-";
     $("volRange").disabled = !known;                                   // an older firmware does not know @volume
@@ -1279,23 +1310,30 @@ function newEditor() {
 async function openSet(folder, copy) {
   await guarded(async () => {
     const ed = newEditor();
+    // at once and in sight: also the questions before the first sound take a while over Bluetooth, and the clicked row
+    // may be far below the bar
+    $("readProgText").textContent = "Reading " + folder + " from the module...";
+    setBar("readBar", 0); $("readProg").classList.remove("hidden");
+    $("readProgText").scrollIntoView({ block: "nearest", behavior: "smooth" });
     const j = (await readSetJson(folder)) || {};
     const files = await link.files(folder);
     setSaveStatus("Reading " + folder + "...", "muted");
     const wavFiles = files.filter((f) => /[.]wav$/.test(f.name));
-    progressStart(wavFiles.reduce((a, f) => a + f.bytes, 0));
+    progressStart(wavFiles.reduce((a, f) => a + f.bytes, 0), { t: "readProgText", b: "readBar", box: "readProg" });
+    $("readProgText").textContent = "Reading " + folder + " from the module...";
     let doneBytes = 0;
+    const read = (name) => link.get(`/sets/${folder}/${name}`, (n) => progressSet(doneBytes + n, "Reading " + name));
     for (const f of files) {
       const m = /^(\w+)\.wav$/.exec(f.name);
       if (!m || !SOUNDS.some((s) => s.key === m[1])) continue;
-      const pcm = parseModuleWav(await link.get(`/sets/${folder}/${f.name}`));
+      const pcm = parseModuleWav(await read(f.name));
       if (pcm) ed.sounds[m[1]] = { pcm, src: "from the module", dirty: copy };
       doneBytes += f.bytes; progressSet(doneBytes, "Reading " + f.name);
     }
     if (j.type !== "synth" && Array.isArray(j.layers)) {          // a layered set: its loops, in the order of the list
       ed.layered = true; ed.xfade = j.xfade ?? 0.36;
       for (const l of j.layers) {
-        const pcm = parseModuleWav(await link.get(`/sets/${folder}/${l.file}`));
+        const pcm = parseModuleWav(await read(l.file));
         if (!pcm) throw new Error(`${l.file}: not a WAV in the module's format`);
         doneBytes += (files.find((f) => f.name === l.file) || { bytes: 0 }).bytes; progressSet(doneBytes, "Reading " + l.file);
         ed.layers.push({ pcm, ratio: +l.ratio, src: "from the module", dirty: copy, file: l.file });
@@ -1319,6 +1357,7 @@ async function openSet(folder, copy) {
     setSaveStatus(copy ? "Change what should differ, then write it to the module." : "", "muted");
     setBar("saveBar", 0);
   });
+  $("readProgText").textContent = ""; $("readProg").classList.add("hidden");   // also after a failure
 }
 
 function setBar(id, frac) { $(id).style.width = (Math.max(0, Math.min(1, frac)) * 100).toFixed(1) + "%"; }
@@ -1943,6 +1982,42 @@ async function selftest() {
     await removeSet("06_test_truck");
     check(!sets.some((s) => s.folder === "06_test_truck") && sets.length === 2, "delete");
     check(/\n$/.test(setJson(editor || newEditor())), "set.json ends with a newline");
+
+    // ---- Activate: the start set and at once the chosen one
+    {
+      const row = () => [...document.querySelectorAll("#setRows tr")].find((r) => r.textContent.includes("02_"));
+      const button = (r) => [...r.querySelectorAll("button")].find((b) => b.textContent === "Activate");
+      const folder = sets.find((x) => x.folder.startsWith("02_")).folder;
+      button(row()).click();
+      await new Promise((r) => setTimeout(r, 500));
+      check(info.default === folder && info.set === folder && transport.current === folder && button(row()).disabled,
+            "Activate makes " + folder + " the active set and switches the module to it");
+      check(!document.querySelector("#setRows .chosen") && $("markHint").classList.contains("hidden"), "no dot while the chosen set is the active one");
+      info.set = sets[0].folder; renderSets();                       // as after a Test of another set
+      check(!button(row()).disabled, "the active set can be switched back to while another one is chosen");
+      check(document.querySelectorAll("#setRows .chosen").length === 1 && !$("markHint").classList.contains("hidden"),
+            "another chosen set gets the dot and its explanation");
+      stopPlay();
+    }
+
+    // ---- a read that arrives damaged is repeated
+    {
+      const good = await link.get("/sets/01_demo_diesel/start.wav"), real = link.line;
+      let spoil = 1;                                                   // how many of the next replies lose a piece
+      link.line = function (l) { if (spoil > 0 && l.startsWith("@d ")) { spoil--; l = l.slice(0, -8); } real.call(this, l); };
+      const again = await link.get("/sets/01_demo_diesel/start.wav");
+      check(spoil === 0 && again.length === good.length && crc32(again) === crc32(good), "a damaged read is read again and arrives whole");
+      const seen = [];
+      await link.get("/sets/01_demo_diesel/start.wav", (n) => seen.push(n));
+      check(seen.length > 1 && Math.abs(seen.at(-1) - good.length) <= 2 && seen.every((n, i) => !i || n > seen[i - 1]),
+            "the progress of a read grows up to the size of the file: " + seen.at(-1) + " of " + good.length);
+      spoil = 99;
+      link.line = function (l) { if (l.startsWith("@d ")) l = l.slice(0, -8); real.call(this, l); };
+      let gaveUp = "";
+      try { await link.get("/sets/01_demo_diesel/start.wav"); } catch (e) { gaveUp = e.message; }
+      delete link.line;
+      check(/damaged in transfer/.test(gaveUp), "a read that is damaged three times is reported: " + gaveUp);
+    }
 
     // ---- the PIN field of a Bluetooth connection
     {

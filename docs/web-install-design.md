@@ -75,7 +75,7 @@ the job is the same as on a developer's computer.
 
 ## Tests before it is published
 
-1. A blank module: install, the module starts, speaks the name of the set, the page connects, seven sets are there.
+1. A blank module: install, the module starts, speaks the name of the set, the page connects, eight sets are there.
 2. A module with own sets and a name: the install overwrites the sets and keeps the name and volume.
 3. A Zero with 2 MB PSRAM: what the user sees (the firmware says `sets: no PSRAM`); the text on the page must lead them there.
 4. The cable pulled out during the install: install again works.

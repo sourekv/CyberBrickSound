@@ -23,7 +23,8 @@ button steps through the sets found there:
   shift) and its spoken name. Sets do not borrow sounds from each other or from the firmware, so a set can be copied,
   deleted or replaced on its own; sounds that several sets share (for example the same horn) are simply stored in
   each of them.
-- **Default sets**: for now all seven `engine_lab` candidates (decided 2026-11-14). They are written to the data
+- **Default sets**: for now all seven `engine_lab` candidates (decided 2026-11-14) and the diesel recording of `engine_diesel` as an eighth (2026-11-29).
+  They are written to the data
   partition when a module is flashed the first time. To the user they are ordinary sets: they can be deleted,
   replaced or reordered like their own.
 - **Two types of set** (decided 2026-11-14): a **sample** set plays its engine from the loops `idle.wav` and
@@ -42,7 +43,7 @@ completely once more (firmware and default sets); after that firmware and sounds
 
 Size of a set, estimated from the truck set: idle loop 234 kB, loaded loop 84 kB, starter (1.1 s) about 50 kB,
 horn about 25-45 kB, shift 15 kB, name about 70 kB. A sample set is about 0.5 MB, a synth set (no loops) about
-0.2 MB. The seven default sets (two sample, five synth) are about 2 MB, so they need the larger data partition
+0.2 MB. The eight default sets (three sample, five synth) are about 2.5 MB, so they need the larger data partition
 (see "Size").
 
 ## Start and stop (decided 2026-11-14)
@@ -173,7 +174,7 @@ All WAVs in the format of "Format on the module".
 │   │   └── ... (the same seven files)
 │   ├── 03_pulse_old/        synth set: the same files without idle.wav and loaded.wav
 │   │   └── ...
-│   └── ... 10_v12/
+│   └── ... 10_v12/, 13_diesel_car/
 └── state.json        the set the module starts with after power-up (the active set; set by BOOT or by the app's Activate)
 ```
 
@@ -205,8 +206,8 @@ parts. Only `set.json` and the sources are in git.
 
 ## Default sets
 
-For now all seven `engine_lab` candidates (decided 2026-11-14), in their current order and with their current
-numbers.
+All seven `engine_lab` candidates (decided 2026-11-14), in their order and with their numbers, and as an eighth the recording of the earlier
+`engine_diesel` firmware (2026-11-29).
 
 | Folder | Type | Spoken name | Engine | `start.wav`, `horn.wav` | `shift.wav` |
 |---|---|---|---|---|---|
@@ -217,10 +218,16 @@ numbers.
 | `06_petrol4` | synth | "Six. Petrol, four cylinder." | the same synth, preset petrol4 | as 01 | as 01 |
 | `08_v8` | synth | "Eight. V eight." | the same synth, preset v8 (cross-plane) | as 01 | as 01 |
 | `10_v12` | synth | "Ten. V twelve." | the same synth, preset v12 | as 01 | as 01 |
+| `13_diesel_car` | sample | "Thirteen." | `idle.wav` and `loaded.wav`: both `assets/samples/diesel_idle_loop.wav` (CC0, a Citroen Jumpy 2.0 HDI at idle) | as 01 | as 01 |
 
-**Numbering (decided 2026-11-22):** the spoken number of a set is only clear on the small speaker when it has no 5, 7 or 9 in it (five and nine rhyme, six and seven begin alike; the listening test is in `ble-link.md`). The sets are therefore numbered **01 02 03 04 06 08 10 11 12 13 14 16 18 20 ...**; the default sets are 01, 02, 03, 04, 06, 08 and 10 (not in a row). The page offers and gives only these numbers; the module itself accepts any number from 01 to 99, and a set that has one of the others is listed with a note.
+**The eighth, `13_diesel_car`** (2026-11-29): its two loops are the same file and play at the same rate (`loaded_rate_scale` 1.0, `loaded_gain` 1.0),
+because there is only this one recording, as in the earlier firmware; `level` 0.85, so that the middle of the throttle, where the two add up, does not
+clip. The spoken name is the number alone (from `web/number_names.js`) until the set is built with Piper. Heard on the module and found good by the
+owner, written there over Bluetooth as a changed copy of the set 01.
 
-The starter, horn and shift sounds are the same in all seven sets today (stored seven times, see "One kind of
+**Numbering (decided 2026-11-22):** the spoken number of a set is only clear on the small speaker when it has no 5, 7 or 9 in it (five and nine rhyme, six and seven begin alike; the listening test is in `ble-link.md`). The sets are therefore numbered **01 02 03 04 06 08 10 11 12 13 14 16 18 20 ...**; the default sets are 01, 02, 03, 04, 06, 08, 10 and 13 (not in a row). The page offers and gives only these numbers; the module itself accepts any number from 01 to 99, and a set that has one of the others is listed with a note.
+
+The starter, horn and shift sounds are the same in all default sets today (stored once in each, see "One kind of
 set"); they can be made to suit each engine later. The spoken names are made with the same text-to-speech as today
 (`tools/make_voice_prompts.ps1`, Piper, voice en_US-ljspeech), with the number in front like the current prompts.
 
@@ -370,7 +377,7 @@ installing Chrome is enough. Tested so far only in Edge on Windows.
   folder first, and a set changed to synth loses its `idle.wav` and `loaded.wav`.
 - **Copy** is the easy way to a new set: the starter, horn and shift come along and only the engine changes.
 - **Simulated module**: the same protocol inside the app, for trying the app without hardware. It holds the
-  seven default sets from `web/demo_sets.js` (2.8 MB of base64, written by `tools/make_default_sets.py`, or alone
+  eight default sets from `web/demo_sets.js` (about 3.3 MB of base64, written by `tools/make_default_sets.py`, or alone
   with `--demo-only`; generated, not committed); without that file, two small demo sets with beeps. Changes live
   only until the app is closed. `index.html#selftest` runs an automatic test against the two small demo sets
   (13 checks, all passing on 2026-11-14 in Edge).
@@ -451,7 +458,7 @@ from the receiver.
 
 From the repo root, then from `firmware/`:
 
-1. `python tools/make_default_sets.py` builds the seven default sets into `firmware/data/sets/` (about 2.1 MB). With
+1. `python tools/make_default_sets.py` builds the eight default sets into `firmware/data/sets/` (about 2.5 MB). With
    `--piper <folder with piper.exe> --model <en_US-ljspeech-medium.onnx>` it also speaks the plain names (the user
    runs it, Piper is a downloaded binary).
 2. `pio run -e engine_sets -t upload` flashes the firmware **and the new partition table**. The first time, the old

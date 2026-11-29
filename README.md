@@ -15,7 +15,7 @@ State of 2026-11-26; what is still open: `docs/roadmap.md`.
 
 - **The shield board works** (2026-11-21): the first assembled rev A board with a Waveshare ESP32-S3-Zero-N8R8-M and
   the firmware `engine_sets`; USB and the receiver may be connected at the same time.
-- **Sound sets**: seven default sets on the module, and a web app that tests, writes and renames them, sets the volume
+- **Sound sets**: eight default sets on the module, and a web app that tests, writes and renames them, sets the volume
   and updates the firmware, over USB or Bluetooth (2026-11-22).
 - **Prototype** on a breadboard in the truck before it: MAX98357A module, 40 mm 4 Ohm speaker
   in a printed 30 ml sealed box, with a speaker EQ tuned for the box (2026-11-07).
@@ -25,7 +25,7 @@ State of 2026-11-26; what is still open: `docs/roadmap.md`.
   shift.
 - **Shield PCB**: KiCad schematic, routed board and assembly files for JLCPCB and PCBWay exist (`hardware/shield/`);
   reviewed in KiCad by a colleague of the owner on 2026-11-12 (no remarks), quoted by both services, ordered at JLCPCB on 2026-11-13 (5 assembled boards), production file and parts placement confirmed on 2026-11-14, delivered on 2026-11-20 at 12:14 (photo of the five boards: SMD parts fitted, J1/J3/J4 not yet soldered; the owner calls them "rev. 0", in the repository they are rev A).
-- Which engine sound to use is the user's choice: the seven candidates became the default sets (2026-11-14).
+- Which engine sound to use is the user's choice: the seven candidates became the default sets (2026-11-14), a recording of a car diesel the eighth (2026-11-29).
 
 ## How it works
 
@@ -115,7 +115,7 @@ A short map of every directory: `docs/contents.md`.
 
 Open `firmware/` in VS Code with the PlatformIO extension, or run `pio run -e <env> -t upload`. **A new module, step by step (the firmware, the default sets, the check): `docs/first-install.md`.**
 
-**Firmware version**: `FW_VERSION` in `firmware/include/version.h` (now 0.2.0), raised by hand for every release,
+**Firmware version**: `FW_VERSION` in `firmware/include/version.h` (now 0.2.1), raised by hand for every release,
 which gets the git tag `v<version>`. At build time `firmware/version.py` adds the short hash of the commit (with
 `-dirty` for uncommitted changes) and the date, so the full version reads like `0.1.0+7da2aa8`. `engine_sets`
 prints it at boot (`cyberbrick_sound engine_sets 0.1.0+7da2aa8, built 2026-11-14`) and reports it to the web app

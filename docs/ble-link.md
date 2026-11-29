@@ -127,6 +127,20 @@ Decided by the project owner; it replaces what the two sections above say about 
 On the module (2026-11-29, firmware `0.2.0+bca53e2`): silent about the PIN after power-up, the page connects and the PIN works; the engine and the
 horn work. Whether 90 s are enough will show in use.
 
+## Reading a file over Bluetooth (2026-11-29, built and tried)
+
+**Seen:** **Copy** of the set 01 failed with "/sets/01_truck/name.wav: damaged in transfer" (Copy and **Edit** read all files of a set).
+**Likely cause** (from the code, not proven): the module cuts a reply into notifications and handed them to the Bluetooth stack with a fixed pause of
+6 ms; a notification given while the stack has no room is lost without a word, which a slower link and a long reply (`@get`) make likely.
+
+- **Firmware 0.2.1** (`ble_link.h`): before each notification it waits until the stack has room (`esp_ble_get_cur_sendable_packets_num`), at most 2 s;
+  after that the rest of the line is dropped.
+- **The page:** a file whose size or CRC does not match, or whose reply does not end, is read again, three times in all. This helps also with an older
+  firmware, as long as not every try loses a piece. **Edit** and **Copy** show their progress above the list of sets from the click on.
+
+**Tried on the real module** (2026-11-29, over Bluetooth, firmware `0.2.1+84acadf-dirty`): **Copy** of the set 01 worked and the changed copy was
+written as set 13. Not recorded whether the page had to read a file again.
+
 ## The page while connecting (2026-11-29, built; connecting tried on the real module)
 
 - **The PIN is typed into a field on the page**, no longer into a dialog of the browser. The dialog belongs to one tab; when it got out of sight, the

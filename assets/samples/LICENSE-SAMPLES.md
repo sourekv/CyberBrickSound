@@ -40,7 +40,7 @@ Source: https://freesound.org/people/chlund/sounds/500193/
 Author: chlund (Bergeforsen, Sweden)
 License: CC0 1.0 (public domain dedication), http://creativecommons.org/publicdomain/zero/1.0/ , checked on the Freesound page on 2026-10-31
 Original: "Diesel engine starting revving and stopping", Citroen Jumpy 2010 2.0 HDI, 18.08 s, 44.1 kHz stereo, recorded with a Zoom H1n. The original is not stored here.
-Derived file: `diesel_idle_loop.wav` (2.09 s, 22.05 kHz mono), cut from the steady idle part with `tools/make_diesel_loop.py`; `tools/make_engine_diesel.py` turns it into `firmware/include/engine_diesel.h`.
+Derived file: `diesel_idle_loop.wav` (2.09 s, 22.05 kHz mono), cut from the steady idle part with `tools/make_diesel_loop.py`; `tools/make_engine_diesel.py` turns it into `firmware/include/engine_diesel.h`. It is also both loops of the default sound set `13_diesel_car` (`assets/sets/`).
 Note: the same recording is also offered on Pixabay under the Pixabay licence; use the Freesound original (CC0).
 
 ## Truck idle recording (used by the `engine_truck` firmware)

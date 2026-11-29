@@ -16,6 +16,7 @@
 #include <BLEServer.h>
 #include <BLEUtils.h>
 #include <BLE2902.h>
+#include <esp_gatt_common_api.h>   // esp_ble_get_cur_sendable_packets_num()
 
 class BleUart : public Stream, public BLEServerCallbacks, public BLECharacteristicCallbacks {
  public:
@@ -98,7 +99,7 @@ class BleUart : public Stream, public BLEServerCallbacks, public BLECharacterist
     if (!connected) { out = ""; return; }
     const size_t chunk = (size_t)max(20, min(512, (int)mtuNow - 3));
     size_t sent = 0;
-    while (sent < out.length() && connected) {
+    while (sent < out.length() && waitForRoom()) {
       size_t n = min(chunk, (size_t)out.length() - sent);
       tx->setValue((uint8_t*)out.c_str() + sent, n);
       tx->notify();
@@ -106,5 +107,16 @@ class BleUart : public Stream, public BLEServerCallbacks, public BLECharacterist
       delay(6);                                   // let the stack send before the next one; the page needs the whole line anyway
     }
     out = "";
+  }
+  // A notification handed over while the stack has no room is lost without a word (a slow link, a long reply such as
+  // @get): wait until there is room. False when the page is gone, or after 2 s without room: the rest of the line is
+  // dropped, the page finds the transfer damaged and asks again.
+  bool waitForRoom() {
+    const uint32_t t0 = millis();
+    while (connected && esp_ble_get_cur_sendable_packets_num(server->getConnId()) == 0) {
+      if (millis() - t0 > 2000) { Serial.println("ble: no room to send for 2 s, a reply is cut"); return false; }
+      delay(2);
+    }
+    return connected;
   }
 };
