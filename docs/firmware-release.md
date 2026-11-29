@@ -1,8 +1,8 @@
 # Releasing the firmware for the web page
 
-Status: 2026-11-29: built; tried locally with the simulated module. The workflow has run on GitHub without a released
-version (the build step skipped). Version 0.2.0 is being prepared: not yet tried on the module, not released, no
-download written into a real module.
+Status: 2026-11-29: built; tried locally with the simulated module. Version 0.2.0 is the first released one: written
+into the module from a file over Bluetooth, where it started and the page connected to it (the other checks of the
+trial were not confirmed when it was released). No downloaded file written into a real module yet.
 
 The web page offers one firmware for download: the released one. The user connects, sees the version on the module and
 the published one, presses **Download and write** and confirms; the page downloads the file, checks its size and CRC and
