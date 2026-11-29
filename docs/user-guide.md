@@ -1,4 +1,4 @@
-# Engine sound sets: user guide
+# Sound module configuration: user guide
 
 How to see, try, change and add the engine sounds of the cyberbrick_sound module with the web app
 (`web/index.html`, a web app). The pictures are made by `tools/make_guide_images.py` from the app's simulated module, so they
@@ -28,7 +28,8 @@ Press **Connect over USB** and choose the module's USB port in the browser's lis
 ..." and the list of sets appears. The firmware version is in the box **Firmware**.
 
 **Over Bluetooth** (without a cable, with the module in the model): switch the receiver on, press **Connect over Bluetooth**
-within 90 seconds and choose `CBSound`. Only then the module says a beep and a four digit PIN, twice; enter it. After you
+within 90 seconds and choose `CBSound`. Only then the module says a beep and a four digit PIN, twice; type it into the field that appears under the
+buttons. After you
 have written or deleted a set the module restarts and Bluetooth stays off until you switch the receiver off and on again.
 Needs Chrome or Edge with Bluetooth in the computer. USB works at any time.
 
@@ -137,6 +138,7 @@ original: press **Number only** (or make a new name) so that it says its own num
 | The module is not in the list of ports | Check the cable (some are charge-only) and try another USB port. |
 | "No port chosen." | You closed the list without choosing; press Connect over USB again. |
 | The port cannot be opened | Another program or browser tab holds it (a serial monitor, an upload from PlatformIO, a second copy of the app). Close it, then connect again. The same applies the other way: flashing the firmware from the computer fails while the app is connected, so press Disconnect first. |
+| Bluetooth: "No compatible devices found" in the browser's window | The module is not advertising: the 90 s after the power-up are over, a change has been made since then, or it is still connected to another tab, window or device (it then repeats the PIN). Close those, switch the receiver off and on and connect again. |
 | "the module does not answer (is the engine_sets firmware on it?)" | The module has another firmware. Flash `engine_sets` (`pio run -e engine_sets -t upload`, and `-t uploadfs` for the default sets), see `user-sounds.md`, "Trying it". |
 | "Not enough room" | Delete a set you do not need, or use shorter sounds. A set takes about 0.2-0.6 MB. |
 | A write stops half way | Press Write to the module again; the file is replaced only when it has arrived whole. |

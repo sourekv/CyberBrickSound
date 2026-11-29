@@ -127,6 +127,16 @@ Decided by the project owner; it replaces what the two sections above say about 
 On the module (2026-11-29, firmware `0.2.0+bca53e2`): silent about the PIN after power-up, the page connects and the PIN works; the engine and the
 horn work. Whether 90 s are enough will show in use.
 
+## The page while connecting (2026-11-29, built; connecting tried on the real module)
+
+- **The PIN is typed into a field on the page**, no longer into a dialog of the browser. The dialog belongs to one tab; when it got out of sight, the
+  module kept the connection, repeated the PIN and could not be found by a new search (seen on the module on 2026-11-29). **Cancel** gives the
+  connection up.
+- **A connection that breaks while it is set up** ("GATT Server is disconnected. Cannot retrieve services", seen on 2026-11-29) is made again, three
+  times in all, before the page reports it. The error came back several times in a row on the public page of that day (without the retry); in the
+  later tries from the new page, with USB (two connections, recorded on the module: no restart, no drop) and without it, it did not appear. The cause
+  is not known; the retry has not been seen to be needed on the real module.
+
 ## How the PIN is spoken (2026-11-22, tried)
 
 A short beep (`/voice/pin.wav`, 1 kHz, 0.22 s), the four digits in a row with gaps of about 160 ms (`/voice/d0.wav .. d9.wav`), a pause of 0.7 s, and

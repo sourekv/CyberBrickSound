@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Engine Sound Sets</title>
+<title>Sound module configuration</title>
 <!--
   The PC tool for the sound sets of the cyberbrick_sound module (docs/user-sounds.md). One file, no build, no
   server: open it in Chrome or Edge (from disk or from a web server) and connect the module over USB (Web Serial).
@@ -86,9 +86,9 @@ details.guide li { margin-bottom: 4px; }
 </head>
 <body>
 <main>
-  <h1>Engine sound sets</h1>
-  <p class="lead">Sound sets for the cyberbrick_sound module: see what is on it, try one, change or add a set. Chrome or
-    Edge on a computer, the module on USB.</p>
+  <h1>Sound module configuration</h1>
+  <p class="lead">The settings of the cyberbrick_sound module: its sound sets, volume, name and firmware. Chrome or Edge
+    on a computer, over USB or Bluetooth.</p>
 
   <div id="noSerial" class="notice hidden">This app needs Chrome or Edge on a computer.</div>
 
@@ -100,6 +100,12 @@ details.guide li { margin-bottom: 4px; }
       <button id="btnDisconnect" class="hidden">Disconnect</button>
       <span id="connStatus" class="status muted">Not connected.</span>
     </div>
+    <form id="pinBox" class="row hidden" style="margin-top:10px">
+      <label for="pinInput" id="pinText" style="font-weight:600"></label>
+      <input id="pinInput" type="text" inputmode="numeric" maxlength="4" size="6" autocomplete="off">
+      <button type="submit" class="small primary">OK</button>
+      <button type="button" id="btnPinCancel" class="small">Cancel</button>
+    </form>
     <div class="hint" style="margin-top:8px">While the app talks to the module, the engine on the module is silent; it
       comes back a few seconds after the last action.</div>
     <div class="hint" id="bleHint" style="margin-top:4px"><strong>Bluetooth</strong>: switch the
@@ -283,7 +289,7 @@ details.guide li { margin-bottom: 4px; }
 <script>
 "use strict";
 const RATE = 22050;
-const PAGE_VERSION = "2026-11-29 c (a new connection clears the firmware progress)";   // shown in the log, to tell a cached old page from a new one
+const PAGE_VERSION = "2026-11-29 e (new title; the PIN is typed into the page; a broken Bluetooth connect is tried again)";   // shown in the log, to tell a cached old page from a new one
 const CHUNK = 3072;                       // bytes per @w line (4096 base64 characters, set_link.h)
 const SPEAKER_BOX_EQ = [                  // LAB_EQ (firmware/include/engine_lab_data.h): the 30 ml box, 40 mm speaker
   [1.10869112, -2.21738224, 1.10869112, -1.92739111, 0.928925821],
@@ -657,12 +663,26 @@ class BleTransport {
   constructor() { this.onLine = () => {}; this.onClose = () => {}; this.enc = new TextEncoder(); this.dec = new TextDecoder(); this.buf = ""; this.bytes = 0; this.t0 = 0; }
   async open() {
     this.device = await navigator.bluetooth.requestDevice({ filters: [{ services: [BLE_SERVICE] }] });
-    this.device.addEventListener("gattserverdisconnected", () => this.onClose());
+    // The connection sometimes drops right after it is made ("GATT Server is disconnected. Cannot retrieve services"):
+    // then it is made again, three times in all.
+    for (let attempt = 1; ; attempt++) {
+      try { await this.setUp(); break; }
+      catch (e) {
+        try { this.device.gatt.disconnect(); } catch (x) {}
+        if (attempt === 3) throw new Error("The Bluetooth connection broke while it was set up; switch the receiver off and on and connect again (" + e.message + ")");
+        log("Bluetooth: the connection broke, trying again (" + e.message + ")", "warn");
+        await new Promise((r) => setTimeout(r, 800 * attempt));
+      }
+    }
+    this.device.ongattserverdisconnected = () => this.onClose();     // assigned, so a reconnect replaces the old one
+  }
+  async setUp() {
     const server = await this.device.gatt.connect();
     const svc = await server.getPrimaryService(BLE_SERVICE);
     this.rx = await svc.getCharacteristic(BLE_RX);
     this.tx = await svc.getCharacteristic(BLE_TX);
-    this.tx.addEventListener("characteristicvaluechanged", (e) => {
+    this.buf = "";
+    this.tx.oncharacteristicvaluechanged = (e) => {
       const v = new Uint8Array(e.target.value.buffer, e.target.value.byteOffset, e.target.value.byteLength);
       if (!this.t0) this.t0 = performance.now();
       this.bytes += v.length;
@@ -673,7 +693,7 @@ class BleTransport {
         this.buf = this.buf.slice(k + 1);
         this.onLine(line);
       }
-    });
+    };
     await this.tx.startNotifications();
   }
   // Writes without response (no round trip per block, about 25 times faster than with it). The blocks are as large as the
@@ -961,7 +981,26 @@ async function guarded(fn) {
   finally { busy(false); syncStop(); }
 }
 
+// Bluetooth: the PIN the module speaks is typed into the page itself. (A dialog of the browser belongs to one tab; when it
+// got out of sight the module kept the connection, repeated the PIN and could not be found again.)
+let pinDone = null;
+function askPin(name, wrong) {
+  $("pinText").textContent = (wrong ? wrong + " " : "") + "The module " + (name ? name + " " : "") + "is saying its PIN now (4 digits, repeated every 40 s):";
+  $("pinInput").value = ""; $("pinBox").classList.remove("hidden"); $("pinInput").focus();
+  return new Promise((resolve) => { pinDone = resolve; });
+}
+function endPin(pin) {                                       // pin = null: given up, or the link is gone
+  $("pinBox").classList.add("hidden");
+  const done = pinDone; pinDone = null;
+  if (done) done(pin);
+}
+function connectButtons(on) {                                // off while a connection is being set up
+  $("btnConnect").disabled = !on || !("serial" in navigator);
+  $("btnBle").disabled = $("btnSim").disabled = !on;
+}
+
 async function connect(sim, ble) {
+  connectButtons(false); setStatus("Connecting...", "muted");
   try {
     transport = sim ? new MockTransport() : ble ? new BleTransport() : new SerialTransport();
     await transport.open();
@@ -973,13 +1012,17 @@ async function connect(sim, ble) {
     if (!sim) {                                              // Bluetooth: the module asks for the PIN it speaks (docs/ble-link.md)
       const inf = await link.info();
       if (inf.auth === "need") {
-        let ok = false;
-        for (let tries = 0; tries < 3 && !ok; tries++) {
-          const pin = window.prompt("The module " + (inf.name ? inf.name + " " : "") + "is saying its PIN now (4 digits, all of them in a row, repeated every 40 s). Enter it:");
-          if (pin === null) break;
-          try { await link.cmd("@auth " + pin.trim()); ok = true; } catch (e) { log("PIN: " + e.message, "err"); if (/locked/.test(e.message)) break; }
+        setStatus("Enter the PIN the module is saying.", "muted");
+        let ok = false, given = true, wrong = "";
+        for (let tries = 0; tries < 3 && !ok && transport; tries++) {
+          const pin = await askPin(inf.name, wrong);
+          if (pin === null) { given = false; break; }
+          try { await link.cmd("@auth " + pin); ok = true; }
+          catch (e) { log("PIN: " + e.message, "err"); if (/locked/.test(e.message)) break; wrong = `Wrong PIN, ${2 - tries} tries left.`; }
         }
-        if (!ok) throw new Error("PIN missing or wrong (the module locks the Bluetooth service after 3 wrong ones; restart it)");
+        if (!transport) return;                              // the link broke meanwhile; disconnected() has said so
+        if (!ok) throw new Error(given ? "Wrong PIN (the module locks the Bluetooth service after 3 wrong ones; switch it off and on)" :
+                                         "Not connected: no PIN entered.");
       }
     }
     setStatus(sim ? "Simulated module (nothing is written to a real module)." : ble ? "Connected over Bluetooth." : "Connected.", "ok");
@@ -994,9 +1037,11 @@ async function connect(sim, ble) {
     log(e.message, "err"); setStatus(e.message, "err");
     if (transport) { const t = transport; transport = null; await t.close(); }
   }
+  finally { connectButtons(true); }
 }
 function disconnected(bleEnded) {
   transport = null; link = null;
+  endPin(null);
   $("btnConnect").classList.remove("hidden"); $("btnSim").classList.remove("hidden"); $("btnDisconnect").classList.add("hidden");
   if ("bluetooth" in navigator) $("btnBle").classList.remove("hidden");
   $("secFw").classList.add("hidden"); $("secSets").classList.add("hidden"); $("secEdit").classList.add("hidden");
@@ -1807,6 +1852,8 @@ $("btnSim").onclick = () => connect(true);
 $("btnBle").onclick = () => connect(false, true);
 if (!("bluetooth" in navigator)) $("btnBle").classList.add("hidden");
 $("btnDisconnect").onclick = disconnect;
+$("pinBox").onsubmit = (e) => { e.preventDefault(); const pin = $("pinInput").value.trim(); if (pin) endPin(pin); };
+$("btnPinCancel").onclick = () => endPin(null);
 $("btnRefresh").onclick = refresh;
 $("btnFw").onclick = () => $("fwFile").click();
 $("btnFwOnline").onclick = updateFromPublished;
@@ -1896,6 +1943,17 @@ async function selftest() {
     await removeSet("06_test_truck");
     check(!sets.some((s) => s.folder === "06_test_truck") && sets.length === 2, "delete");
     check(/\n$/.test(setJson(editor || newEditor())), "set.json ends with a newline");
+
+    // ---- the PIN field of a Bluetooth connection
+    {
+      const first = askPin("Truck", ""), shown = !$("pinBox").classList.contains("hidden");
+      $("pinInput").value = "1234"; $("pinBox").requestSubmit();
+      const got = await first, second = askPin("", "Wrong PIN, 2 tries left.");
+      const said = /^Wrong PIN, 2 tries left\./.test($("pinText").textContent);
+      $("btnPinCancel").click();
+      check(shown && said && got === "1234" && (await second) === null && $("pinBox").classList.contains("hidden"),
+            "the PIN is typed into the page: Enter or OK sends it, Cancel gives it up");
+    }
 
     // ---- overall volume
     {
