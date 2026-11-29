@@ -1,17 +1,17 @@
 # Bluetooth link
 
-Status: 2026-11-22. Part of the one firmware `engine_sets` (decided the same day: no alternative variants, nothing from
+Status: 2026-11-29. Part of the one firmware `engine_sets` (decided the same day: no alternative variants, nothing from
 the older firmware is out in the world). It started as a prototype; the idea and the arguments are in `roadmap.md`
 ("Sound sets and firmware update over Bluetooth Low Energy"); this is what is built, how it behaves and what it showed.
 USB stays as the basic and the backup way, see below.
 
 ## How it works for the user
 
-Switch the receiver on. The module says a beep and a four digit PIN (twice) and for **3 minutes** it can be reached over
-Bluetooth. On the page choose **Connect over Bluetooth**, pick `CBSound` (or `CBSound-<name of the module>`) and enter the
-PIN. It does everything the USB link does (list, test, read, write, delete the sets). If something was written, deleted or
-renamed, the module restarts after the page has left and Bluetooth stays off until the next power-up of the receiver;
-otherwise the page may connect again within the 3 minutes.
+Switch the receiver on. For **90 seconds** the module can be reached over Bluetooth, and says nothing about it. On the page
+choose **Connect over Bluetooth** and pick `CBSound` (or `CBSound-<name of the module>`); the module then says a beep and a
+four digit PIN (twice); enter the PIN. It does everything the USB link does (list, test, read, write, delete the sets). If
+something was written, deleted or renamed, the module restarts after the page has left and Bluetooth stays off until the next power-up of the receiver;
+otherwise the page may connect again within the 90 seconds.
 
 ## What was built
 
@@ -23,7 +23,7 @@ otherwise the page may connect again within the 3 minutes.
 - **`SetLink` runs unchanged over it** (`SetLink::attach(Stream*)` in `set_link.h`): the same `@` commands as over USB.
   The end of a session (`@select`, `@demo`, `@stop`, changed files) is handled by one function, `applyEnd()`, for the
   USB and the Bluetooth link.
-- **Advertising window:** the module advertises for 180 s after power-up and stays connected as long as the page is.
+- **Advertising window:** the module advertises for 90 s after power-up (180 s until 2026-11-28) and stays connected as long as the page is.
 - **Page:** a `BleTransport` next to `SerialTransport` and the simulated module (`web/index.html`), a button "Connect
   over Bluetooth" (only shown where the browser has Web Bluetooth). The rest of the page is unchanged.
 
@@ -41,7 +41,7 @@ session (restart after a change), writing sets and the firmware update. What sta
 
 - **Firmware update over Bluetooth and USB: tried on the real module** (see the last sections); until then it has the risk that a
   new firmware that does not start can only be rescued over USB.
-- **Trigger from the transmitter**: dropped as overkill on 2026-11-22, an open idea again since 2026-11-28 (see "Trigger from the transmitter").
+- **No trigger from the transmitter**: dropped (see "Trigger from the transmitter").
 - **The firmware is one**: Bluetooth is part of `engine_sets`; there is no variant without it (it can be left out with `-DBLE_LINK_ENABLED=0`).
 
 ## Several modules: name and PIN (decided 2026-11-22, built)
@@ -115,11 +115,20 @@ So over Bluetooth: a default-size set of 0.2 to 0.6 MB takes about 17 to 50 s to
   a restart that loads the changes; Bluetooth stays off after it until the next real power-up of the receiver.
 - Three wrong PINs lock the link until the next power-up, in both cases.
 
+## Quiet start and a 90 s window (2026-11-28, built, not tried on the module)
+
+Decided by the project owner; it replaces what the two sections above say about the PIN after power-up and about the 3 minutes.
+
+- **Silent after power-up:** the module advertises, but says nothing about Bluetooth.
+- **The PIN is triggered by a connection:** when a page connects, the module says the PIN, and again every 40 s until it has been entered.
+- **Window of 90 s** after a real power-up (it was 180 s). If nobody has connected by then, advertising stops until the next power-up; the Bluetooth
+  stack stays initialised. A connected page is not cut off. Reconnecting after a session without a change works only within the same 90 s.
+
 ## How the PIN is spoken (2026-11-22, tried)
 
 A short beep (`/voice/pin.wav`, 1 kHz, 0.22 s), the four digits in a row with gaps of about 160 ms (`/voice/d0.wav .. d9.wav`), a pause of 0.7 s, and
-the four digits once more. Spoken once after power-up; again (every 40 s) only while a page has connected and not yet
-entered the PIN. Until the PIN is entered, a Bluetooth session does not silence the engine output (it had cut the
+the four digits once more. Spoken when a page connects and again every 40 s until the PIN has been entered (until 2026-11-28 also once after
+power-up). Until the PIN is entered, a Bluetooth session does not silence the engine output (it had cut the
 spoken PIN into pieces before). Heard whole and without a break by the project owner after these changes.
 
 **Clearer for the 40 mm speaker (2026-11-22, "much better" by the project owner):** the spoken digits are processed by
@@ -129,13 +138,13 @@ by the beep. The same treatment may help the spoken names of the sets (`name.wav
 
 ## Trigger from the transmitter
 
-**Today there is none:** the way is the window of 3 minutes after the power-up of the receiver, with the spoken PIN, the reconnecting within the
+**There is none:** the way is the window after the power-up of the receiver, the PIN spoken when a page connects, the reconnecting within the
 window and the restart after a change (see above).
 
 - **2026-11-22:** starting Bluetooth from the transmitter (the free stick R3 held for about 3 s with the ignition off, or an extra button) was dropped
-  as overkill: the transmitter has to be paired and read for it, and it needs more code in the firmware for a rare job.
-- **2026-11-28:** an open idea again. The project owner wants a setup mode that starts only on request, by a combination of controls on the
-  transmitter, instead of Bluetooth after every power-up. Nothing is built; the proposal: `roadmap.md` ("Later").
+  as overkill.
+- **2026-11-28:** thought through again, as a setup mode started by a dedicated button, and dropped again the same day: with the PIN spoken only when
+  a page connects, the start is quiet and nothing has to be started by hand. The reasons and the gestures considered: `rejected-ideas.md`.
 
 **Digits of the PIN (2026-11-22, "much better"):** a PIN with five, six, seven and nine (5679) was hard to hear on the small speaker (five
 and nine rhyme, six and seven begin alike). The PIN is now drawn only from the digits 0, 1, 2, 3, 4, 6 and 8 (2401 PINs, enough
@@ -159,8 +168,8 @@ name text (for example "Seven. V twelve.") is the weaker way to tell sets apart;
 is what makes it recognisable. The PIN was 5679 when this was found: "much worse", and 0, 1, 2, 3, 4, 6, 8 "much better".
 
 **No same digit twice in a row (2026-11-22):** "two two" or "eight eight" runs together on the small speaker. The PIN is drawn from 0, 1, 2, 3, 4, 6, 8 so
-that a digit is never the same as the one before it: 7 x 6 x 6 x 6 = 1512 PINs. With three tries before the lock and only the 3 minutes
-after the power-up, the chance of a guess is 3/1512 (0.2 %), which is enough against someone passing by.
+that a digit is never the same as the one before it: 7 x 6 x 6 x 6 = 1512 PINs. With three tries before the lock and only the short window
+after the power-up (90 s), the chance of a guess is 3/1512 (0.2 %), which is enough against someone passing by.
 
 ## Firmware update over the link (2026-11-22, built and tried)
 
@@ -179,6 +188,12 @@ written into the editor, which was hidden: the update has its own bar under the 
 
 **The risk stays:** there is no automatic return to the old firmware (the Arduino core's bootloader has no rollback). If a new firmware does not start, only USB
 helps (`pio run -e engine_sets -t upload`; the bootloader is in the chip's ROM). The Bluetooth update therefore needs a PIN and the page warns before it writes.
+
+## Download of the released firmware (2026-11-29, built, tried with the simulated module only)
+
+Besides the file chooser the page offers the released firmware: after connecting it shows the version on the module and
+the published one, and **Download and write** downloads it, checks its size and CRC, asks and sends it as above. The
+firmware of the module did not have to change. How a version is released: `firmware-release.md`.
 
 ## Overall volume (2026-11-22)
 

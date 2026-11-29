@@ -116,14 +116,13 @@ static SetLink usbLink;
 #if BLE_LINK_ENABLED
 static SetLink bleLink;
 static BleUart bleUart;
-static uint32_t bleWindowMs = 180000;   // prototype: advertising only this long after power-up
+static uint32_t bleWindowMs = 90000;    // advertising only this long after power-up
 static Clip digitClip[10], pinWordClip;     // /voice/d0.wav .. d9.wav and pin.wav (tools/make_voice_digits.py)
 static uint32_t pinGapUntil = 0;        // the next clip of the PIN is not started before this (clip length + a short gap)              // /voice/d0.wav .. d9.wav (tools/make_voice_digits.py), speak the PIN
 static String blePin;                   // random for every power-up, spoken by the module
 static std::vector<int> pinQueue;       // the digits still to speak
-static uint32_t pinNextMs = 0;          // when the PIN is spoken again
+static uint32_t pinNextMs = 0;          // not before this: the PIN while a page is connected and has not entered it
 static bool bleWasConnected = false;
-static bool pinSpokenAtStart = false;   // the PIN is spoken once after power-up, again only while a page has connected and has not entered it
 static bool bleActive = false;          // started after a real power-up; not after the restart that follows a session
 static uint32_t bleRestartAt = 0;       // after the page has left: restart the module then
 #endif
@@ -336,8 +335,7 @@ void setup() {
   { static const char ok[] = "0123468"; blePin = ""; char prev = 0; for (int k = 0; k < 4; k++) { char c; do c = ok[esp_random() % 7]; while (c == prev); blePin += c; prev = c; } }
   bleLink.requireAuth(blePin);
   bleUart.advertise(true);
-  pinNextMs = millis() + 6000;            // after the name of the set
-  Serial.println("ble: advertising as " + adv + " for 180 s, PIN " + blePin + " (spoken by the module)");
+  Serial.println("ble: advertising as " + adv + " for 90 s, PIN " + blePin + " (spoken when a page connects)");
   }
 #endif
 }
@@ -384,7 +382,7 @@ void loop() {
     // before the PIN has been entered the link does not silence the engine: the spoken PIN would be cut into pieces
     const bool bleSession = bleLink.poll(fallback ? String() : cur.folder);
     talking = (bleSession && bleLink.isAuthed()) || talking;
-    if (bleUart.isAdvertising() && millis() > bleWindowMs) { bleUart.advertise(false); bleActive = false; Serial.println("ble: nobody came in the 3 minutes, advertising off"); }
+    if (bleUart.isAdvertising() && millis() > bleWindowMs) { bleUart.advertise(false); bleActive = false; Serial.println("ble: nobody came in the 90 s, advertising off"); }
   }
 #endif
   if (usbLink.restartDue()
@@ -405,14 +403,13 @@ void loop() {
   if (bleRestartAt && millis() > bleRestartAt) ESP.restart();
   if (bleActive) applyEnd(bleLink.takeEnd());
   if (bleActive) {
-    // the PIN: once after power-up, and again (every 40 s) only while a page is connected and has not entered it
-    const bool needPin = (bleUart.isAdvertising() && !pinSpokenAtStart) || (bleUart.isConnected() && !bleLink.isAuthed());
+    // the PIN: silent after power-up; spoken when a page connects, and again every 40 s until it has been entered
+    const bool needPin = bleUart.isConnected() && !bleLink.isAuthed();
     if (needPin && pinQueue.empty() && millis() > pinNextMs && !namePlayer.active() && !demoOn && !bleLink.isLocked()) {
       pinQueue.push_back(-1);                                   // "Pin."
       for (char c : blePin) pinQueue.push_back(c - '0');        // the digits in a row
       pinQueue.push_back(-2);                                   // a pause
       for (char c : blePin) pinQueue.push_back(c - '0');        // and once more: a digit that is missed the first time is heard again
-      pinSpokenAtStart = true;
       Serial.println("ble: speaking the PIN");
     }
     if (!pinQueue.empty() && !namePlayer.active() && millis() >= pinGapUntil) {
@@ -435,7 +432,7 @@ void loop() {
       if (bleLink.changedSinceStart()) {  // something was written, deleted or renamed: a restart loads it, Bluetooth stays off
         bleUart.advertise(false); bleActive = false; bleRestartAt = millis() + 1500;
         Serial.println("ble: the page left after a change, restarting in 1.5 s (Bluetooth stays off after it)");
-      } else if (millis() < bleWindowMs) {   // nothing changed: the page may connect again until the 3 minutes are over
+      } else if (millis() < bleWindowMs) {   // nothing changed: the page may connect again until the 90 s are over
         bleUart.advertise(true);
         Serial.println("ble: the page left, nothing changed, advertising goes on until the window is over");
       } else { bleUart.advertise(false); bleActive = false; Serial.println("ble: the page left, the window is over, advertising off"); }

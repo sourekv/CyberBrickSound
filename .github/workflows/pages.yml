@@ -1,12 +1,17 @@
-# Publishes the web app (the folder web/) on GitHub Pages.
+# Publishes the web app (the folder web/) on GitHub Pages, with the released firmware beside it.
 # Needs: the repository public (or a paid plan) and Settings > Pages > Source: "GitHub Actions".
-# It runs when web/ changes on main, or by hand (Actions > Pages > Run workflow).
+# It runs when web/ or the choice of the released firmware (firmware/RELEASE) changes on main, or by hand
+# (Actions > Pages > Run workflow).
+#
+# Firmware: only the tag named in firmware/RELEASE is built and put into web/firmware/ (the .bin and manifest.json,
+# tools/publish_firmware.py); the page downloads it from there. A change on main alone publishes no new firmware.
+# If the build fails, nothing is deployed and the published page stays as it was. docs/firmware-release.md
 name: Pages
 
 on:
   push:
     branches: [main]
-    paths: ["web/**"]
+    paths: ["web/**", "firmware/RELEASE", "tools/publish_firmware.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,6 +31,44 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Which firmware is released
+        id: release
+        run: |
+          tag=$(grep -v '^[[:space:]]*#' firmware/RELEASE | tr -d ' \t\r' | grep -m 1 . || true)
+          if [ -n "$tag" ] && ! echo "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "firmware/RELEASE: '$tag' is not a release tag like v0.2.0"; exit 1
+          fi
+          echo "released firmware: ${tag:-none}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the released source
+        if: steps.release.outputs.tag != ''
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ steps.release.outputs.tag }}
+          path: release-src
+
+      - if: steps.release.outputs.tag != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - if: steps.release.outputs.tag != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: platformio-${{ hashFiles('release-src/firmware/platformio.ini') }}
+
+      - name: Build the released firmware
+        if: steps.release.outputs.tag != ''
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          pip install platformio==6.2.0
+          pio run -d release-src/firmware -e engine_sets
+          python tools/publish_firmware.py release-src "$TAG" web/firmware
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

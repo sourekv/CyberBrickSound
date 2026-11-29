@@ -66,6 +66,7 @@ A short map of the repository. What each document says is in the table in `READM
 |---|---|
 | `project-overview.md`, `roadmap.md` | The whole project on one page; what is still open |
 | `user-guide.md`, `guide/` | The guide to the web app with its pictures |
+| `firmware-release.md` | Releasing a firmware version that the web page then offers for download |
 | `user-sounds.md` | How the sound sets and the USB protocol work inside |
 | `layers-design.md` | Design (not built yet): sample layers by rpm, a layered set format that keeps old sets working |
 | `first-install.md` | First install of a new module by cable: the firmware, the default sets, the check, what next |

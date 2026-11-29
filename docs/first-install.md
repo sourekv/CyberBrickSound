@@ -63,9 +63,9 @@ you want the default sets back.
 ## 4. What next
 
 - **Your own name and volume:** **Module name** and the **Volume** slider on the page (60 % is the default).
-- **Without a cable from now on:** switch the receiver off and on; for 3 minutes the module can be reached over Bluetooth (a beep and a spoken PIN, then
-  **Connect over Bluetooth** on the page). Sets and a new firmware (the button **Update firmware**, with `firmware/.pio/build/engine_sets/firmware.bin`
-  from `pio run -e engine_sets`) go the same way (`ble-link.md`).
+- **Without a cable from now on:** switch the receiver off and on; for 90 seconds the module can be reached over Bluetooth (**Connect over Bluetooth** on
+  the page; the module then says a beep and a PIN). Sets and a new firmware go the same way: **Download and write** for the published version
+  (`firmware-release.md`), or **Update firmware** with `firmware/.pio/build/engine_sets/firmware.bin` from `pio run -e engine_sets` (`ble-link.md`).
 - **Your own sounds:** `user-guide.md`.
 
 ## When something does not work

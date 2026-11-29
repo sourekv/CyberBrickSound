@@ -2,7 +2,7 @@
 
 What every control of the CyberBrick transmitter does in the truck with the sound module, and what our program on
 the receiver does. Valid for the current configuration `docs/cyberbrick-config/Truck_with_Engine_Sound_Data.json`
-with the `engine_sets` firmware (state of 2026-11-26). The module's servo cable goes to the receiver's **S4** header.
+with the `engine_sets` firmware (state of 2026-11-28). The module's servo cable goes to the receiver's **S4** header.
 
 ## What we added where
 
@@ -42,8 +42,8 @@ Not used yet and free for later sound functions: R3, K2..K4 (L2 is taken by the 
 Details and the reasoning in `start-stop-horn.md`; the engine's states are in `firmware/include/engine_events.h`. The
 sounds of the starter and of the horn come from the chosen sound set (`user-sounds.md`).
 
-- **After power-up the engine is silent.** The module speaks the name of the set and, shortly after, the PIN for
-  Bluetooth (`ble-link.md`).
+- **After power-up the engine is silent.** The module speaks the name of the set. The PIN for Bluetooth is spoken only
+  when a web page connects (`ble-link.md`).
 - **Ignition on** (switch from the middle to either side): the starter cranks (the set's `start.wav`, as long as the
   file), the engine catches with a short rev and settles to idle. If the switch is already on a side when the data
   arrives, the starter runs at once.
@@ -84,7 +84,8 @@ holds the files for them (`user-sounds.md`, "Files of a set").
 | **Reverse**: no shift | the stick pushed the other way from forward |
 | **The engine starts without the starter** | the throttle moved while the engine is off, so that the truck never moves in silence |
 | **The shape of the stop** | the rpm at the moment of the stop: from full throttle it sounds different from one at idle |
-| **Spoken name of the set** at power-up, and the **Bluetooth PIN** | the power-up of the module; the PIN again while a web page is connected and has not entered it |
+| **Spoken name of the set** at power-up | the power-up of the module |
+| **Bluetooth PIN** | a web page connecting over Bluetooth; again while it is connected and has not entered it |
 | **Status LED** (not a sound): a blue flash after power-up, red without data, dim green at rest, brightening cyan with the throttle | the state of the data and the throttle |
 
 Not effects, but worth knowing: the engine state is held over a data gap of up to 2 s, and the speaker EQ corrects the sound for the box.

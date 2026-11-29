@@ -27,14 +27,14 @@ Press **Connect over USB** and choose the module's USB port in the browser's lis
 "USB Serial Device (COM5)"). When it works the line next to the button reads "Connected, firmware 0.1.0+..., built
 ..." and the list of sets appears. The firmware version is also under the list.
 
-**Over Bluetooth** (without a cable, with the module in the model): switch the receiver on and listen: the module says a beep and
-a four digit PIN, twice. Press **Connect over Bluetooth**, choose `CBSound` and enter the PIN. You can connect for 3
-minutes after the power-up. After you have written or deleted a set the module restarts and Bluetooth stays off until you
-switch the receiver off and on again. Needs Chrome or Edge with Bluetooth in the computer. USB works at any time.
+**Over Bluetooth** (without a cable, with the module in the model): switch the receiver on, press **Connect over Bluetooth**
+within 90 seconds and choose `CBSound`. Only then the module says a beep and a four digit PIN, twice; enter it. After you
+have written or deleted a set the module restarts and Bluetooth stays off until you switch the receiver off and on again.
+Needs Chrome or Edge with Bluetooth in the computer. USB works at any time.
 
 The PIN is made only of the digits 0, 1, 2, 3, 4, 6 and 8: the digits 5, 7 and 9 are hard to tell apart on the small speaker
-(five and nine rhyme, six and seven begin alike) and are therefore not used. If you do not catch the PIN, switch the
-receiver off and on again, or connect from the page and the module says it again.
+(five and nine rhyme, six and seven begin alike) and are therefore not used. If you do not catch the PIN, wait: the module
+repeats it every 40 seconds until it has been entered.
 
 **Simulated module** lets you try the whole app without hardware: it holds the default sets, everything works, and
 nothing is written anywhere. Changes are gone when you close the app.
@@ -52,10 +52,17 @@ starter, horn and shift; the spoken names and the PIN are at full level already,
 
 ### Update the firmware
 
-The button **Update firmware** (above the list of sets) writes a new firmware to the module, over USB or over Bluetooth, whichever you are connected by. Choose
-the file `firmware.bin` that `pio run -e engine_sets` makes (`firmware/.pio/build/engine_sets/firmware.bin`). The page checks it, asks, shows the progress (about
-30 s over USB, about a minute over Bluetooth) and the module restarts with it. The sets in the module stay. If a new firmware does not start, the module can only
-be fixed over USB: `pio run -e engine_sets -t upload`.
+The new firmware goes to the module over USB or over Bluetooth, whichever you are connected by. There are two ways:
+
+- **The published firmware:** the line **Firmware** (under the list of sets) says which version is published and which one the module has. Press **Download and
+  write** and confirm: the page downloads the file, checks it and writes it. It needs internet; as long as no version has been released, the line says so
+  (`firmware-release.md`).
+- **A file of your own:** the button **Update firmware** (above the list of sets). Choose the file `firmware.bin` that `pio run -e engine_sets` makes
+  (`firmware/.pio/build/engine_sets/firmware.bin`).
+
+Either way the page checks the file, asks, shows the progress (about 30 s over USB, about a minute over Bluetooth) and the module restarts with it. The sets in
+the module stay. Nothing is written without your confirmation. If a new firmware does not start, the module can only be fixed over USB:
+`pio run -e engine_sets -t upload`.
 
 ## 2. The list of sets
 
@@ -135,5 +142,4 @@ original: press **Number only** (or make a new name) so that it says its own num
 
 ## What is not in the app yet
 
-Checking whether the module's firmware is the newest, and updating it from the app (planned, see `roadmap.md`),
-and help with finding the loop points of a recording.
+Help with finding the loop points of a recording.

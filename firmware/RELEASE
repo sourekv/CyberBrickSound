@@ -1,0 +1,6 @@
+# The firmware the web page offers for download: one line with a release tag, for example v0.2.0.
+# No such line: nothing is published and the page offers only a file the user chooses.
+#
+# GitHub builds the tagged source and puts the file beside the page (.github/workflows/pages.yml).
+# Name only a version that has been tried on the module: a module whose new firmware does not start
+# can only be fixed over USB. How to release: docs/firmware-release.md

@@ -1,6 +1,6 @@
 # Roadmap: what is open
 
-Status: 2026-11-28. The one place for everything that is still open: decisions, checks on hardware and the plans for
+Status: 2026-11-29. The one place for everything that is still open: decisions, checks on hardware and the plans for
 later. What has been done is in the short list at the end ("Done"), with a pointer to the document that describes it. The
 other documents describe what exists and link here for what is missing. Ideas that were dropped, with the reasons (among them Wi-Fi for the sets and the firmware, in favour of Bluetooth), are in
 `rejected-ideas.md`.
@@ -24,6 +24,10 @@ other documents describe what exists and link here for what is missing. Ideas th
 - **Lower sockets** (option, open): 3.5 mm female strips with short pins would make the stack about 5 mm lower; try one pair first (`shield-pcb.md`, "lower sockets").
 - **The loaded layer** of the truck sound (`LOADED_GAIN`, `LOADED_RATE_SCALE`): set from measured values, not by ear.
 - **`engine_diesel`** (an earlier variant): never run on hardware.
+- **Quiet start of Bluetooth** (built 2026-11-28, compiled, not flashed): silent after power-up, the PIN when a page connects, a window of 90 s
+  (`ble-link.md`). Also whether 90 s are enough to get connected.
+- **Download of the released firmware** (built 2026-11-29, tried with the simulated module only): release the first version (0.2.0), see the workflow
+  run on GitHub, then download it into the module with a USB cable at hand; also from the page opened from the disk; then redo the guide picture `guide/03-list.png` (`firmware-release.md`).
 
 ## Sound features not done yet
 
@@ -49,31 +53,12 @@ Not started; recorded so the design does not block them.
 - **First install of a new module from the web page** (design 2026-11-26, nothing built): flashing a blank module from Chrome or Edge, without
   PlatformIO (`web-install-design.md`). The trial waits until a spare blank ESP32-S3-Zero-N8R8 is available. Its build job could also supply the
   online firmware file of the next item.
-- **A setup mode on request, started from the transmitter** (idea, noted 2026-11-25, extended 2026-11-28; not designed, nothing built or measured):
-  **one** setup mode for the sound programming over Bluetooth and for learning the controls (next item), entered only on request, by a combination of
-  controls on the transmitter. A power-up without it stays quiet: no Bluetooth and no spoken PIN (today both come after every power-up,
-  `ble-link.md`). A trigger from the transmitter was dropped as overkill on 2026-11-22 and is an open idea again (`ble-link.md`,
-  "Trigger from the transmitter").
-  - Proposed combination: the right stick up or down (R3) **and** the right shoulder stick to a side (R1), both at the end stop, held for 3 s.
-    In today's CyberBrick configuration neither moves anything on the truck (`controls.md`), no new part is needed, and the long press of K1 is not
-    touched. It is tied to the fixed channels R3 and R1, so it does not depend on what has been learned; it must not depend on the ignition or the
-    throttle, which may not be learned yet.
-  - Earlier candidates: three short presses of a free button K2..K4 (needs one more momentary button module if only K1 is fitted), or three long
-    presses of K1 (no new part, but a long press of K1 restarts the receiver program, so the gaps in the data have to be measured first).
-  - To check: that both controls can be held at the same time on the transmitter; that the horn (R1) stays silent, or may sound, while the
-    combination is held; that R3 and R1 are free in the configurations of other models.
-  - Limit: the combination needs the channel data (`uart_forward.py` on the receiver). With the older single servo signal or without a receiver there
-    is no way into Bluetooth; USB remains.
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
   the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
   `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,
-  the rest value and the threshold in NVS; the web app could show the result on a page "Controls". Learning would be part of the setup mode above and
-  would need no computer; programming the sounds still needs the web page and the PIN.
-- **Firmware file for the page, online** (the open part of the firmware update): where the page gets `firmware.bin` from instead of a file the user
-  chooses. From git once the repo is public: the built `firmware.bin` attached to a GitHub release, fetched through a host that allows it from the
-  page (raw.githubusercontent.com or cdn.jsdelivr.net/gh/..., by the release tag; GitHub's own release downloads do not allow a page to read them),
-  with a small manifest (version, date, checksum); it does not work from `file://`. The page then also knows the newest version and can say "on
-  the module 1.2, available 1.3". Until then the file chooser is the way.
+  the rest value and the threshold in NVS; the web app could show the result on a page "Controls". How the learning
+  would be started is open: there is no setup mode on the transmitter (`rejected-ideas.md`); starting it from the web page, in the same session as
+  the sounds, is one way (not decided).
 - **Shield revision ID by a resistor** (considered 2026-11-16, not planned). A resistor (or a divider) on the shield on a free pin of the Zero's right
   column, read by the firmware at start (ADC), would tell one firmware which shield revision the Zero is plugged into; no resistor (breadboard) would mean
   "prototype" and the default setting. The firmware runs on the Zero, which can be moved between boards, so the ID belongs to the shield. Not worth it
@@ -105,8 +90,9 @@ The detail is in the document named at the end of each line.
   file the user chooses, checked and confirmed first. Not by esptool-js: the page's own protocol (`@fwput`, `@fww`, `@fwend`) was simpler and is tried on the
   real module (`ble-link.md`).
 - **Sound sets and firmware update over Bluetooth Low Energy** (2026-11-22): in the one firmware `engine_sets`; a window of 3 minutes after the power-up, a
-  spoken random PIN (digits that are easy to hear), a name of the module, reconnecting, a restart after a change; no trigger from the transmitter (an open idea
-  again since 2026-11-28, see "Later") (`ble-link.md`). Why Bluetooth rather than Wi-Fi is in the same document.
+  spoken random PIN (digits that are easy to hear), a name of the module, reconnecting, a restart after a change; no trigger from the transmitter
+  (`rejected-ideas.md`); since 2026-11-28 the window is 90 s and the PIN is spoken only on a connection, see "To check on hardware"
+  (`ble-link.md`). Why Bluetooth rather than Wi-Fi is in the same document.
 - **Sample layers by rpm** (2026-11-22): several loops at different steady speeds, crossfaded; sets without them play as before; the page edits and previews
   them (`layers-design.md`).
 - **Overall volume of the module** (2026-11-22): `@volume`, kept in NVS, a slider on the page (`ble-link.md`, `user-guide.md`).

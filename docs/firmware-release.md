@@ -1,0 +1,66 @@
+# Releasing the firmware for the web page
+
+Status: 2026-11-29: built; tried locally with the simulated module. Not yet run on GitHub, no version released this way
+and no download written into a real module.
+
+The web page offers one firmware for download: the released one. The user connects, sees the version on the module and
+the published one, presses **Download and write** and confirms; the page downloads the file, checks its size and CRC and
+sends it over the link in use (`ble-link.md`, "Firmware update over the link"). Nothing is saved on the computer and
+nothing is written without the question. **Update firmware** (a file the user chooses) stays.
+
+## Why a release is a separate step
+
+A module whose new firmware does not start does not return to the old one and can only be fixed over USB. Therefore a
+change on `main` publishes no firmware: only the tag named in `firmware/RELEASE` is built, and a version goes there only
+after it has been tried on the module.
+
+## How to release a version
+
+The tag `v0.1.0` marks an early state that was not tried; the first version released for the page would be `0.2.0`.
+
+1. Raise `FW_VERSION` in `firmware/include/version.h` and commit.
+2. Build it (`pio run -d firmware -e engine_sets`), write it to the module and try it.
+3. Tag that commit and push both:
+
+   ```
+   git tag -a v0.2.0 -m "Firmware 0.2.0: what is new, what was tried"
+   git push origin main v0.2.0
+   ```
+
+4. Write the tag as a line of its own into `firmware/RELEASE`, commit and push.
+5. Watch GitHub, Actions, "Pages". Then connect from the page: it should show the new version.
+   After the first release, try the download into the module once with a USB cable at hand.
+
+To withdraw a version, put the previous tag back into `firmware/RELEASE` (or remove the line) and push.
+
+## What happens on GitHub
+
+`.github/workflows/pages.yml` reads the tag, checks out the tagged source, builds `engine_sets` and runs
+`tools/publish_firmware.py`, which puts into `web/firmware/` the file `engine_sets-<version>-<commit>.bin` and
+`manifest.json` (version, commit, build date, file name, size, CRC-32). The folder `web/` is then deployed as before.
+The tag must be `v<FW_VERSION>` of the tagged source, otherwise the job fails. If anything fails, nothing is deployed
+and the published page stays as it was.
+
+The published file is built by GitHub from the tag; it is not byte for byte the file that was tried. The source and the
+platform (`espressif32@6.9.0`, PlatformIO 6.2.0) are the same, the build date differs.
+
+A tag cannot deploy the page by itself: the environment `github-pages` accepts deployments from `main` only. That is why
+the choice is a file on `main`.
+
+## The page
+
+It reads `manifest.json` in the folder `firmware/` beside itself after connecting; a page opened from the disk reads it from
+`https://sourekv.github.io/cyberbrick_sound/` (GitHub Pages allows that; not tried from a `file://` page). Without
+internet or without a released version it says so and offers only the file chooser. So after connecting the page makes a
+request to GitHub, also when nothing is updated.
+
+## Trying the page locally
+
+```
+pio run -d firmware -e engine_sets
+python tools/publish_firmware.py . v0.1.0 web/firmware
+python -m http.server 8765 --directory web
+```
+
+The tag in the second line is `v<FW_VERSION>` of the working tree. Open `http://localhost:8765/` and use the simulated
+module. Delete `web/firmware/` afterwards (it is ignored by git).

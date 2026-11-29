@@ -50,6 +50,9 @@ The files are not committed. A GitHub Actions job builds them and publishes them
 can be attached to the GitHub release, so that old versions stay available. The page itself keeps being published on changes of `web/`; that
 run has to take the files of the latest release, otherwise it would publish a page without them.
 
+Since 2026-11-29 the Pages workflow does this for the update from the page: it builds the tag named in `firmware/RELEASE` and puts the `.bin` and a
+manifest of its own into `web/firmware/` (`firmware-release.md`). An installer would add its files to the same job.
+
 `make_default_sets.py` without Piper takes the spoken names from the repository, so the job needs no speech engine. Check that its output in
 the job is the same as on a developer's computer.
 
