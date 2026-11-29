@@ -115,7 +115,7 @@ So over Bluetooth: a default-size set of 0.2 to 0.6 MB takes about 17 to 50 s to
   a restart that loads the changes; Bluetooth stays off after it until the next real power-up of the receiver.
 - Three wrong PINs lock the link until the next power-up, in both cases.
 
-## Quiet start and a 90 s window (2026-11-28, built, not tried on the module)
+## Quiet start and a 90 s window (2026-11-28, built; tried 2026-11-29)
 
 Decided by the project owner; it replaces what the two sections above say about the PIN after power-up and about the 3 minutes.
 
@@ -123,6 +123,9 @@ Decided by the project owner; it replaces what the two sections above say about 
 - **The PIN is triggered by a connection:** when a page connects, the module says the PIN, and again every 40 s until it has been entered.
 - **Window of 90 s** after a real power-up (it was 180 s). If nobody has connected by then, advertising stops until the next power-up; the Bluetooth
   stack stays initialised. A connected page is not cut off. Reconnecting after a session without a change works only within the same 90 s.
+
+On the module (2026-11-29, firmware `0.2.0+bca53e2`): silent about the PIN after power-up, the page connects and the PIN works; the engine and the
+horn work. Whether 90 s are enough will show in use.
 
 ## How the PIN is spoken (2026-11-22, tried)
 
@@ -189,11 +192,13 @@ written into the editor, which was hidden: the update has its own bar under the 
 **The risk stays:** there is no automatic return to the old firmware (the Arduino core's bootloader has no rollback). If a new firmware does not start, only USB
 helps (`pio run -e engine_sets -t upload`; the bootloader is in the chip's ROM). The Bluetooth update therefore needs a PIN and the page warns before it writes.
 
-## Download of the released firmware (2026-11-29, built, tried with the simulated module only)
+## Download of the released firmware (2026-11-29, built and tried)
 
 Besides the file chooser the page offers the released firmware: after connecting it shows the version on the module and
 the published one, and **Update to ...** downloads it, checks its size and CRC, asks and sends it as above. The
 firmware of the module did not have to change. How a version is released: `firmware-release.md`.
+
+**Tried on the real module** (2026-11-29, over Bluetooth): from `0.1.0+444278e` to the published `0.2.0+bca53e2`, 1.05 MB in 1 min 7 s (16 kB/s).
 
 ## Overall volume (2026-11-22)
 

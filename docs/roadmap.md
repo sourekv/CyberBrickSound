@@ -24,11 +24,8 @@ other documents describe what exists and link here for what is missing. Ideas th
 - **Lower sockets** (option, open): 3.5 mm female strips with short pins would make the stack about 5 mm lower; try one pair first (`shield-pcb.md`, "lower sockets").
 - **The loaded layer** of the truck sound (`LOADED_GAIN`, `LOADED_RATE_SCALE`): set from measured values, not by ear.
 - **`engine_diesel`** (an earlier variant): never run on hardware.
-- **Quiet start of Bluetooth** (built 2026-11-28, compiled, not flashed): silent after power-up, the PIN when a page connects, a window of 90 s
-  (`ble-link.md`). Also whether 90 s are enough to get connected.
-- **Download of the released firmware** (built and 0.2.0 released 2026-11-29; the published file loads and checks out in the page, also from the page
-  opened from the disk in headless Edge): not yet confirmed that a downloaded file was written into the real module; try it with a USB cable at hand
-  (`firmware-release.md`).
+- **The Bluetooth window of 90 s:** whether it is enough in use (the quiet start itself is confirmed on the module with 0.2.0, 2026-11-29;
+  `ble-link.md`).
 
 ## Sound features not done yet
 
@@ -87,6 +84,8 @@ The detail is in the document named at the end of each line.
   "First power-up of rev A").
 - **User-changeable sounds** (planned 2026-11-08, working on the module since 2026-11-15): sound sets in the data partition, a web page (Web Serial) that
   lists, tests, edits, writes and deletes them, spoken names, default sets (`user-sounds.md`, `user-guide.md`).
+- **Download of the released firmware** (2026-11-29): the page downloads the released version and writes it, tried on the real module over Bluetooth;
+  a version is released by naming its tag in `firmware/RELEASE`, the first one is 0.2.0 (`firmware-release.md`).
 - **Firmware check and update on the web page** (2026-11-22): the version is shown; the update goes over USB and Bluetooth into the other app slot, with a
   file the user chooses, checked and confirmed first. Not by esptool-js: the page's own protocol (`@fwput`, `@fww`, `@fwend`) was simpler and is tried on the
   real module (`ble-link.md`).
