@@ -139,7 +139,7 @@ horn work. Whether 90 s are enough will show in use.
   firmware, as long as not every try loses a piece. **Edit** and **Copy** show their progress above the list of sets from the click on.
 
 **Tried on the real module** (2026-11-29, over Bluetooth, firmware `0.2.1+84acadf-dirty`): **Copy** of the set 01 worked and the changed copy was
-written as set 13. Not recorded whether the page had to read a file again.
+written as set 13. Not recorded whether the page had to read a file again. Released for the web page as 0.2.1 the same day (`firmware-release.md`).
 
 ## The page while connecting (2026-11-29, built; connecting tried on the real module)
 

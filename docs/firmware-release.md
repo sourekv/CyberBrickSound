@@ -3,7 +3,8 @@
 Status: 2026-11-29: built and tried on the real module. Version 0.2.0 is the first released one: it was written into
 the module from a file over Bluetooth, released, and then, from a module put back to `0.1.0+444278e`, the page downloaded
 it and wrote it over Bluetooth (1.05 MB in 1 min 7 s); the module restarted and reports `0.2.0+bca53e2`. The silence
-after power-up, the engine and the horn of 0.2.0 were confirmed the same day, after the release.
+after power-up, the engine and the horn of 0.2.0 were confirmed the same day, after the release. Version 0.2.1 (reading
+over Bluetooth) was released the same day, after the owner had tried the clean build `0.2.1+0574263` on the module.
 
 The web page offers one firmware for download: the released one. The user connects, sees the version on the module and
 the published one in the box **Firmware**, presses **Update to ...** and confirms; the page downloads the file, checks its

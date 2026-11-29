@@ -24,7 +24,6 @@ other documents describe what exists and link here for what is missing. Ideas th
 - **Lower sockets** (option, open): 3.5 mm female strips with short pins would make the stack about 5 mm lower; try one pair first (`shield-pcb.md`, "lower sockets").
 - **The loaded layer** of the truck sound (`LOADED_GAIN`, `LOADED_RATE_SCALE`): set from measured values, not by ear.
 - **`engine_diesel`** (an earlier variant): the firmware never ran on hardware; its recording is the default set `13_diesel_car` (`user-sounds.md`).
-- **Release firmware 0.2.1** (reading over Bluetooth; on the module and tried 2026-11-29, not released; `ble-link.md`, `firmware-release.md`).
 - **The Bluetooth window of 90 s:** whether it is enough in use (the quiet start itself is confirmed on the module with 0.2.0, 2026-11-29;
   `ble-link.md`).
 

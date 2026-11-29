@@ -4,4 +4,4 @@
 # GitHub builds the tagged source and puts the file beside the page (.github/workflows/pages.yml).
 # Name only a version that has been tried on the module: a module whose new firmware does not start
 # can only be fixed over USB. How to release: docs/firmware-release.md
-v0.2.0
+v0.2.1
