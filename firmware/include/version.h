@@ -6,7 +6,7 @@
 // was made from, with "-dirty" when there were uncommitted changes, and the build date. So the full version
 // "0.1.0+7da2aa8" says exactly which code runs, also for builds between releases.
 
-#define FW_VERSION "0.1.0"
+#define FW_VERSION "0.2.0"
 
 #ifndef FW_GIT
 #define FW_GIT "unknown"   // built without version.py or outside git
