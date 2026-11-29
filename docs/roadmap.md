@@ -49,8 +49,8 @@ Not started; recorded so the design does not block them.
   `controls.md`, "How the program starts by itself"). It should name what the transmitter and the receiver need to have free: S4, the L2 channel,
   and the controls of the ignition (3-position switch, L1) and of the horn (R1). It should use pictures of the app.
 - **First install of a new module from the web page** (design 2026-11-26, nothing built): flashing a blank module from Chrome or Edge, without
-  PlatformIO (`web-install-design.md`). The trial waits until a spare blank ESP32-S3-Zero-N8R8 is available. Its build job could also supply the
-  online firmware file of the next item.
+  PlatformIO (`web-install-design.md`). The trial waits until a spare blank ESP32-S3-Zero-N8R8 is available. Its files would be added to the build
+  job that already publishes the released firmware beside the page (`firmware-release.md`).
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
   the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
   `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,
