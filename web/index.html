@@ -58,6 +58,7 @@ td.actions { white-space: nowrap; text-align: right; }
 .bar > div { height: 100%; background: var(--accent); width: 0; }
 .progress { height: 24px; background: var(--chip); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; margin-top: 4px; }
 .progress > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+#secFw .progtext:empty { display: none; }
 .progtext { margin-top: 12px; font-weight: 600; min-height: 1.4em; }
 #toast { position: fixed; right: 16px; bottom: 16px; max-width: min(420px, calc(100vw - 32px)); padding: 14px 18px; border-radius: 10px; font-weight: 600;
   background: var(--ok); color: var(--accent-ink); box-shadow: 0 6px 24px rgba(0,0,0,.28); opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .25s; pointer-events: none; z-index: 50; }
@@ -175,10 +176,23 @@ details.guide li { margin-bottom: 4px; }
   </details>
   </section>
 
+  <section id="secFw" class="hidden">
+    <h2 style="margin:0 0 8px">Firmware</h2>
+    <div id="fwModuleText"></div>
+    <div class="hint" id="fwOnlineText" style="margin-top:4px"></div>
+    <div class="row" style="margin-top:10px">
+      <button id="btnFwOnline" class="small hidden" title="download the published firmware and write it to the module, after a question; the module restarts with it"></button>
+      <button id="btnFw" class="small" title="write a firmware file from this computer (the .bin of engine_sets) to the module, after a question; the module restarts with it">From a file...</button>
+      <input id="fwFile" type="file" accept=".bin" class="hidden">
+    </div>
+    <div id="fwProgText" class="progtext"></div>
+    <div class="progress hidden" id="fwProg"><div id="fwBar"></div></div>
+  </section>
+
   <section id="secSets" class="hidden">
     <div class="row" style="justify-content:space-between">
       <h2 style="margin:0">On the module</h2>
-      <div class="row"><button id="btnRefresh" class="small">Refresh</button><button id="btnFw" class="small" title="write a new firmware (the .bin of engine_sets) to the module, over the link you are connected by; the module restarts with it">Update firmware</button><input id="fwFile" type="file" accept=".bin" class="hidden"><button id="btnName" class="small" title="the name of this module (for several modules); kept in the module, shown when connecting over Bluetooth">Module name</button><button id="btnNew" class="small">New empty set</button></div>
+      <div class="row"><button id="btnRefresh" class="small">Refresh</button><button id="btnName" class="small" title="the name of this module (for several modules); kept in the module, shown when connecting over Bluetooth">Module name</button><button id="btnNew" class="small">New empty set</button></div>
     </div>
     <div class="tablewrap" style="margin-top:8px">
       <table>
@@ -192,13 +206,6 @@ details.guide li { margin-bottom: 4px; }
       <strong id="volText" style="min-width:3em">60 %</strong>
       <span class="hint">of the whole module, kept in it; 60 % is the level before it could be set; heard with the next Test</span>
     </div>
-    <div class="row" style="margin-top:12px">
-      <strong style="min-width:5em">Firmware</strong>
-      <span class="hint" id="fwOnlineText"></span>
-      <button id="btnFwOnline" class="small hidden" title="download the published firmware and write it to the module, after a question; the module restarts with it">Download and write</button>
-    </div>
-    <div id="fwProgText" class="progtext"></div>
-    <div class="progress hidden" id="fwProg"><div id="fwBar"></div></div>
     <div class="hint" id="spaceText" style="margin-top:10px"></div>
     <div class="bar"><div id="spaceBar"></div></div>
   </section>
@@ -276,7 +283,7 @@ details.guide li { margin-bottom: 4px; }
 <script>
 "use strict";
 const RATE = 22050;
-const PAGE_VERSION = "2026-11-29 (download of the published firmware)";   // shown in the log, to tell a cached old page from a new one
+const PAGE_VERSION = "2026-11-29 b (everything about the firmware in one box)";   // shown in the log, to tell a cached old page from a new one
 const CHUNK = 3072;                       // bytes per @w line (4096 base64 characters, set_link.h)
 const SPEAKER_BOX_EQ = [                  // LAB_EQ (firmware/include/engine_lab_data.h): the 30 ml box, 40 mm speaker
   [1.10869112, -2.21738224, 1.10869112, -1.92739111, 0.928925821],
@@ -977,10 +984,10 @@ async function connect(sim, ble) {
     }
     setStatus(sim ? "Simulated module (nothing is written to a real module)." : ble ? "Connected over Bluetooth." : "Connected.", "ok");
     $("btnConnect").classList.add("hidden"); $("btnSim").classList.add("hidden"); $("btnBle").classList.add("hidden"); $("btnDisconnect").classList.remove("hidden");
-    $("secSets").classList.remove("hidden");
+    $("secFw").classList.remove("hidden"); $("secSets").classList.remove("hidden");
     await refresh();
     checkPublished();                                        // not awaited: the page does not wait for the internet
-    if (!sim && info && info.fw) setStatus((ble ? "Connected over Bluetooth" : "Connected") + (info.name ? " to " + info.name : "") + ", firmware " + info.fw + (info.built && info.built !== "-" ? ", built " + info.built : "") + ".", "ok");
+    if (!sim && info && info.name) setStatus((ble ? "Connected over Bluetooth" : "Connected") + " to " + info.name + ".", "ok");
   } catch (e) {
     if (e.name === "NotFoundError") { setStatus("No port chosen.", "muted"); return; }
     log(e.message, "err"); setStatus(e.message, "err");
@@ -991,7 +998,7 @@ function disconnected(bleEnded) {
   transport = null; link = null;
   $("btnConnect").classList.remove("hidden"); $("btnSim").classList.remove("hidden"); $("btnDisconnect").classList.add("hidden");
   if ("bluetooth" in navigator) $("btnBle").classList.remove("hidden");
-  $("secSets").classList.add("hidden"); $("secEdit").classList.add("hidden");
+  $("secFw").classList.add("hidden"); $("secSets").classList.add("hidden"); $("secEdit").classList.add("hidden");
   if (bleEnded) {
     setStatus("Bluetooth session over. After a change the module restarts and Bluetooth stays off until the receiver is switched off and on again; otherwise you can connect again within 90 seconds after the power-up.", "muted");
     notify("Bluetooth session over (after a change the module restarts and Bluetooth is off until the next power-up).");
@@ -1071,10 +1078,10 @@ function renderSets() {
   { const known = info.volume !== undefined, v = known ? +info.volume : 60;
     $("volRange").value = v; $("volText").textContent = known ? v + " %" : "-";
     $("volRange").disabled = !known;                                   // an older firmware does not know @volume
-    $("volRange").title = known ? "" : "this firmware has no overall volume: update the firmware (Update firmware)"; }
+    $("volRange").title = known ? "" : "this firmware has no overall volume: update it in the box Firmware"; }
+  renderFirmware();
   const total = +info.total || 0, free = +info.free || 0;
-  $("spaceText").textContent = total ? `${kB(total - free)} of ${kB(total)} used, ${kB(free)} free` +
-    (info && info.fw ? ` · firmware ${info.fw}` + (info.built && info.built !== "-" ? `, built ${info.built}` : "") : "") : "";
+  $("spaceText").textContent = total ? `${kB(total - free)} of ${kB(total)} used, ${kB(free)} free` : "";
   $("spaceBar").style.width = total ? ((total - free) / total * 100).toFixed(1) + "%" : "0";
   syncStop();
 }
@@ -1096,24 +1103,24 @@ function firmwareProblem(bytes) {
   return "";
 }
 async function updateFirmware(file) {
-  await writeFirmware(file.name, new Uint8Array(await file.arrayBuffer()), "");
+  await writeFirmware("the file " + file.name, new Uint8Array(await file.arrayBuffer()), "");
 }
-async function writeFirmware(name, bytes, remark) {
+async function writeFirmware(what, bytes, remark) {
   const bad = firmwareProblem(bytes);
-  if (bad) { notify("Not written: " + bad, true); log("firmware " + name + ": " + bad, "err"); return; }
-  const ble = transport instanceof BleTransport, secs = Math.round(bytes.length / (ble ? 12000 : 40000));
-  const ok = window.confirm((remark ? remark + String.fromCharCode(10, 10) : "") +
-    `Write the firmware ${name} (${kB(bytes.length)}, CRC ${hex8(crc32(bytes))}) to the module over ${ble ? "Bluetooth" : "USB"}?` + String.fromCharCode(10, 10) +
-    `It takes about ${fmtTime(secs)}. Do not switch the module off meanwhile. The module restarts with the new firmware` + (ble ? " and Bluetooth stays off until the receiver is switched off and on again" : "") + "." +
-    String.fromCharCode(10, 10) + "If the new firmware does not start, the module can only be fixed over USB (pio run -e engine_sets -t upload).");
+  if (bad) { notify("Not written: " + bad, true); log("firmware, " + what + ": " + bad, "err"); return; }
+  const ble = transport instanceof BleTransport, secs = Math.round(bytes.length / (ble ? 12000 : 40000)), para = String.fromCharCode(10, 10);
+  const ok = window.confirm((remark ? remark + para : "") +
+    `Write ${what} (${kB(bytes.length)}) to the module over ${ble ? "Bluetooth" : "USB"}?` + para +
+    `It takes about ${fmtTime(secs)}. Do not switch the module off meanwhile.` + para +
+    "If the new firmware does not start, only USB can fix the module.");
   if (!ok) return;
   await guarded(async () => {
     progressStart(bytes.length, { t: "fwProgText", b: "fwBar", box: "fwProg" });
     $("fwProgText").textContent = "Preparing the module (it erases the other app slot, a few seconds)...";
     const r = await link.fwUpdate(bytes, (n) => progressSet(n, "Writing the firmware"));
     progressSet(bytes.length, "Firmware written");
-    log("firmware " + name + " written: " + r.ok, "ok");
-    notify("Done: the firmware is written, the module restarts with it.");
+    log("firmware, " + what + ", CRC " + hex8(crc32(bytes)) + ", written: " + r.ok, "ok");
+    notify("Done: the firmware is written, the module restarts with it." + (ble ? " Switch the receiver off and on, then connect again." : ""));
   });
 }
 
@@ -1123,40 +1130,47 @@ async function writeFirmware(name, bytes, remark) {
 // from the public page. Nothing is written by itself: the button downloads, checks the size and the CRC and asks.
 const FW_PUBLIC = "https://sourekv.github.io/cyberbrick_sound/firmware/";
 const FW_BASE = location.protocol === "file:" ? FW_PUBLIC : "firmware/";
-let published = null;                                          // the manifest, once read
+let published = null, publishedNote = "";                      // the manifest once read, otherwise what to say instead
 
 function manifestProblem(m) {
   if (!m || !/^\d+\.\d+\.\d+$/.test(m.version) || !/^[0-9a-z-]+$/.test(m.git)) return "no version in it";
   if (!/^[\w.+-]+\.bin$/.test(m.file) || !(m.size > 0) || !/^[0-9a-f]{8}$/.test(m.crc32)) return "no file, size or CRC in it";
   return "";
 }
-// what to say and offer: onModule is @info fw= ("0.1.0+7da2aa8"; an old firmware says nothing), m the manifest
+// what to say and offer: onModule is @info fw= ("0.1.0+7da2aa8"; an old firmware says nothing), m the manifest.
+// The button is always there; it is highlighted only for a newer version. remark opens the question before writing.
 function firmwareOffer(onModule, m) {
   const full = m.version + "+" + m.git, label = full + (m.built ? ", built " + m.built : "");
-  if (onModule === full) return { text: "The module has the published firmware " + full + ".", offer: false, remark: "" };
+  const say = (text, button, primary, remark) => ({ text, button, primary: !!primary, remark: remark || "" });
+  if (onModule === full) return say("The module has the published version.", `Write ${m.version} again`, false, "The module already has this version.");
   const have = /^(\d+)\.(\d+)\.(\d+)/.exec(onModule || ""), want = m.version.split(".").map(Number);
-  if (!have) return { text: `Published: ${label} (the module does not say its version).`, offer: true, remark: "" };
+  if (!have) return say(`Published: ${label}.`, `Write ${m.version}`);
   let d = 0;
   for (let i = 0; i < 3 && !d; i++) d = want[i] - +have[i + 1];
-  if (d > 0) return { text: `A newer firmware is published: ${label} (the module has ${onModule}).`, offer: true, remark: "" };
+  if (d > 0) return say(`A newer version is published: ${label}.`, `Update to ${m.version}`, true);
   if (d < 0) {
-    const older = `The published firmware ${full} is OLDER than the one on the module (${onModule}).`;
-    return { text: older, offer: true, remark: older };
+    const older = `The published version ${full} is OLDER than the one on the module.`;
+    return say(older, `Go back to ${m.version}`, false, older);
   }
-  const other = `Published: ${label}. The module has another build of the same version (${onModule}).`;
-  return { text: other, offer: true, remark: other };
+  const other = `Published: ${label}, another build of the version on the module.`;
+  return say(other, `Write ${m.version}`, false, other);
 }
-function showPublished(text, offer) {
-  $("fwOnlineText").textContent = text;
-  $("btnFwOnline").classList.toggle("hidden", !offer);
+function renderFirmware() {
+  const built = info.built && info.built !== "-" ? ", built " + info.built : "";
+  $("fwModuleText").textContent = info.fw === "simulated" ? "On the module: simulated, no real firmware." :
+    info.fw ? `On the module: ${info.fw}${built}` : "On the module: a firmware that does not say its version.";
+  const o = published ? firmwareOffer(info.fw, published) : null, b = $("btnFwOnline");
+  $("fwOnlineText").textContent = o ? o.text : publishedNote;
+  b.textContent = o ? o.button : "";
+  b.classList.toggle("hidden", !o);
+  b.classList.toggle("primary", !!o && o.primary);
 }
 async function checkPublished() {
-  published = null;
-  showPublished("Looking for a published firmware...", false);
-  let text = "";
+  published = null; publishedNote = "Looking for a published firmware...";
+  renderFirmware();
   try {
     const r = await fetch(FW_BASE + "manifest.json", { cache: "no-store" });
-    if (r.status === 404) text = "No firmware is published for download yet; Update firmware writes a file of your own.";
+    if (r.status === 404) publishedNote = "No firmware is published for download yet.";
     else if (!r.ok) throw new Error("HTTP " + r.status);
     else {
       const m = await r.json(), bad = manifestProblem(m);
@@ -1164,12 +1178,10 @@ async function checkPublished() {
       published = m;
     }
   } catch (e) {
-    text = "The published firmware could not be checked (no internet?); Update firmware writes a file of your own.";
+    publishedNote = "The published firmware could not be checked (no internet?).";
     log("published firmware: " + e.message, "muted");
   }
-  if (!published) return showPublished(text, false);
-  const o = firmwareOffer(info.fw, published);
-  showPublished(o.text, o.offer);
+  renderFirmware();
 }
 async function downloadPublished(m) {
   const r = await fetch(FW_BASE + m.file, { cache: "no-store" });
@@ -1188,7 +1200,7 @@ async function updateFromPublished() {
     try { bytes = await downloadPublished(m); }
     finally { $("fwProgText").textContent = ""; }
   });
-  if (bytes && link) await writeFirmware(m.file, bytes, firmwareOffer(info.fw, m).remark);
+  if (bytes && link) await writeFirmware(`version ${m.version}+${m.git}`, bytes, firmwareOffer(info.fw, m).remark);
 }
 
 // ------------------------------------------------------------------ editor
@@ -1284,7 +1296,7 @@ function notify(text, err) {
 // The progress of a transfer (reading or writing a set): what, how much, the speed and the time left.
 let prog = { t0: 0, total: 0 };
 function fmtTime(sec) { sec = Math.round(sec); return sec >= 60 ? Math.floor(sec / 60) + " min " + (sec % 60) + " s" : sec + " s"; }
-// ids: the elements to show it in (the editor's by default, the firmware update has its own under the list of sets).
+// ids: the elements to show it in (the editor's by default, the firmware update has its own in the box Firmware).
 function progressStart(total, ids) {
   prog = { t0: performance.now(), total, t: (ids && ids.t) || "saveProgText", b: (ids && ids.b) || "saveBar", box: ids && ids.box };
   $(prog.t).textContent = ""; setBar(prog.b, 0);
@@ -1913,8 +1925,10 @@ async function selftest() {
       const m = { version: "0.2.0", git: "abc1234", built: "2026-11-29", file: "engine_sets-0.2.0-abc1234.bin", size: img.length, crc32: hex8(crc32(img)).toLowerCase() };
       check(manifestProblem(m) === "" && manifestProblem({ ...m, file: "../x.bin" }) !== "" && manifestProblem({ ...m, crc32: "" }) !== "", "the page checks the manifest of the published firmware");
       const offers = ["0.2.0+abc1234", "0.1.0+1111111", "0.10.0+1111111", "0.2.0+1111111-dirty", undefined].map((v) => firmwareOffer(v, m));
-      check(!offers[0].offer && /newer/.test(offers[1].text) && /OLDER/.test(offers[2].remark) && /same version/.test(offers[3].text) && offers[4].offer,
-            "published firmware against the one on the module: same, newer, older, another build, unknown");
+      check(offers.map((o) => o.button).join("|") === "Write 0.2.0 again|Update to 0.2.0|Go back to 0.2.0|Write 0.2.0|Write 0.2.0",
+            "the button of the published firmware: same, newer, older, another build, unknown");
+      check(offers.map((o) => o.primary).join() === "false,true,false,false,false" && /OLDER/.test(offers[2].remark) && /another build/.test(offers[3].text),
+            "only a newer version is highlighted, an older one says so before writing");
     }
 
     // ---- layers by rpm (docs/layers-design.md)

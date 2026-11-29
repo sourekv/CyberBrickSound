@@ -173,7 +173,7 @@ after the power-up (90 s), the chance of a guess is 3/1512 (0.2 %), which is eno
 
 ## Firmware update over the link (2026-11-22, built and tried)
 
-The page's button **Update firmware** sends a firmware image over the link in use, USB or Bluetooth, with the protocol commands `@fwput <size> <crc>`,
+The page (button **From a file...** in the box Firmware, until 2026-11-29 **Update firmware**) sends a firmware image over the link in use, USB or Bluetooth, with the protocol commands `@fwput <size> <crc>`,
 `@fww <base64>` and `@fwend` (`set_link.h`). The module writes the image into the **other app slot** with the `Update` library (the running
 firmware is never touched), checks the ESP32-S3 image header in the first block, the size and the CRC, makes the new slot the boot slot only at `@fwend`
 and restarts 1.2 s after the reply. The page checks the file too (size 100 kB to 1.5 MB, header) and asks before it writes.
@@ -192,7 +192,7 @@ helps (`pio run -e engine_sets -t upload`; the bootloader is in the chip's ROM).
 ## Download of the released firmware (2026-11-29, built, tried with the simulated module only)
 
 Besides the file chooser the page offers the released firmware: after connecting it shows the version on the module and
-the published one, and **Download and write** downloads it, checks its size and CRC, asks and sends it as above. The
+the published one, and **Update to ...** downloads it, checks its size and CRC, asks and sends it as above. The
 firmware of the module did not have to change. How a version is released: `firmware-release.md`.
 
 ## Overall volume (2026-11-22)

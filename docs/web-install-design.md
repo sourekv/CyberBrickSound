@@ -61,7 +61,7 @@ the job is the same as on a developer's computer.
 - A section **"New module"**, separate from the connect buttons, with the button **Install**.
 - Before the button, in plain words: only the **ESP32-S3-Zero-N8R8** (8 MB flash, 8 MB PSRAM); the basic Zero with 2 MB PSRAM does not work,
   and the installer cannot tell them apart. Installing **overwrites all sound sets** on the module; for a module that already works use
-  **Update firmware**.
+  the box **Firmware**.
 - The name and the volume (NVS) stay, unless the user chooses to erase the whole flash.
 - If no port appears: hold **B**, press and release **R**, release **B**; close other programs and tabs that hold the port.
 - After the install: unplug and plug in again, then **Connect over USB**. The amplifier is powered from the receiver, so USB alone gives no sound.

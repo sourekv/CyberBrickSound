@@ -28,7 +28,12 @@ def main():
         pg.screenshot(path=os.path.join(OUT, "02-start.png"), clip={"x": 0, "y": 0, "width": 1040, "height": 260})
         pg.click("#btnSim"); pg.wait_for_timeout(1500)
         pg.locator("#setRows tr").nth(1).get_by_text("Activate", exact=True).click(); pg.wait_for_timeout(500)
+        pg.mouse.move(0, 0); pg.wait_for_timeout(200)      # no button shown as under the mouse
         pg.locator("#secSets").screenshot(path=os.path.join(OUT, "03-list.png"))
+        # the box Firmware as with an older module and a published version, whatever is really published today
+        pg.evaluate("""() => { info.fw = '0.1.0+444278e'; info.built = '2026-11-28';
+            published = { version: '0.2.0', git: 'bca53e2', built: '2026-11-29' }; renderFirmware(); }""")
+        pg.locator("#secFw").screenshot(path=os.path.join(OUT, "06-firmware.png"))
         pg.locator("#setRows tr").first.get_by_text("Copy", exact=True).click(); pg.wait_for_timeout(2500)
         pg.locator("#secEdit").screenshot(path=os.path.join(OUT, "04-editor.png"))
         pg.locator("#soundRows .sound").first.screenshot(path=os.path.join(OUT, "05-name-row.png"))

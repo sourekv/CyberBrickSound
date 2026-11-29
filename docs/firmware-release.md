@@ -5,9 +5,10 @@ into the module from a file over Bluetooth, where it started and the page connec
 trial were not confirmed when it was released). No downloaded file written into a real module yet.
 
 The web page offers one firmware for download: the released one. The user connects, sees the version on the module and
-the published one, presses **Download and write** and confirms; the page downloads the file, checks its size and CRC and
-sends it over the link in use (`ble-link.md`, "Firmware update over the link"). Nothing is saved on the computer and
-nothing is written without the question. **Update firmware** (a file the user chooses) stays.
+the published one in the box **Firmware**, presses **Update to ...** and confirms; the page downloads the file, checks its
+size and CRC and sends it over the link in use (`ble-link.md`, "Firmware update over the link"). Nothing is saved on the
+computer and nothing is written without the question. With the same version on the module the button reads **Write ...
+again**. **From a file...** writes a file the user chooses.
 
 ## Why a release is a separate step
 
@@ -43,7 +44,8 @@ The tag must be `v<FW_VERSION>` of the tagged source, otherwise the job fails. I
 and the published page stays as it was.
 
 The published file is built by GitHub from the tag; it is not byte for byte the file that was tried. The source and the
-platform (`espressif32@6.9.0`, PlatformIO 6.2.0) are the same, the build date differs.
+platform (`espressif32@6.9.0`, PlatformIO 6.2.0) are the same, the build date differs. It is built again at every
+deployment of the page, so the build date (and with it the CRC) can change while the version stays.
 
 A tag cannot deploy the page by itself: the environment `github-pages` accepts deployments from `main` only. That is why
 the choice is a file on `main`.
@@ -51,7 +53,7 @@ the choice is a file on `main`.
 ## The page
 
 It reads `manifest.json` in the folder `firmware/` beside itself after connecting; a page opened from the disk reads it from
-`https://sourekv.github.io/cyberbrick_sound/` (GitHub Pages allows that; not tried from a `file://` page). Without
+`https://sourekv.github.io/cyberbrick_sound/` (GitHub Pages allows that; tried from a `file://` page in headless Edge). Without
 internet or without a released version it says so and offers only the file chooser. So after connecting the page makes a
 request to GitHub, also when nothing is updated.
 

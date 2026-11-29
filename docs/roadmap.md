@@ -26,8 +26,9 @@ other documents describe what exists and link here for what is missing. Ideas th
 - **`engine_diesel`** (an earlier variant): never run on hardware.
 - **Quiet start of Bluetooth** (built 2026-11-28, compiled, not flashed): silent after power-up, the PIN when a page connects, a window of 90 s
   (`ble-link.md`). Also whether 90 s are enough to get connected.
-- **Download of the released firmware** (built 2026-11-29, tried with the simulated module only): release the first version (0.2.0), see the workflow
-  run on GitHub, then download it into the module with a USB cable at hand; also from the page opened from the disk; then redo the guide picture `guide/03-list.png` (`firmware-release.md`).
+- **Download of the released firmware** (built and 0.2.0 released 2026-11-29; the published file loads and checks out in the page, also from the page
+  opened from the disk in headless Edge): not yet confirmed that a downloaded file was written into the real module; try it with a USB cable at hand
+  (`firmware-release.md`).
 
 ## Sound features not done yet
 

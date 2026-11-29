@@ -25,7 +25,7 @@ make your own. 5. **Write** it to the module.
 
 Press **Connect over USB** and choose the module's USB port in the browser's list (on Windows it is named like
 "USB Serial Device (COM5)"). When it works the line next to the button reads "Connected, firmware 0.1.0+..., built
-..." and the list of sets appears. The firmware version is also under the list.
+..." and the list of sets appears. The firmware version is in the box **Firmware**.
 
 **Over Bluetooth** (without a cable, with the module in the model): switch the receiver on, press **Connect over Bluetooth**
 within 90 seconds and choose `CBSound`. Only then the module says a beep and a four digit PIN, twice; enter it. After you
@@ -52,12 +52,15 @@ starter, horn and shift; the spoken names and the PIN are at full level already,
 
 ### Update the firmware
 
-The new firmware goes to the module over USB or over Bluetooth, whichever you are connected by. There are two ways:
+![The box Firmware](guide/06-firmware.png)
 
-- **The published firmware:** the line **Firmware** (under the list of sets) says which version is published and which one the module has. Press **Download and
-  write** and confirm: the page downloads the file, checks it and writes it. It needs internet; as long as no version has been released, the line says so
-  (`firmware-release.md`).
-- **A file of your own:** the button **Update firmware** (above the list of sets). Choose the file `firmware.bin` that `pio run -e engine_sets` makes
+Everything about the firmware is in the box **Firmware** above the list of sets: the version on the module, the published version and two buttons. The new
+firmware goes to the module over USB or over Bluetooth, whichever you are connected by:
+
+- **The published firmware:** the button **Update to ...** (highlighted when the published version is newer; otherwise it reads **Write ... again** or **Go
+  back to ...**). Confirm, and the page loads the file, checks it and writes it; nothing is saved on the computer. It needs internet; as long as no version
+  has been released, the box says so and the button is not there (`firmware-release.md`).
+- **A file of your own:** the button **From a file...**. Choose the file `firmware.bin` that `pio run -e engine_sets` makes
   (`firmware/.pio/build/engine_sets/firmware.bin`).
 
 Either way the page checks the file, asks, shows the progress (about 30 s over USB, about a minute over Bluetooth) and the module restarts with it. The sets in
@@ -69,7 +72,7 @@ the module stay. Nothing is written without your confirmation. If a new firmware
 ![The sets on the module](guide/03-list.png)
 
 Each row is one set: its number (the order of the BOOT button), name, type, size and folder. Under the list: the used
-and free memory of the module (about 4.6 MB of sounds in all) and the firmware version.
+and free memory of the module (about 4.6 MB of sounds in all).
 
 | Button | What it does |
 |---|---|
