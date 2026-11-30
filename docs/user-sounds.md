@@ -288,8 +288,8 @@ its number spoken, "One." to "Ninety nine.", from `web/number_names.js` (99 numb
 0.35 MB, committed; made by `tools/make_number_names.py` with the user's `piper.exe`, same voice as the default sets,
 public domain, so the sounds are ours). Nothing is downloaded for it. The app keeps the sound in step with the number
 while it is "number NN": choosing another number gives the new sound, and a set without any name sound gets its
-number when it is written. The button "Number only" in the Name row puts the number back. A spoken name ("Eight.
-Detroit sixty.") is still made with Speak (downloads Piper, see below), recorded, or chosen as a file; such a sound is
+number when it is written. The button "Number only" puts the number back. A spoken name ("Eight.
+Detroit sixty.") is made from written words with "Convert to speech" (downloads Piper, see below), recorded, or chosen as a file; such a sound is
 not replaced when the number changes, so it has to be made again then. A set opened for editing keeps the name sound it
 has. The default sets keep their spoken names, made offline.
 
@@ -320,7 +320,7 @@ The name is announced once, when the set is chosen, so it only has to be short a
 2. **Own recording**: a phone or a PC microphone, a quiet room, about 20 cm from the mouth. In Audacity: record,
    Effect > Normalize to -1 dB, cut the silence at both ends, Effect > Fade In / Fade Out on the first and last
    10 ms, File > Export > WAV. The PC tool converts the rest.
-3. **On the web app** (`web/index.html`): Record (the microphone) or Speak (type the name, Piper speaks it in
+3. **On the web app** (`web/index.html`): Record (the microphone) or Convert to speech (write the name, Piper speaks it in
    the browser with the same voice as the default sets; see "The web app"). The browser's own speech
    (Web Speech API) is simpler but uses the voices of the operating system, whose licences for redistributed
    recordings are unclear (the reason Windows TTS was not used for the prompts, 2026-11-05); it would be fine only
@@ -382,11 +382,18 @@ installing Chrome is enough. Tested so far only in Edge on Windows.
   only until the app is closed. `index.html#selftest` runs an automatic test against the two small demo sets
   (13 checks, all passing on 2026-11-14 in Edge).
 
-- **Speak** (the Name row): the name made with [Piper](https://github.com/rhasspy/piper) text-to-speech in the
+- **Spoken name** (the first row among the sounds, with a panel, 2026-11-29): **Change** opens a panel; write the
+  words and **Convert to speech** (or record, or choose a file, or the number only), then **Use in this set** puts the
+  sound into the set being edited, and **Write to the module** writes it with the rest of the set. While the panel
+  holds something that is not in the set, Write to the module says so and writes nothing. Tried and dropped the same
+  day: a button that wrote only the name into the module (two ways of writing), and a block of its own with three
+  numbered steps (it still looked like a separate way of saving).
+  Convert to speech uses [Piper](https://github.com/rhasspy/piper) text-to-speech in the
   browser through [piper-tts-web](https://github.com/Mintplex-Labs/piper-tts-web), the same voice as the default
-  sets. The text starts as the number in words and the name ("Eight. Detroit sixty."), and can be changed. Nothing
-  is loaded until the first Speak, and then only after a question that says what is downloaded and from where. The
-  part "What is downloaded and used" under the box names the projects with links.
+  sets. The text starts as the words of the present name, else as the number in words and the name ("Eight. Detroit
+  sixty."). The words are kept as `spoken_text` in `set.json` for the editor; the firmware ignores keys it does not
+  know. Nothing is loaded until the first Convert to speech, and then only after a question that says what is
+  downloaded and from where. The part "What is downloaded and used" in the panel names the projects with links.
 
   *What the app loads, from third parties (checked on 2026-11-14 in the code of piper-tts-web 1.0.4):*
 
@@ -402,7 +409,7 @@ installing Chrome is enough. Tested so far only in Edge on Windows.
   voice is not stored for good: the browser's cache may keep it, otherwise it is downloaded again. Tested on
   2026-11-14 in Edge from `file://`: about 11 s the first time with the download, about 1.3 s after.
 
-  *If a host or an author withdraws or changes a file:* Speak fails with a message and a line in the log; Record,
+  *If a host or an author withdraws or changes a file:* Convert to speech fails with a message and a line in the log; Record,
   Choose file and everything else keep working, and the names already made (the default sets, in git) are ordinary
   WAV files. The URLs are fixed inside the library, so changing them (a copy of the files, or a pinned voice) needs
   a patched copy of it.

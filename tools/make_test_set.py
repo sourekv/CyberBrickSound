@@ -9,7 +9,7 @@ Then on the web page: "Add set" (or Copy), number 9, drop each WAV on its row, "
 folder to firmware/data/sets/ and run `pio run -e engine_sets -t uploadfs` (this writes all the sets).
 
 What to hear:
-  name.wav    three rising beeps (a spoken name needs Piper: make it with the page's Speak button, "Nine. Test.")
+  name.wav    three rising beeps (a spoken name needs Piper: make it with the page's Convert to speech button, "Nine. Test.")
   idle.wav    2 s, a slow low "tuk tuk tuk" (12 pulses per second), loops seamlessly
   loaded.wav  1 s, a faster and brighter "trrr" (18 pulses per second), blends in with the throttle
   start.wav   1 s, a slow crank that speeds up (no catch; the engine catches by itself)

@@ -36,7 +36,8 @@ def main():
         pg.locator("#secFw").screenshot(path=os.path.join(OUT, "06-firmware.png"))
         pg.locator("#setRows tr").first.get_by_text("Copy", exact=True).click(); pg.wait_for_timeout(2500)
         pg.locator("#secEdit").screenshot(path=os.path.join(OUT, "04-editor.png"))
-        pg.locator("#soundRows .sound").first.screenshot(path=os.path.join(OUT, "05-name-row.png"))
+        pg.click("#btnSayChange"); pg.mouse.move(0, 0); pg.wait_for_timeout(300)
+        pg.locator("#nameRow").screenshot(path=os.path.join(OUT, "05-name-row.png"))
         b.close()
     print("pictures in", OUT)
 

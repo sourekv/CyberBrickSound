@@ -112,24 +112,30 @@ Open **Copy** (or **New empty set**, or **Edit**). In the editor:
 Then **Write to the module**. Only the changed sounds are written, so a small edit is quick. When it is done the
 set is in the list; use **Test** to hear it on the module.
 
-## 4. The name of a set
+## 4. What the module says for a set
 
-![The Name row](guide/05-name-row.png)
+![The spoken name with its panel open](guide/05-name-row.png)
 
-The name is spoken once, when the set is chosen. **By default it is only the number** ("Eight."), taken from the app,
-with nothing to download, and it changes by itself when you change the number. For a spoken name there are three
-ways, all in the Name row:
+It is spoken once, when the set is chosen. **By default it is only the number** ("Eight."), taken from the app, with
+nothing to download, and it changes by itself when you change the number. It is the first row under **Sounds** in the
+editor of the set. For your own words:
 
-- **Record**: say it into the microphone (the app cuts the silence and sets the level).
-- **Choose file**: a recording you made elsewhere.
-- **Speak**: type the text ("Eight. Detroit sixty.") and the app makes it with the Piper voice. The first time it
-  **downloads** the voice (about 63 MB) and its programs from the internet, after asking; the text stays on your
-  computer. English; write numbers as words. The part "What is downloaded and used" under the box names the
-  projects and their licences.
+1. Press **Change**. A panel opens under the row.
+2. **Write** the words ("Eight. Detroit sixty."). The field starts with the words of the present name; if it has none,
+   with the number in words and the name of the set. English; write numbers as words.
+3. Press **Convert to speech**: the app makes the sound with the Piper voice and plays it on the computer. The first
+   time it **downloads** the voice (about 63 MB) and its programs from the internet, after asking; the text stays on
+   your computer. "What is downloaded and used" names the projects and their licences.
+4. Press **Use in this set**. The panel closes and the row shows the new name. **Cancel** keeps the old one.
+5. **Write to the module** (at the bottom of the editor) writes it together with your other changes; **Test** in the
+   list lets you hear it on the module. Until then the row says that the module does not have it yet.
 
-A name you made yourself is **not** replaced when you change the number, and it says the old number. Make it again,
-or press **Number only** to go back to the plain number. A **copy** of a set also keeps the name sound of the
-original: press **Number only** (or make a new name) so that it says its own number.
+Instead of text, the panel offers **Record** (say it into the microphone; the app cuts the silence and sets the level),
+**Choose file** (a recording you made elsewhere, also by dropping it on the row) and **Number only**; each is taken
+over with **Use in this set** in the same way. The words that were converted are kept with the set.
+
+Words and recordings of your own are **not** replaced when you change the number, and they say the old number: make
+them again, or press **Number only**. A **copy** of a set also keeps the spoken name of the original.
 
 ## When something does not work
 
@@ -143,7 +149,7 @@ original: press **Number only** (or make a new name) so that it says its own num
 | "the module does not answer (is the engine_sets firmware on it?)" | The module has another firmware. Flash `engine_sets` (`pio run -e engine_sets -t upload`, and `-t uploadfs` for the default sets), see `user-sounds.md`, "Trying it". |
 | "Not enough room" | Delete a set you do not need, or use shorter sounds. A set takes about 0.2-0.6 MB. |
 | A write stops half way | Press Write to the module again; the file is replaced only when it has arrived whole. |
-| Speak does not work | It needs the internet and a browser that can run it (Chrome, Edge). Without it use Number only, Record or Choose file. |
+| Convert to speech does not work | It needs the internet and a browser that can run it (Chrome, Edge). Without it use Number only, Record or Choose file. |
 | The module speaks a set name when the app connects | Normal: the module restarts when the port is opened and says the number of the set it starts with. |
 
 ## What is not in the app yet
