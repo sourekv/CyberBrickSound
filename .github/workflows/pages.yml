@@ -30,7 +30,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Which firmware is released
         id: release
@@ -44,18 +44,18 @@ jobs:
 
       - name: Check out the released source
         if: steps.release.outputs.tag != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: refs/tags/${{ steps.release.outputs.tag }}
           path: release-src
 
       - if: steps.release.outputs.tag != ''
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - if: steps.release.outputs.tag != ''
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.platformio
           key: platformio-${{ hashFiles('release-src/firmware/platformio.ini') }}
@@ -69,9 +69,9 @@ jobs:
           pio run -d release-src/firmware -e engine_sets
           python tools/publish_firmware.py release-src "$TAG" web/firmware
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: web
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
