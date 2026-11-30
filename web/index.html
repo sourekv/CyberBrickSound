@@ -32,6 +32,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 syst
 main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
 h1 { font-size: 22px; margin: 0 0 4px; }
 h2 { font-size: 17px; margin: 0 0 12px; }
+.title { margin: 0 0 14px; }               /* heading and, under it, which set: two lines, so the two do not run together */
+.title h2 { margin: 0; }
+#editSub { margin: 2px 0 0; font-size: 15px; font-weight: 700; }
+#editSub:empty { display: none; }
 p.lead { color: var(--muted); margin: 0 0 18px; }
 section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
 button, select, input { font: inherit; color: inherit; }
@@ -225,8 +229,9 @@ details.guide li { margin-bottom: 4px; }
     <div class="bar"><div id="spaceBar"></div></div>
   </section>
 
-  <section id="secEdit" class="hidden">
-    <h2 id="editTitle">Set</h2>
+  <div id="secEdit" class="hidden">     <!-- the editor in panels; the write at the end is of the whole set -->
+  <section>
+    <div class="title"><h2 id="editTitle">Sound set</h2><p id="editSub"></p></div>
     <div class="grid">
       <label for="fIndex">Number</label>
       <div class="row"><select id="fIndex"></select><span class="hint">order of the BOOT button; the spoken name says it (the plain number changes with it)</span></div>
@@ -249,7 +254,10 @@ details.guide li { margin-bottom: 4px; }
       </div>
     </div>
 
-    <h2 style="margin-top:18px">Sounds</h2>
+  </section>
+
+  <section>
+    <h2>Sounds</h2>
     <div class="hint">Drop a sound file on a row or choose one. Any format the browser plays (WAV, MP3, OGG, FLAC...) is
       converted to 22 050 Hz, 16 bit, mono. What a good sample is like: <a href="#guide" onclick="document.getElementById('guide').open = true">above</a>.</div>
     <div id="nameRow" class="sound" style="margin-top:6px">
@@ -284,7 +292,10 @@ details.guide li { margin-bottom: 4px; }
     </div>
     <div id="soundRows"></div>
 
-    <h2 style="margin-top:18px">Parameters</h2>
+  </section>
+
+  <section>
+    <h2>Parameters</h2>
     <div class="grid">
       <label for="pLevel">Level</label>
       <div class="row"><input id="pLevel" type="number" step="0.05" min="0.1" max="3"><span class="hint">loudness of the engine, 1 = as recorded</span></div>
@@ -305,7 +316,10 @@ details.guide li { margin-bottom: 4px; }
         gain <input id="pEqGain" type="number" step="0.1" min="0.1" max="4"><span class="hint">EQ after the engine; gain lifts the whole set</span></div>
     </div>
 
-    <div class="row" style="margin-top:18px">
+  </section>
+
+  <section>
+    <div class="row">
       <button id="btnSave" class="primary">Write to the module</button>
       <button id="btnCancel">Close</button>
       <span id="saveStatus" class="status"></span>
@@ -313,6 +327,7 @@ details.guide li { margin-bottom: 4px; }
     <div id="saveProgText" class="progtext"></div>
     <div class="progress"><div id="saveBar"></div></div>
   </section>
+  </div>
 
   <section>
     <details id="logBox"><summary>Log</summary><pre id="log"></pre></details>
@@ -328,7 +343,7 @@ details.guide li { margin-bottom: 4px; }
 <script>
 "use strict";
 const RATE = 22050;
-const PAGE_VERSION = "2026-11-29 j (the spoken name: one row, a panel with Convert to speech and Use in this set)";   // shown in the log, to tell a cached old page from a new one
+const PAGE_VERSION = "2026-11-30 e (the editor in panels, its title on two lines: Sound set and the folder)";   // shown in the log, to tell a cached old page from a new one
 const CHUNK = 3072;                       // bytes per @w line (4096 base64 characters, set_link.h)
 const SPEAKER_BOX_EQ = [                  // LAB_EQ (firmware/include/engine_lab_data.h): the 30 ml box, 40 mm speaker
   [1.10869112, -2.21738224, 1.10869112, -1.92739111, 0.928925821],
@@ -1391,7 +1406,7 @@ async function openSet(folder, copy) {
     if (copy) { ed.index = firstFreeIndex(); ed.desc = (ed.desc + "_copy").slice(0, 24); ed.name = ed.name + " (copy)"; }
     else { ed.orig = folder; ed.index = indexOf(folder) || firstFreeIndex(); ed.origFiles = files.map((f) => f.name); }
     editor = ed;
-    showEditor(copy ? "New set, copied from " + folder : "Set " + folder);
+    if (copy) showEditor("New sound set", "copied from " + folder); else showEditor("Sound set", folder);
     setSaveStatus(copy ? "Change what should differ, then write it to the module." : "", "muted");
     setBar("saveBar", 0);
   });
@@ -1439,9 +1454,10 @@ function progressSet(done, label) {
 }
 function setSaveStatus(t, cls) { const s = $("saveStatus"); s.textContent = t; s.className = "status " + (cls || ""); }
 
-function showEditor(title) {
+function setTitle(title, sub) { $("editTitle").textContent = title; $("editSub").textContent = sub || ""; }
+function showEditor(title, sub) {
   const ed = editor;
-  $("editTitle").textContent = title;
+  setTitle(title, sub);
   const sel = $("fIndex"), used = usedIndices(ed.orig);
   sel.textContent = "";
   for (let i = 1; i < 100; i++) {
@@ -1984,7 +2000,7 @@ async function save() {
     const what = sounds.length ? "" : " Only the name and the settings: no sound had changed.";
     notify(`Done: the set ${folder} is written to the module.`);
     setSaveStatus(`Written to the module as ${folder}.${what} Use Test in the list to hear it there.`, "ok");
-    $("editTitle").textContent = "Set " + folder;
+    setTitle("Sound set", folder);
   });
   await refresh();
 }
@@ -2016,7 +2032,7 @@ $("btnName").onclick = () => guarded(async () => {
   log("module name: " + name.trim() + " (" + r.ok + ")", "ok");
   info.name = name.trim();
 });
-$("btnNew").onclick = () => { editor = newEditor(); showEditor("New set"); autoNumber(); setSaveStatus("Choose the sounds; a copy of an existing set is often the easier start.", "muted"); setBar("saveBar", 0); };
+$("btnNew").onclick = () => { editor = newEditor(); showEditor("New sound set"); autoNumber(); setSaveStatus("Choose the sounds; a copy of an existing set is often the easier start.", "muted"); setBar("saveBar", 0); };
 $("btnCancel").onclick = closeEditor;
 $("btnSave").onclick = save;
 $("btnSayPlay").onclick = () => playPcm(editor.sounds.name.pcm, { owner: "name" });

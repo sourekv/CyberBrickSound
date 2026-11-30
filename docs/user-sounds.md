@@ -366,7 +366,8 @@ installing Chrome is enough. Tested so far only in Edge on Windows.
   what the firmware does (EngineState, Gearbox, loops, EQ, starter, horn, shift), without the speaker; synth sets
   are made by the firmware and cannot be rendered in the browser, so their Test is off there, with a tooltip saying
   so.
-- **Editor**: number (only free ones are offered), name, folder description, type (sample, or synth with its
+- **Editor** (since 2026-11-30 in panels: the set, Sounds, Parameters, and the write of the whole set under them):
+  number (only free ones are offered), name, folder description, type (sample, or synth with its
   preset), the sounds and the parameters of `set.json`. A sound is dropped on its row or chosen; any format the
   browser can decode is converted to 22 050 Hz, 16 bit, mono. The name can also be recorded with the microphone;
   the app cuts the silence, adds 10 ms fades and sets the peak to -1 dB. Each sound can be heard in the browser,

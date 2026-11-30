@@ -93,7 +93,8 @@ the list then explains it. After the next power-up the module starts with the ac
 
 ![The editor](guide/04-editor.png)
 
-Open **Copy** (or **New empty set**, or **Edit**). In the editor:
+Open **Copy** (or **New empty set**, or **Edit**). The editor is in panels: the set itself, **Sounds**,
+**Parameters**, and under them **Write to the module** and **Close**. In the editor:
 
 - **Number**: the place in the order of the BOOT button; only the free numbers are offered.
 - **Name**: what the app shows. The folder name is made from it and can be changed.
