@@ -1,11 +1,11 @@
-# cyberbrick_sound
+# CyberBrickSound
 
 Engine sound module for Bambu Lab CyberBrick RC models (first target: the truck). A small board hangs on one servo
 cable from the CyberBrick receiver, gets all transmitter channels from it as serial data, and plays an engine sound
 through an I2S amplifier and a speaker: idle, rpm following the throttle, a virtual gearbox, ignition with starter,
 engine stop and horn. It never touches the original signal path: if the module fails, the model still drives.
 
-**Web app for the sound sets (Chrome or Edge): https://sourekv.github.io/cyberbrick_sound/**
+**Web app for the sound sets (Chrome or Edge): https://sourekv.github.io/CyberBrickSound/**
 
 **Documentation, grouped by what you want to do: [`docs/README.md`](docs/README.md)**
 
@@ -99,7 +99,7 @@ the header of `speaker_box.scad`.
 A short map of every directory: `docs/contents.md`.
 
 - `firmware/` - PlatformIO (Arduino) project; pins and all tunable constants in `firmware/include/config.h`
-- `web/index.html` - the PC tool for the sound sets, also online at https://sourekv.github.io/cyberbrick_sound/ (GitHub Pages): open it in Chrome or Edge, connect the module over USB
+- `web/index.html` - the PC tool for the sound sets, also online at https://sourekv.github.io/CyberBrickSound/ (GitHub Pages): open it in Chrome or Edge, connect the module over USB
 - `tools/` - Python and C++ helpers: sound generation and rendering (`engine_lab.py`, `speaker_model.py`), header
   generators, the speaker-measurement analysis, the shield PCB generators and checks, host tests
 - `assets/samples/` - the CC0 recordings and derived loops (`LICENSE-SAMPLES.md`)

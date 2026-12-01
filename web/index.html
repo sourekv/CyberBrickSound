@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sound module configuration</title>
 <!--
-  The PC tool for the sound sets of the cyberbrick_sound module (docs/user-sounds.md). One file, no build, no
+  The PC tool for the sound sets of the CyberBrickSound module (docs/user-sounds.md). One file, no build, no
   server: open it in Chrome or Edge (from disk or from a web server) and connect the module over USB (Web Serial).
   It lists the sets on the module, plays one, edits, copies, deletes and uploads sets. Sounds are converted in the
   browser to what the module plays: WAV, 22 050 Hz, 16 bit, mono.
@@ -94,7 +94,7 @@ details.guide li { margin-bottom: 4px; }
 <body>
 <main>
   <h1>Sound module configuration</h1>
-  <p class="lead">The settings of the cyberbrick_sound module: its sound sets, volume, name and firmware. Chrome or Edge
+  <p class="lead">The settings of the CyberBrickSound module: its sound sets, volume, name and firmware. Chrome or Edge
     on a computer, over USB or Bluetooth.</p>
 
   <div id="noSerial" class="notice hidden">This app needs Chrome or Edge on a computer.</div>
@@ -1255,7 +1255,7 @@ async function writeFirmware(what, bytes, remark) {
 // The released firmware lies beside the page on GitHub Pages: firmware/manifest.json and the .bin it names
 // (tools/publish_firmware.py, .github/workflows/pages.yml, docs/firmware-release.md). A page opened from the disk takes it
 // from the public page. Nothing is written by itself: the button downloads, checks the size and the CRC and asks.
-const FW_PUBLIC = "https://sourekv.github.io/cyberbrick_sound/firmware/";
+const FW_PUBLIC = "https://sourekv.github.io/CyberBrickSound/firmware/";
 const FW_BASE = location.protocol === "file:" ? FW_PUBLIC : "firmware/";
 let published = null, publishedNote = "";                      // the manifest once read, otherwise what to say instead
 

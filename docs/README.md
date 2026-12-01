@@ -16,7 +16,7 @@ Where to start, by what you want to do. Every document is in English; the files 
 
 | Document | What you find there |
 |---|---|
-| [User guide of the web app](user-guide.md) | the app at https://sourekv.github.io/cyberbrick_sound/: test, copy, edit and write sound sets, with pictures |
+| [User guide of the web app](user-guide.md) | the app at https://sourekv.github.io/CyberBrickSound/: test, copy, edit and write sound sets, with pictures |
 | [Controls](controls.md) | what each control of the transmitter does, all sound effects, power-up order |
 | [CyberBrick app configurations](cyberbrick-config/README.md) | the configuration to import into the app |
 | [Receiver programs](cyberbrick-code/README.md) | the MicroPython snippets that run on the receiver |

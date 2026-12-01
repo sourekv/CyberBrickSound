@@ -1,6 +1,6 @@
 # Sound module configuration: user guide
 
-How to see, try, change and add the engine sounds of the cyberbrick_sound module with the web app
+How to see, try, change and add the engine sounds of the CyberBrickSound module with the web app
 (`web/index.html`, a web app). The pictures are made by `tools/make_guide_images.py` from the app's simulated module, so they
 can be remade after any change of the app. How the sets and the protocol work inside: `user-sounds.md`.
 

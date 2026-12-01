@@ -55,7 +55,7 @@ the choice is a file on `main`.
 ## The page
 
 It reads `manifest.json` in the folder `firmware/` beside itself after connecting; a page opened from the disk reads it from
-`https://sourekv.github.io/cyberbrick_sound/` (GitHub Pages allows that; tried from a `file://` page in headless Edge). Without
+`https://sourekv.github.io/CyberBrickSound/` (GitHub Pages allows that; tried from a `file://` page in headless Edge). Without
 internet or without a released version it says so and offers only the file chooser. So after connecting the page makes a
 request to GitHub, also when nothing is updated.
 

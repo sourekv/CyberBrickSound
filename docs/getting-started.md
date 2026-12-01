@@ -70,7 +70,7 @@ drive off (`controls.md`, "Power-up order"; the controls of the transmitter are 
 
 ## 8. Change the sounds
 
-Open the web app, **https://sourekv.github.io/cyberbrick_sound/**, in Chrome or Edge: test the sets, copy one, write your own, rename it, set the volume
+Open the web app, **https://sourekv.github.io/CyberBrickSound/**, in Chrome or Edge: test the sets, copy one, write your own, rename it, set the volume
 (`user-guide.md`).
 
 ## When something does not work
