@@ -168,3 +168,11 @@ The project has three licences, by kind of work:
 | Documentation and its pictures (`docs/`) | **CC BY-SA 4.0** | `docs/LICENSE` |
 
 The third-party sounds in `assets/samples/` keep their own licences, listed file by file in `assets/samples/LICENSE-SAMPLES.md`.
+
+## AI Disclosure
+
+This project was developed with the assistance of AI tools (Anthropic's Claude), including help with code, documentation, and commit messages. All AI-generated output was reviewed by the author, who remains responsible for the published content.
+
+## Disclaimer
+
+This repository contains a design only. The author does not manufacture, sell, or support any finished product based on it. The design, code, and documentation are provided "as is", without warranty of any kind, and may contain errors. If you build it, you do so at your own risk. Verify the design and wiring yourself before connecting it to motors, batteries, or other hardware.
