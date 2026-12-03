@@ -6,8 +6,11 @@ How to put the firmware and the default sound sets on a new module, from nothing
 
 ## What you need
 
-- **The module:** a Waveshare **ESP32-S3-Zero-N8R8** (8 MB flash, 8 MB PSRAM; with the pin headers, the "-M" version, if it goes into the
-  shield sockets). The basic ESP32-S3-Zero with 2 MB PSRAM does **not** work: the firmware says `sets: no PSRAM (an N8R8 Zero is needed)`.
+- **The module:** a Waveshare **ESP32-S3-Zero-N8R8** (8 MB flash, 8 MB PSRAM). Waveshare has it in two versions:
+  - SKU **33549**: N8R8 with the pin headers soldered on (the "-M" version, for the shield sockets);
+  - SKU **33879**: N8R8 without headers.
+
+  The basic ESP32-S3-Zero with 2 MB PSRAM does **not** work: the firmware says `sets: no PSRAM (an N8R8 Zero is needed)`.
 - **A USB-C data cable** (not a charge-only one) and a computer with a free USB port.
 - **PlatformIO** to build and write the firmware: the VS Code extension "PlatformIO IDE" (the easiest), or on the command line
   `pip install platformio` (then `pio` works in a new terminal). The first build downloads the ESP32 platform (`espressif32@6.9.0`) and the
