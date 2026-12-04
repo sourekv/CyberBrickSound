@@ -5,6 +5,8 @@ the module from a file over Bluetooth, released, and then, from a module put bac
 it and wrote it over Bluetooth (1.05 MB in 1 min 7 s); the module restarted and reports `0.2.0+bca53e2`. The silence
 after power-up, the engine and the horn of 0.2.0 were confirmed the same day, after the release. Version 0.2.1 (reading
 over Bluetooth) was released the same day, after the owner had tried the clean build `0.2.1+0574263` on the module.
+Version 0.2.2 (the spoken PIN, `ble-link.md`) was released on 2026-12-04: the code was tried on the module by microphone
+recordings; of the clean build `0.2.2+8a983af` only the start and the reported version were checked before the tag.
 
 The web page offers one firmware for download: the released one. The user connects, sees the version on the module and
 the published one in the box **Firmware**, presses **Update to ...** and confirms; the page downloads the file, checks its
