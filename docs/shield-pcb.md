@@ -74,6 +74,12 @@ about 0.14 Ohm, negligible against the 4 Ohm speaker. Also sold: 50 mm (IC005), 
 
 ## Ordering at JLCPCB
 
+**Building a board now? Order rev B.** The manufacturing files in `hardware/shield/fab/` are already rev B. It has no
+functional change against rev A: the same parts, copper, mask openings and drill holes, and the same firmware; the
+silkscreen is clearer (S V G at the servo header, J3 and J4, a plus at C1, the name and revision), and the planned
+mask colour is blue (green works just as well). Be aware that **rev B itself has not been manufactured yet**: what has
+been built and tried is rev A. Details: `shield-pcb-rev-b.md`. The record of the rev A order follows, then the steps.
+
 **Ordered on 2026-11-13** (see "Order of 2026-11-13" below). Prepared on 2026-11-08, reviewed in KiCad on
 2026-11-12.
 
@@ -133,7 +139,8 @@ Chosen on 2026-11-12: the basic-parts variant (`fab/jlcpcb_basic/`, see step 2).
 Steps:
 
 1. PCB: upload `hardware/shield/fab/shield_gerbers.zip`. 2 layers, 1.6 mm, the size is read from the outline
-   (29 x 30 mm). Colour: green, the default (decided 2026-11-13). Black was possible at no extra cost (one day
+   (29 x 30 mm). Colour: blue is the one planned for rev B (limits at JLCPCB: `shield-pcb-rev-b.md`, "Blue at
+   JLCPCB"); rev A was ordered in green, the default (decided 2026-11-13). Black was possible at no extra cost (one day
    longer build time; Economic PCBA takes green or black for 2-layer 1.6 mm, as seen that day; more colours on
    2026-11-27, see `shield-pcb-rev-b.md`, "Blue at JLCPCB") but is not needed.
 2. Assembly: top side only. Upload `fab/jlcpcb/shield_bom_jlcpcb.csv` (BOM) and `fab/jlcpcb/shield_cpl_jlcpcb.csv`
@@ -183,7 +190,7 @@ schematic's title block says rev A. Tell it from rev B by the text "CB SND rev B
 of rev A (the board, the manufacturing files that were ordered) is in git under the tag: `git show
 hw-shield-revA:hardware/shield/fab/shield_gerbers.zip`.
 
-Rev B (prepared, not ordered) and the ideas for later revisions are in `shield-pcb-rev-b.md`; this document describes rev A, the board that exists.
+Rev B (prepared, not ordered) and the ideas for later revisions are in `shield-pcb-rev-b.md`; this document describes rev A, the board that exists. For a new build rev B is recommended ("Ordering at JLCPCB").
 
 ## Ordering at PCBWay
 

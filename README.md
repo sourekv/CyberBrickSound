@@ -24,7 +24,7 @@ State of 2026-11-26; what is still open: `docs/roadmap.md`.
 - **Gearbox effects** (2026-11-08): a shift sound on every upshift; reverse is detected from the stick and does not
   shift.
 - **Shield PCB**: KiCad schematic, routed board and assembly files for JLCPCB and PCBWay exist (`hardware/shield/`);
-  reviewed in KiCad by a colleague of the owner on 2026-11-12 (no remarks), quoted by both services, ordered at JLCPCB on 2026-11-13 (5 assembled boards), production file and parts placement confirmed on 2026-11-14, delivered on 2026-11-20 at 12:14 (photo of the five boards: SMD parts fitted, J1/J3/J4 not yet soldered; the owner calls them "rev. 0", in the repository they are rev A).
+  reviewed in KiCad by a colleague of the owner on 2026-11-12 (no remarks), quoted by both services, ordered at JLCPCB on 2026-11-13 (5 assembled boards), production file and parts placement confirmed on 2026-11-14, delivered on 2026-11-20 at 12:14 (photo of the five boards: SMD parts fitted, J1/J3/J4 not yet soldered; the owner calls them "rev. 0", in the repository they are rev A). **For a new build, order rev B** (the current files): no functional change, clearer labels; not manufactured yet (`docs/shield-pcb-rev-b.md`).
 - Which engine sound to use is the user's choice: the seven candidates became the default sets (2026-11-14), a recording of a car diesel the eighth (2026-11-29).
 
 ## How it works

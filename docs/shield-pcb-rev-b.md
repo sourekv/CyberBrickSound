@@ -6,6 +6,10 @@ decisions). Rev B and the ideas below can be out of date against rev A and again
 
 ## Rev B (prepared 2026-11-14, not ordered)
 
+**Recommended for anyone who builds a board now:** order rev B straight away rather than rev A. It has no functional
+change, and the files in `hardware/shield/fab/` are already rev B. It has not been manufactured yet, so look through
+the gerber and placement previews with care. How to order: `shield-pcb.md`, "Ordering at JLCPCB".
+
 ![Rev B as intended, top side: S V G, J3 and J4, "CB SND rev B", the plus at C1, and the intended "USB-C" label at the Zero's USB-C end (3D render of the current rev B files with the label added to the picture only: the label is not in the board files yet; nothing of it is ordered or built)](shield-pcb-rev-b-top.png)
 
 Made by `tools/make_shield_rev_b.py` from the rev A board; nothing electrical changes (no part, pad, track or zone
