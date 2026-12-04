@@ -108,8 +108,70 @@ silkscreen. The basic option has:
 
 C1, F1, J2, TVS1 and U1 have no basic equivalent.
 
+## AISLER, rev B (quoted 2026-12-04, not ordered)
+
+A quote for **rev B** from AISLER (<https://aisler.net>, made in Europe). It is not directly comparable with the
+tables above, which are for rev A: other revision, other date. Taken from the checkout page without an account;
+nothing was ordered.
+
+Assembled boards (Amazing Assembly, standard service without Blitz; 1.6 mm, 2 layers, 35 um copper, lead-free HASL,
+white silkscreen), prices in EUR:
+
+| Variant | Boards | Net | VAT 19 % (as the page showed) | VAT 21 % (calculated) | Dispatch |
+|---|---|---|---|---|---|
+| Blue, J1/J3/J4 fitted | 5 | 596.30 | 709.60 | about 722 | 2027-01-19 |
+| Blue, J1/J3/J4 fitted | 6 | 613.29 | 729.82 | about 742 | 2027-01-19 |
+| Blue, without J1/J3/J4 | 5 | 518.04 | 616.47 | about 627 | 2027-01-19 |
+| Green, J1/J3/J4 fitted | 5 | 461.41 | 549.08 | about 558 | 2027-01-14 |
+| Green, J1/J3/J4 fitted | 1 | 350.75 | 417.39 | about 424 | 2027-01-14 |
+| Green, without J1/J3/J4 | 5 | 383.15 | 455.95 | about 464 | 2027-01-14 |
+
+- **Mostly fixed costs.** The parts alone (net, with surplus, sourcing and handling) were 180.67 for 1 board and
+  206.13 for 5 boards, without J1/J3/J4 127.94 and 147.00.
+- **Leaving out J1, J3 and J4** saves 78.26 net on 5 boards; they then have to be bought and soldered by hand, as with
+  JLCPCB.
+- **Against JLCPCB** (84.41 USD paid for 5 boards of rev A without J1/J3/J4) it is many times the price.
+- **Blue** could be chosen on the checkout page; for 5 boards it added 134.89 net and 5 days to the dispatch date.
+- **Shipping and import:** standard shipping is included according to AISLER (post, without tracking or insurance;
+  they give 4-14 business days inside the EU). The boards come from inside the EU, so no import charges are expected.
+- **Bare boards** (Beautiful Boards, sold in threes) were not quoted at the checkout. The project page said "starting
+  at EUR 15.74"; AISLER's pricing formula (net, 2 layers HASL, Budget service) gives 13.75 for 3 boards and 15.50 for
+  6 boards of 29 x 30 mm.
+- **What was uploaded:** a copy of the rev B KiCad board with an `MPN` field on the parts, taken from
+  `fab/pcbway/shield_bom_pcbway.csv` (AISLER reads that field); the file in the repository was not changed.
+- **Parts:** as the full rev B BOM (green LED, 600 R ferrites), mounting holes excluded, with these replacements:
+  R1/R3 Yageo RC0603FR-071KL, R2/R4 RC0603FR-07100KL, R5 RC0603FR-071ML (the original was out of stock), R6-R8
+  RC0402JR-0733RL, TVS1 Nexperia PESD5V0S1BA,115.
+- **Not checked:** the placement and polarity of the parts in AISLER's board viewer. Component prices are valid for
+  24 hours.
+
+## All three side by side, in EUR
+
+5 assembled boards, everything paid, approximate. **Not like for like:** JLCPCB and PCBWay were priced for rev A on
+2026-11-12 and 2026-11-13, AISLER for rev B on 2026-12-04 (rev B changes nothing electrical). USD amounts are
+converted at the rough rate used above (5 EUR = about 6 USD), not at the rate of a particular day. AISLER prices are
+its net prices with 21 % VAT (calculated). "By hand" includes about 3-4 EUR for J1, J3 and J4 of all 5 boards.
+
+| Option | Board | Mask | J1, J3, J4 | Shipping | Total for 5 (EUR) | Per board (EUR) |
+|---|---|---|---|---|---|---|
+| JLCPCB, basic parts | rev A | green | by hand | EuroPacket | about 64-66 | about 13 |
+| JLCPCB, actual order (2026-11-13) | rev A | green | by hand | DHL Express, as in "Actual order" | about 73-75 | about 15 |
+| JLCPCB, original parts | rev A | green | by hand | EuroPacket | about 73-75 | about 15 |
+| JLCPCB, basic parts | rev A | green | by hand | DHL Express (DDP) | about 92-93 | about 19 |
+| JLCPCB, original parts | rev A | green | by hand | DHL Express (DDP) | about 101-103 | about 20 |
+| PCBWay (parts still open) | rev A | green | fitted | DHL | about 133-168 | about 27-34 |
+| AISLER | rev B | green | by hand | post, untracked | about 467 | about 93 |
+| AISLER | rev B | green | fitted | post, untracked | about 558 | about 112 |
+| AISLER | rev B | blue | by hand | post, untracked | about 630 | about 126 |
+| AISLER | rev B | blue | fitted | post, untracked | about 722 | about 144 |
+
+What is and is not in the JLCPCB and PCBWay totals: "Grand total" above (for EuroPacket the carrier's own fee, if any,
+is not known). JLCPCB and PCBWay were not quoted again for rev B or for a blue mask.
+
 ## Before ordering
 
+- AISLER: check every part's position and polarity in the board viewer (at least U1, C1, the diodes and the LED); an
+  account is needed to order.
 - Check the stock of every part on the day of the order.
 - JLCPCB: confirm every part in the placement preview (C1 and U1 rotations are already fixed in the files).
 - PCBWay: wait for the BOM review and the price of the parts.
