@@ -28,8 +28,8 @@ Press **Connect over USB** and choose the module's USB port in the browser's lis
 ..." and the list of sets appears. The firmware version is in the box **Firmware**.
 
 **Over Bluetooth** (without a cable, with the module in the model): switch the receiver on, press **Connect over Bluetooth**
-within 90 seconds and choose `CBSound`. Only then the module says a beep and a four digit PIN, twice; type it into the field that appears under the
-buttons. After you
+within 90 seconds and choose `CBSound`. Only then the module sounds two tones and says a four digit PIN, twice; type it into the field that appears under the
+buttons (once the right PIN is accepted, the module does not say the rest). After you
 have written or deleted a set the module restarts and Bluetooth stays off until you switch the receiver off and on again.
 Needs Chrome or Edge with Bluetooth in the computer. USB works at any time.
 

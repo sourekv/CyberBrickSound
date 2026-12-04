@@ -8,7 +8,7 @@ USB stays as the basic and the backup way, see below.
 ## How it works for the user
 
 Switch the receiver on. For **90 seconds** the module can be reached over Bluetooth, and says nothing about it. On the page
-choose **Connect over Bluetooth** and pick `CBSound` (or `CBSound-<name of the module>`); the module then says a beep and a
+choose **Connect over Bluetooth** and pick `CBSound` (or `CBSound-<name of the module>`); the module then sounds two tones and says a
 four digit PIN (twice); enter the PIN. It does everything the USB link does (list, test, read, write, delete the sets). If
 something was written, deleted or renamed, the module restarts after the page has left and Bluetooth stays off until the next power-up of the receiver;
 otherwise the page may connect again within the 90 seconds.
@@ -160,7 +160,7 @@ written as set 13. Not recorded whether the page had to read a file again. Relea
 A signal of two notes (880 and 1320 Hz, 0.18 s each, made by the firmware; until 2026-12-04 a decaying 1 kHz beep from
 `/voice/pin.wav`, which was hard to hear), the four digits in a row with gaps of about 160 ms (`/voice/d0.wav .. d9.wav`), a pause of 0.7 s, and
 the four digits once more. Spoken when a page connects and again every 40 s until the PIN has been entered (until 2026-11-28 also once after
-power-up). Until the PIN is entered, a Bluetooth session does not silence the engine output (it had cut the
+power-up). Once the right PIN is accepted, the rest of the reading is dropped (since 2026-12-04). Until the PIN is entered, a Bluetooth session does not silence the engine output (it had cut the
 spoken PIN into pieces before). Heard whole and without a break by the project owner after these changes.
 
 **Clearer for the 40 mm speaker (2026-11-22, "much better" by the project owner):** the spoken digits are processed by
