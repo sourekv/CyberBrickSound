@@ -13,7 +13,7 @@ transmitter --radio--> receiver in the model --S4 servo header (S, V, G)--> soun
 |---|---|
 | A **Bambu Lab CyberBrick RC model** with the transmitter and the receiver (the truck is the first target) | the original firmware stays unchanged; we only send a configuration with the app |
 | **Waveshare ESP32-S3-Zero-N8R8-M** | the N8R8 version (8 MB flash, 8 MB PSRAM) is needed:<br>SKU **33549**: N8R8 with the pin headers soldered on (the "-M")<br>SKU **33879**: N8R8 without headers<br>The plain Zero with 2 MB PSRAM does not work |
-| The **shield board** (order rev B) with its parts, or the breadboard version | files and ordering: `shield-pcb.md`; breadboard: `bringup.md` |
+| The **shield board** (order rev B) with its parts | files and ordering: `shield-pcb.md` |
 | By hand on the shield: **J1** (right-angle pin header 1x3), **J3, J4** (female socket strips 1x9, 8.5 mm tall) | `shield-pcb.md`, "Needed besides the board" |
 | **Servo cable**, 3 pins, female to female | from J1 to the receiver's S4 header |
 | **Speaker**, 4 Ohm (8 Ohm also works, a little quieter) with a JST SH 1.0 mm 2-pin cable | to J2; `speaker-measurement.md` |
@@ -26,8 +26,7 @@ transmitter --radio--> receiver in the model --S4 servo header (S, V, G)--> soun
 **Order rev B**: the files in `hardware/shield/fab/` are rev B. It has no functional change against rev A, the board
 that was ordered and works; only the labels on the board and the planned colour differ. Rev B itself has not been
 manufactured yet (`shield-pcb-rev-b.md`). Ordering from the files, the parts and the price: `shield-pcb.md`
-and `shield-cost-comparison.md`. SMD parts come fitted by the service; J1, J3 and J4 you solder yourself. If you start on a
-breadboard instead, the wiring is in `bringup.md`.
+and `shield-cost-comparison.md`. SMD parts come fitted by the service; J1, J3 and J4 you solder yourself.
 
 ## 2. Solder J1, J3 and J4
 
