@@ -117,10 +117,28 @@ static SetLink usbLink;
 static SetLink bleLink;
 static BleUart bleUart;
 static uint32_t bleWindowMs = 90000;    // advertising only this long after power-up
-static Clip digitClip[10], pinWordClip;     // /voice/d0.wav .. d9.wav and pin.wav (tools/make_voice_digits.py)
-static uint32_t pinGapUntil = 0;        // the next clip of the PIN is not started before this (clip length + a short gap)              // /voice/d0.wav .. d9.wav (tools/make_voice_digits.py), speak the PIN
+static Clip digitClip[10], pinBeepClip;     // /voice/d0.wav .. d9.wav (tools/make_voice_digits.py) and the beep before them
+static uint32_t pinGapUntil = 0;        // the next clip of the PIN is not started before this (clip length + a short gap)
+
+// The signal before the PIN: two notes, the lower and then the higher, held at full level, each with its third harmonic.
+// (The earlier clip /voice/pin.wav, one decaying 1 kHz tone, was hard to hear.) Made here, not read from the data
+// partition: a firmware update brings it without writing the sets.
+static void makePinBeep(Clip& c) {
+  const float NOTE_HZ[2] = {880.0f, 1320.0f}, NOTE_S = 0.18f, EDGE_S = 0.008f;
+  const uint32_t n = (uint32_t)(NOTE_S * AUDIO_RATE);
+  c.release();
+  c.data = (int16_t*)ps_malloc(2 * n * sizeof(int16_t));
+  if (!c.data) return;
+  c.len = 2 * n;
+  for (uint32_t i = 0; i < c.len; i++) {
+    const float t = (float)(i % n) / AUDIO_RATE, w = 2.0f * (float)M_PI * NOTE_HZ[i / n] * t;
+    const float env = fminf(1.0f, fminf(t, NOTE_S - t) / EDGE_S);          // short ramps, so that nothing clicks
+    c.data[i] = (int16_t)(32767.0f * 0.89f * env * (sinf(w) + 0.33f * sinf(3.0f * w)) / 0.95f);   // peak about -1 dBFS
+  }
+}
 static String blePin;                   // random for every power-up, spoken by the module
 static std::vector<int> pinQueue;       // the digits still to speak
+static bool pinPlaying = false;         // the name player is playing a part of the PIN
 static uint32_t pinNextMs = 0;          // not before this: the PIN while a page is connected and has not entered it
 static bool bleWasConnected = false;
 static bool bleActive = false;          // started after a real power-up; not after the restart that follows a session
@@ -326,7 +344,7 @@ void setup() {
   else {
   bleActive = true;
   for (int d = 0; d < 10; d++) { String err; loadWav("/voice/d" + String(d) + ".wav", digitClip[d], err); }
-  { String err; loadWav("/voice/pin.wav", pinWordClip, err); }
+  makePinBeep(pinBeepClip);
   String nm = SetLink::moduleName(), adv = nm.length() ? "CBSound-" + nm : String("CBSound");
   bleUart.begin(adv.c_str());
   bleLink.attach(&bleUart);
@@ -334,6 +352,7 @@ void setup() {
   // and never the same digit twice in a row ("two two" runs together): 7 * 6 * 6 * 6 = 1512 PINs
   { static const char ok[] = "0123468"; blePin = ""; char prev = 0; for (int k = 0; k < 4; k++) { char c; do c = ok[esp_random() % 7]; while (c == prev); blePin += c; prev = c; } }
   bleLink.requireAuth(blePin);
+  SetLink::space();         // counted now, while nothing plays: the page's first @info must not stop the spoken PIN
   bleUart.advertise(true);
   Serial.println("ble: advertising as " + adv + " for 90 s, PIN " + blePin + " (spoken when a page connects)");
   }
@@ -382,6 +401,15 @@ void loop() {
     // before the PIN has been entered the link does not silence the engine: the spoken PIN would be cut into pieces
     const bool bleSession = bleLink.poll(fallback ? String() : cur.folder);
     talking = (bleSession && bleLink.isAuthed()) || talking;
+    if (!namePlayer.active()) pinPlaying = false;
+    if (bleLink.isAuthed() && (pinPlaying || !pinQueue.empty())) {
+      // the PIN has been accepted while it was being spoken: drop the rest. The session silences the module, so the
+      // rest would otherwise come after it, seconds late.
+      pinQueue.clear();
+      if (pinPlaying) namePlayer.stopNow();
+      pinPlaying = false;
+      Serial.println("ble: PIN accepted, the rest is not spoken");
+    }
     if (bleUart.isAdvertising() && millis() > bleWindowMs) { bleUart.advertise(false); bleActive = false; Serial.println("ble: nobody came in the 90 s, advertising off"); }
   }
 #endif
@@ -404,9 +432,11 @@ void loop() {
   if (bleActive) applyEnd(bleLink.takeEnd());
   if (bleActive) {
     // the PIN: silent after power-up; spoken when a page connects, and again every 40 s until it has been entered
-    const bool needPin = bleUart.isConnected() && !bleLink.isAuthed();
+    const bool linked = bleUart.isConnected();
+    if (linked && !bleWasConnected) pinNextMs = millis() + 1000;    // a page has connected: the PIN once it has set up the link
+    const bool needPin = linked && !bleLink.isAuthed();
     if (needPin && pinQueue.empty() && millis() > pinNextMs && !namePlayer.active() && !demoOn && !bleLink.isLocked()) {
-      pinQueue.push_back(-1);                                   // "Pin."
+      pinQueue.push_back(-1);                                   // the beep
       for (char c : blePin) pinQueue.push_back(c - '0');        // the digits in a row
       pinQueue.push_back(-2);                                   // a pause
       for (char c : blePin) pinQueue.push_back(c - '0');        // and once more: a digit that is missed the first time is heard again
@@ -417,17 +447,16 @@ void loop() {
       pinQueue.erase(pinQueue.begin());
       if (d == -2) pinGapUntil = millis() + 700;
       else {
-        const Clip& cl = d == -1 ? pinWordClip : digitClip[d];
+        const Clip& cl = d == -1 ? pinBeepClip : digitClip[d];
         if (cl.ok()) {
           namePlayer.play(&cl);
+          pinPlaying = true;
           pinGapUntil = millis() + (uint32_t)(cl.len * 1000ULL / AUDIO_RATE) + 160;   // the clip and a short gap
         }
       }
       if (pinQueue.empty()) { pinNextMs = millis() + 40000; Serial.println("ble: PIN spoken"); }
     }
-    bool c = bleUart.isConnected();
-    if (c && !bleWasConnected) pinNextMs = millis() + 500;      // a page has connected: the PIN now
-    if (bleWasConnected && !c) {          // the page left
+    if (bleWasConnected && !linked) {          // the page left
       bleLink.resetAuth(); pinQueue.clear();
       if (bleLink.changedSinceStart()) {  // something was written, deleted or renamed: a restart loads it, Bluetooth stays off
         bleUart.advertise(false); bleActive = false; bleRestartAt = millis() + 1500;
@@ -437,7 +466,7 @@ void loop() {
         Serial.println("ble: the page left, nothing changed, advertising goes on until the window is over");
       } else { bleUart.advertise(false); bleActive = false; Serial.println("ble: the page left, the window is over, advertising off"); }
     }
-    bleWasConnected = c;
+    bleWasConnected = linked;
     if (bleLink.isLocked() && bleUart.isAdvertising()) { bleUart.advertise(false); Serial.println("ble: locked after 3 wrong PINs"); }
   }
 #endif

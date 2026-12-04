@@ -95,6 +95,17 @@ class SetLink {
     return n;
   }
 
+  // The size and the used bytes of the data partition. Each of LittleFS.totalBytes() and usedBytes() walks the whole
+  // file system, about a quarter of a second with a full partition, and the main loop (the sound) stands still
+  // meanwhile: the PIN was cut when the page asked @info. So both are kept and counted again only after a change over a
+  // link. Shared by the USB and the Bluetooth link.
+  struct Space { size_t total, used; };
+  static Space space() {
+    SpaceKept& k = spaceKept();
+    if (!k.known) { k.space.total = LittleFS.totalBytes(); k.space.used = LittleFS.usedBytes(); k.known = true; }
+    return k.space;
+  }
+
   // Reads and runs the commands that have arrived. Returns true while a session is active.
   bool poll(const String& currentSet) {
     cur = currentSet;
@@ -120,6 +131,10 @@ class SetLink {
   End takeEnd() { End e = end; end = End(); return e; }
 
  private:
+  struct SpaceKept { Space space; bool known; };
+  static SpaceKept& spaceKept() { static SpaceKept k = {{0, 0}, false}; return k; }
+  static void spaceChanged() { spaceKept().known = false; }
+
   Stream* io = &Serial;
   bool authRequired = false, authed = false, locked = false, everChanged = false;
   bool fwOn = false, fwFirst = true;
@@ -208,8 +223,8 @@ class SetLink {
   }
 
   void info() {
-    size_t total = LittleFS.totalBytes(), used = LittleFS.usedBytes();
-    reply(String("@ok free=") + (unsigned)(total - used) + " total=" + (unsigned)total + " set=" +
+    const Space sp = space();
+    reply(String("@ok free=") + (unsigned)(sp.total - sp.used) + " total=" + (unsigned)sp.total + " set=" +
           (cur.length() ? cur : String("-")) + " psram=" + (unsigned)ESP.getFreePsram() + " fw=" FW_FULL_VERSION
           " built=" FW_BUILD " layers=1 fwupdate=1 volume=" + moduleVolume() + " name=" + moduleName() + " auth=" + (authRequired ? (authed ? "ok" : "need") : "no") + " default=" + (SetLibrary::readState().length() ? SetLibrary::readState() : String("-")));
   }
@@ -284,6 +299,7 @@ class SetLink {
     if (!LittleFS.exists(dir)) LittleFS.mkdir(dir);
     wPath = path;
     wTmp = path + ".tmp";
+    spaceChanged();
     wf = LittleFS.open(wTmp, "w");
     if (!wf) return reply("@err cannot create " + wTmp);
     wSize = size;
@@ -306,6 +322,7 @@ class SetLink {
   void endPut(const String& crcHex) {
     if (!wf) return reply("@err no @put");
     wf.close();
+    spaceChanged();
     uint32_t want = (uint32_t)strtoul(crcHex.c_str(), nullptr, 16);
     if (wDone != wSize || want != wCrc) {
       LittleFS.remove(wTmp);
@@ -366,12 +383,14 @@ class SetLink {
     if (!wf) return;
     wf.close();
     LittleFS.remove(wTmp);
+    spaceChanged();
   }
 
   void rm(const String& path) {
     if (!pathOk(path)) return reply("@err bad path");
     File f = LittleFS.open(path);
     if (!f) return reply("@err missing");
+    spaceChanged();
     if (f.isDirectory()) {
       std::vector<String> names;
       for (File g = f.openNextFile(); g; g = f.openNextFile()) names.push_back(baseName(g.name()));
@@ -392,6 +411,7 @@ class SetLink {
     if (!pathOk(from) || !pathOk(to)) return reply("@err bad path");
     if (!LittleFS.exists(from)) return reply("@err missing");
     if (LittleFS.exists(to)) return reply("@err target exists");
+    spaceChanged();
     if (!LittleFS.rename(from, to)) return reply("@err rename failed");
     end.changed = true; everChanged = true;
     reply("@ok");

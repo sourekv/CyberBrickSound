@@ -121,6 +121,10 @@ Decided by the project owner; it replaces what the two sections above say about 
 
 - **Silent after power-up:** the module advertises, but says nothing about Bluetooth.
 - **The PIN is triggered by a connection:** when a page connects, the module says the PIN, and again every 40 s until it has been entered.
+  Once the right PIN has been accepted, the rest of the reading is dropped (before, it came after the page's first commands, seconds late).
+  Since 2026-12-04 it starts a second after the connection, and the module counts the size and the used space of the data partition once, before it
+  advertises, and again only after a change: counting it for every `@info` (about 0.48 s with a nearly full partition) stopped the sound,
+  and a digit of the first reading was lost.
 - **Window of 90 s** after a real power-up (it was 180 s). If nobody has connected by then, advertising stops until the next power-up; the Bluetooth
   stack stays initialised. A connected page is not cut off. Reconnecting after a session without a change works only within the same 90 s.
 
@@ -153,7 +157,8 @@ written as set 13. Not recorded whether the page had to read a file again. Relea
 
 ## How the PIN is spoken (2026-11-22, tried)
 
-A short beep (`/voice/pin.wav`, 1 kHz, 0.22 s), the four digits in a row with gaps of about 160 ms (`/voice/d0.wav .. d9.wav`), a pause of 0.7 s, and
+A signal of two notes (880 and 1320 Hz, 0.18 s each, made by the firmware; until 2026-12-04 a decaying 1 kHz beep from
+`/voice/pin.wav`, which was hard to hear), the four digits in a row with gaps of about 160 ms (`/voice/d0.wav .. d9.wav`), a pause of 0.7 s, and
 the four digits once more. Spoken when a page connects and again every 40 s until the PIN has been entered (until 2026-11-28 also once after
 power-up). Until the PIN is entered, a Bluetooth session does not silence the engine output (it had cut the
 spoken PIN into pieces before). Heard whole and without a break by the project owner after these changes.
