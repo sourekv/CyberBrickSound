@@ -72,6 +72,12 @@ Not started; recorded so the design does not block them.
   | `engine_real` | a start-up and idle loop from a recording | 0.50 MB | it fits; not tried | **no, cable only** | no: the recording has an unknown licence and must not be published |
 
   To keep Bluetooth after any other build, the link to the page would have to be added to it first.
+- **Bluetooth name: own name and the end of the Bluetooth address** (idea, 2026-12-05; not built). Today a module is `CBSound`, or
+  `CBSound-<name>` once a name was set on the page (`ble-link.md`), so several unnamed modules look the same in the browser's list. Proposed: always
+  add the last four characters of the module's Bluetooth address: `CBSound-B636` without a name, `CBSound-Truck-B636` with one. The user must be able
+  to find the four characters without tools: the page shows the whole Bluetooth name when the module is connected (over USB too), and it can go on a
+  label on the model. Note that the Bluetooth address of the ESP32-S3 is not the MAC address printed during flashing (it is that address plus 2). The
+  longest name (21 characters) should fit the scan response of the advertising; not tried.
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
   the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
   `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,
