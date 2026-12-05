@@ -72,7 +72,8 @@ Collected for the version after rev B (the silkscreen of rev B is done, see "Rev
   (variant b, `soldering.md`) and when the board is held bottom up they help there as well. Seen from the bottom with the J1 holes at the top
   edge the order is G, V, S (S = the square pad, pin 1); the letters must clear the body of J1 in variant b. **Price: to be considered.** No
   extra cost is expected (the board already has a bottom silkscreen layer and the assembly stays top side only), but this has not been checked
-  in a quote. Rev B is not ordered yet, so it could still go into it. Not in the board files.
+  in a quote. Rev B is not ordered yet, so it could still go into it. Not in the board files. Until then there is a label to print and stick on:
+  `../hardware/shield/label/`.
 
 - **Marking the USB side of the Zero (2026-11-22, an idea for the silkscreen):** instead of J3 and J4 (the names of the socket strips, which tell nothing to the user) write **USB** on the board at the end where the Zero's USB-C connector is, so that the Zero is fitted the right way round without counting pins. The square pad of pin 1 stays. Shown in the picture of rev B as "USB-C" at the Zero's USB-C end (added to the picture only); not in the board files yet.
 
