@@ -54,8 +54,11 @@ from its S4 header; it starts by itself after power-up (`controls.md`, "How the 
 The servo cable goes from **J1** on the shield to the receiver's **S4** header. Two things are easy to get wrong:
 
 - **The wrong port:** in another port the shield is powered, but no channel data arrive (no start, no horn). It must be **S4**.
-- **The cable turned round:** S and G swap. The module does not start, but nothing is damaged. The wire with the colour mark is S. With the
-  GME cable 775-123 the yellow wire is S, on the right seen from the bottom of the board (`shield-pcb.md`).
+- **The cable turned round:** S and G swap. The module does not start, but nothing is damaged. You recognise it like this: **the power LED on
+  the shield is lit, but the RGB LED of the Zero stays dark** (not even the blue flash at start). The firmware cannot detect or signal it,
+  because the Zero does not start; the lit power LED does not prove that the cable is right. Switch the receiver off and turn the plug. The
+  wire with the colour mark is S. With the GME cable 775-123 the yellow wire is S, on the right seen from the bottom of the board
+  (`shield-pcb.md`).
 
 ![The servo cable from the shield's J1 to port S4 of the receiver, a photo with the pin order marked](wiring-cable-photo.jpg)
 
@@ -76,7 +79,15 @@ Open the web app, **https://sourekv.github.io/CyberBrickSound/**, in Chrome or E
 
 ## When something does not work
 
-- No sound at all: is the cable in S4 and the right way round, is the transmitter on, does the RGB LED of the Zero show data (`controls.md`)?
+What the lights say after the receiver is switched on:
+
+| What you see | What it means |
+|---|---|
+| Power LED on the shield lit, the RGB LED of the Zero dark, not even a blue flash | most likely the servo cable is turned round: switch off and turn the plug |
+| Blue flash, then red | the Zero runs but gets no signal: cable, port, receiver or transmitter |
+| Blue flash, then green | a signal arrives; if start and horn do nothing, check that the cable is in **S4** |
+
+- No sound at all: look at the lights above and check that the transmitter is on (what the LED colours mean: `controls.md`).
 - Sound over USB only does not exist by design: the amplifier needs the receiver's 5 V.
 - Firmware says `sets: no PSRAM`: the module is not an N8R8 (`first-install.md`).
 - More: `first-install.md` and `user-guide.md` have their own "When something does not work" sections.

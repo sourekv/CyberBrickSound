@@ -14,7 +14,7 @@ engine stop and horn. It never touches the original signal path: if the module f
 State of 2026-11-26; what is still open: `docs/roadmap.md`.
 
 - **The shield board works** (2026-11-21): the first assembled rev A board with a Waveshare ESP32-S3-Zero-N8R8-M and
-  the firmware `engine_sets`; USB and the receiver may be connected at the same time.
+  the firmware `engine_sets`; USB and the receiver may be connected at the same time. All five assembled boards play (2026-12-05).
 - **Sound sets**: eight default sets on the module, and a web app that tests, writes and renames them, sets the volume
   and updates the firmware, over USB or Bluetooth (2026-11-22).
 - **Prototype** on a breadboard in the truck before it: MAX98357A module, 40 mm 4 Ohm speaker

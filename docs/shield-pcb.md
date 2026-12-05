@@ -109,7 +109,7 @@ been built and tried is rev A. Details: `shield-pcb-rev-b.md`. The record of the
   JP1/JP2, FB1 and others; KiCad's DRC warned about it on 2026-11-01: 13 silkscreen over copper, 17 overlapping,
   18 too close to the edge). Only cosmetic: JLCPCB clips the silkscreen from exposed pads, so some labels come out
   cut. Not worth replacing the files of a paid order; fixed in rev B (planned, `shield-pcb-rev-b.md`).
-- Delivered on 2026-11-20 at 12:14 (five boards). Next: solder J1, J3 and J4 and do the first power-up checks (`roadmap.md`).
+- Delivered on 2026-11-20 at 12:14 (five boards). J1, J3 and J4 were soldered afterwards; all five boards play (the first on 2026-11-21, the other four on 2026-12-05).
 
 Parts (LCSC numbers, all in stock on 2026-11-08; the list is in `tools/make_shield_outputs.py`):
 
@@ -169,12 +169,16 @@ factory; files changed after that belong to the next revision. Decided 2026-11-1
 
 | Rev | Ordered | Tag (commit) | What changed | Tried with firmware |
 |---|---|---|---|---|
-| A | 2026-11-13, JLCPCB, 5 assembled | `hw-shield-revA` (`b5c9992`) | first board | delivered 2026-11-20 12:14, soldering J1/J3/J4 and the first power-up next |
+| A | 2026-11-13, JLCPCB, 5 assembled | `hw-shield-revA` (`b5c9992`) | first board | delivered 2026-11-20 12:14; the first board plays since 2026-11-21, all five since 2026-12-05 |
 | B | not ordered | (tag when ordered) | silkscreen only: revision and name on the board, labels for the person holding it; planned, see `shield-pcb-rev-b.md` | - |
 
 ![Rev A board as delivered: SMD parts fitted by JLCPCB, J1, J3 and J4 not yet soldered](shield-revA-board.jpg)
 
 Rev A as delivered on 2026-11-20 (photo of 2026-11-21): the SMD parts are fitted, J1, J3 and J4 are soldered by hand.
+
+**The other four boards (2026-12-05):** J1, J3 and J4 soldered, a Zero fitted in each, `engine_sets` 0.2.2 (build
+`0.2.2+458d97e`) and the eight default sets written by cable and read back over USB (version and list of sets); all four
+play (reported by the owner).
 
 **First power-up of rev A (2026-11-21, first board, Zero fitted on the 8.5 mm sockets):**
 

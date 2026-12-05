@@ -2,7 +2,7 @@
 
 All documents, grouped by what you want to do: [documentation index](README.md).
 
-Status: 2026-11-26. The current firmware is `engine_sets`; it runs on the first rev A shield board (JLCPCB, delivered 2026-11-20, working since 2026-11-21). The breadboard prototype before it ran in the truck with the earlier `engine_lab` firmware. `engine_sets` has
+Status: 2026-11-26. The current firmware is `engine_sets`; it runs on the first rev A shield board (JLCPCB, delivered 2026-11-20, working since 2026-11-21; the other four boards of the order play since 2026-12-05). The breadboard prototype before it ran in the truck with the earlier `engine_lab` firmware. `engine_sets` has
 sound sets, a web page that manages them over USB or Bluetooth, the firmware update and the volume from the page. This page describes the current state; what is open is in `roadmap.md`.
 
 ## Goal

@@ -1,6 +1,6 @@
 # Roadmap: what is open
 
-Status: 2026-11-29. The one place for everything that is still open: decisions, checks on hardware and the plans for
+Status: 2026-12-05. The one place for everything that is still open: decisions, checks on hardware and the plans for
 later. What has been done is in the short list at the end ("Done"), with a pointer to the document that describes it. The
 other documents describe what exists and link here for what is missing. Ideas that were dropped, with the reasons (among them Wi-Fi for the sets and the firmware, in favour of Bluetooth), are in
 `rejected-ideas.md`.
@@ -12,7 +12,6 @@ other documents describe what exists and link here for what is missing. Ideas th
 | Speaker for the model | `speaker-measurement.md` | 40 mm or a production candidate (for example 21 mm). The box is done (30 ml best, 15 ml close); more would come from another speaker or amplifier, not from the box |
 | Enclosure for the model | - | designed from scratch around the chosen speaker; the printed box is a test fixture only |
 | Long power test with the motor running | `bringup.md` | does the servo-port 5 V hold with the module and the motor together |
-| The other four rev A boards | `shield-pcb.md` | solder J1, J3 and J4 and check them like the first one (the first board plays, see "Done") |
 
 ## To check on hardware
 
@@ -79,6 +78,8 @@ The detail is in the document named at the end of each line.
 - **Solder stand, third iteration** (2026-11-23): the base with the grooves for rubber bands, two sockets and one loose insert for J1 (pins out: J1 on the Zero side, one pass; pins in: J1 on the opposite side, two passes), printed and works, both variants tried; the J1 pins have to be held in place by hand first and then the board is put into the stand (`shield-pcb.md`, `hardware/solder_stand/`).
 - **Choose the engine sound** (2026-11-14): the choice is left to the user; the candidates became the default sets of the sets app, with the shift sound in all
   of them (`user-sounds.md`, `sound-research.md`).
+- **The other four rev A boards** (2026-12-05): J1, J3 and J4 soldered, an ESP32-S3-Zero fitted in each, `engine_sets` 0.2.2 and the default sets
+  written by cable; all four play, so all five boards of the order work (reported by the owner; `shield-pcb.md`, "Revisions").
 - **Shield: approve and receive, first power-up** (ordered 2026-11-13, delivered 2026-11-20, the first rev A board works since 2026-11-21): J1, J3 and J4
   soldered, USB and the receiver connected at the same time, the Zero clears the parts under it, sound. The servo cable must go to S4 (`shield-pcb.md`
   "First power-up of rev A").
