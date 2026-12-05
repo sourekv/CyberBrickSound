@@ -144,9 +144,7 @@ the cable hole was sealed (`speaker_box15_unsealed_2026-11-08.csv` / `.png`); th
 These are only the models used for testing, given **for information only**: they are not a recommendation and none of them is required. Use any
 suitable speaker you can get. "Not recorded" means we have no note of it; shop values were not checked.
 
-![The speaker of the prototype on the table, cut out of the photo of the breadboard prototype](speaker-prototype.jpg)
-
-*Speaker 1, the one of the prototype (our photo). We have no photo of our own of speaker 2; the listings in the table have pictures.*
+We have no good photos of our own of the speakers yet; the listings in the table have pictures.
 
 | | Speaker 1: the prototype | Speaker 2: tried on 2026-12-05 |
 |---|---|---|
