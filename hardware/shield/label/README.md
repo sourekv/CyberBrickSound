@@ -1,8 +1,9 @@
 # S V G label for the underside of the shield
 
-Rev A has no letters at the servo header J1, and rev B has them only on the top side. This is a small label to print on a label printer and
-stick on the **underside** of the board, so that the servo cable can be put on the right way round, also with J1 in variant b)
-(`../../../docs/soldering.md`). A later board revision may print the letters on the underside (`../../../docs/shield-pcb-rev-b.md`).
+**For the rev A boards.** They have no letters at the servo header J1. This is a small label to print on a label printer and stick on the
+**underside** of the board, so that the servo cable can be put on the right way round, also with J1 in variant b)
+(`../../../docs/soldering.md`). Rev B has the letters printed on the underside at manufacture (in the board files since 2026-12-05;
+`../../../docs/shield-pcb-rev-b.md`), so the label is not needed there.
 
 **Not printed or tried yet.** The sizes are read from the board model, not measured on a board.
 

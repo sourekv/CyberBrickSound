@@ -68,12 +68,14 @@ Collected for the version after rev B (the silkscreen of rev B is done, see "Rev
 
 ## Ideas and open points for a later revision
 
-- **S V G on the underside too (2026-12-05, an idea for the silkscreen):** rev B has the letters only on the top side. With J1 on the underside
-  (variant b, `soldering.md`) and when the board is held bottom up they help there as well. Seen from the bottom with the J1 holes at the top
-  edge the order is G, V, S (S = the square pad, pin 1); the letters must clear the body of J1 in variant b. **Price: to be considered.** No
-  extra cost is expected (the board already has a bottom silkscreen layer and the assembly stays top side only), but this has not been checked
-  in a quote. Rev B is not ordered yet, so it could still go into it. Not in the board files. Until then there is a label to print and stick on:
-  `../hardware/shield/label/`.
+- **Done 2026-12-05: S V G on the underside too**, printed on rev B at manufacture. With J1 on the underside (variant b, `soldering.md`) and when
+  the board is held bottom up the letters help there as well. Seen from the bottom with the J1 holes at the top edge the order is G, V, S (S =
+  the square pad, pin 1). They sit between the J1 holes and the board edge (y 101.7 mm, 1.0 mm text, mirrored), clear of the body of J1 in
+  variant b. In the board file, in `make_shield_rev_b.py` (`--underside`) and in `fab/` (only the bottom silkscreen gerber and the zip changed;
+  DRC 0 violations, 0 unconnected). No extra cost is expected (the board already had a bottom silkscreen layer and the assembly stays top side
+  only), not checked in a quote; rev B is not ordered yet. The label to print and stick on (`../hardware/shield/label/`) is for the rev A boards.
+
+  ![Rev B, underside: G V S between the holes of J1 and the board edge (3D render of the rev B files)](shield-pcb-rev-b-bottom.png)
 
 - **Marking the USB side of the Zero (2026-11-22, an idea for the silkscreen):** instead of J3 and J4 (the names of the socket strips, which tell nothing to the user) write **USB** on the board at the end where the Zero's USB-C connector is, so that the Zero is fitted the right way round without counting pins. The square pad of pin 1 stays. Shown in the picture of rev B as "USB-C" at the Zero's USB-C end (added to the picture only); not in the board files yet.
 

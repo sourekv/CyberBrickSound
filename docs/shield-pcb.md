@@ -76,7 +76,7 @@ about 0.14 Ohm, negligible against the 4 Ohm speaker. Also sold: 50 mm (IC005), 
 
 **Building a board now? Order rev B.** The manufacturing files in `hardware/shield/fab/` are already rev B. It has no
 functional change against rev A: the same parts, copper, mask openings and drill holes, and the same firmware; the
-silkscreen is clearer (S V G at the servo header, J3 and J4, a plus at C1, the name and revision), and the planned
+silkscreen is clearer (S V G at the servo header on both sides, J3 and J4, a plus at C1, the name and revision), and the planned
 mask colour is blue (green works just as well). Be aware that **rev B itself has not been manufactured yet**: what has
 been built and tried is rev A. Details: `shield-pcb-rev-b.md`. The record of the rev A order follows, then the steps.
 

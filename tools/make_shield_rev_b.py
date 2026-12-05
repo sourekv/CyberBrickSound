@@ -8,6 +8,7 @@ What changes:
     them; J2, J3, J4 and JP1 keep theirs, J1's outline (it hangs over the edge) goes;
   - new text, all 1.0 mm high with a 0.15 mm stroke (JLCPCB's advice for silkscreen): S V G below the pads of the servo header
     J1, "+" at C1, "CB SND" and "rev B" in the right margin; a dot at pin 1 of U1;
+  - on the underside the same letters at J1, between its holes and the board edge, mirrored (added 2026-12-05);
   - title block of the board: revision B, date, title;
   - the physical stackup with a blue solder mask (tools/shield_stackup.py, decided 2026-11-27).
 
@@ -15,7 +16,8 @@ Run with KiCad's own Python (it has the pcbnew module), on the rev A board:
 
     "C:\\Program Files\\KiCad\\bin\\python.exe" tools/make_shield_rev_b.py
 
-It refuses to run twice (the title block says B afterwards). The board is saved by this KiCad's pcbnew, so the file
+It refuses to run twice (the title block says B afterwards). On a board that is already rev B, the option --underside adds
+only the letters on the underside, if they are not there yet.  The board is saved by this KiCad's pcbnew, so the file
 format is the one of that version (rev A was written by KiCad 7). Then: tools/make_shield_outputs.py for the
 manufacturing files. Decided 2026-11-14, see docs/shield-pcb.md ("Revisions").
 """
@@ -35,12 +37,37 @@ DATE = "2026-11-14"
 LETTER_Y = 105.8                           # S V G: below the J1 pads, not under its plastic body (rev B note of 2026-11-20)
 KEEP_REF = {"J3", "J4"}                      # reference labels that stay
 KEEP_OUTLINE = {"J2", "J3", "J4", "JP1"}     # outlines that stay on the silkscreen
+UNDER_Y = 101.7                              # S V G on the underside: between the J1 holes and the board edge (clear of J1 in variant b)
 TEXT_H = 1.0                                 # mm
 STROKE = 0.15                                # mm
 
 
+def underside_letters(board):
+    """S V G on the bottom silkscreen, each letter at its pin, mirrored so that it reads from below. False if there already."""
+    silk = board.GetLayerID("B.SilkS")
+    if any(isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == silk and d.GetText() in "SVG" for d in board.GetDrawings()):
+        return False
+    j1 = board.FindFootprintByReference("J1")
+    for pad, letter in zip(sorted(j1.Pads(), key=lambda p: p.GetPosition().x), "SVG"):
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(letter)
+        t.SetLayer(silk)
+        t.SetTextSize(pcbnew.VECTOR2I(int(TEXT_H * MM), int(TEXT_H * MM)))
+        t.SetTextThickness(int(STROKE * MM))
+        t.SetPosition(pcbnew.VECTOR2I(pad.GetPosition().x, int(round(UNDER_Y * MM))))
+        t.SetMirrored(True)
+        board.Add(t)
+    return True
+
+
 def main():
     board = pcbnew.LoadBoard(str(PCB))
+    if "--underside" in sys.argv:
+        if not underside_letters(board):
+            sys.exit(f"{PCB.name} already has the letters on the underside")
+        pcbnew.SaveBoard(str(PCB), board)
+        print(f"underside letters written to {PCB}")
+        return
     tb = board.GetTitleBlock()
     if tb.GetRevision() == REV:
         sys.exit(f"{PCB.name} is already rev {REV}")
@@ -98,6 +125,7 @@ def main():
     for g in list(j1.GraphicalItems()):
         if g.GetLayer() == silk and isinstance(g, pcbnew.PCB_SHAPE):
             g.SetLayer(fab)
+    underside_letters(board)
     # C1: the plus, beside its plus pad (pad 1)
     text("+", 124.6, 119.9)
     # name and revision in the right margin

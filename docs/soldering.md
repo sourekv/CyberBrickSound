@@ -19,7 +19,8 @@ The two ways of fitting J1 (both tried 2026-11-23):
 - **Variant b): the pins in.** J1 is on the **opposite side** and turned by 180 degrees: the body is on the inner side of the row of holes
   and the plug is entirely under the board. That is why the board is turned over between the two passes.
 
-The underside of the board has no letters at J1. A small label with **G V S** to print and stick there: `../hardware/shield/label/`.
+The underside of a rev A board has no letters at J1. A small label with **G V S** to print and stick there: `../hardware/shield/label/`
+(rev B has the letters printed on both sides).
 
 ## The stand
 

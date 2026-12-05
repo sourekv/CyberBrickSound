@@ -1,5 +1,6 @@
 """Make docs/shield-pcb-rev-b-top.png: the 3D render of the rev B board (top side, the colours of the board stackup)
-with the intended "USB-C" label added to the picture only (it is not in the board files).
+with the intended "USB-C" label added to the picture only (it is not in the board files), and docs/shield-pcb-rev-b-bottom.png,
+the underside as it is.
 
 Usage: python tools/render_shield_rev_b.py
 
@@ -14,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PCB = ROOT / "hardware" / "shield" / "shield.kicad_pcb"
 OUT = ROOT / "docs" / "shield-pcb-rev-b-top.png"
+OUT_BOTTOM = ROOT / "docs" / "shield-pcb-rev-b-bottom.png"
 
 
 def program(name, *patterns):
@@ -32,7 +34,12 @@ def main():
                         "--background", "opaque", "--use-board-stackup-colors", "-o", str(raw), str(PCB)], check=True)
         subprocess.run([magick, str(raw), "-font", "Arial", "-pointsize", "34", "-fill", "white", "-gravity", "northwest",
                         "-annotate", "+676+18", "USB-C", "-strip", str(OUT)], check=True)
+        raw = Path(d) / "bottom.png"
+        subprocess.run([cli, "pcb", "render", "--side", "bottom", "--quality", "high", "--width", "1100", "--height", "1100",
+                        "--background", "opaque", "--use-board-stackup-colors", "-o", str(raw), str(PCB)], check=True)
+        subprocess.run([magick, str(raw), "-strip", str(OUT_BOTTOM)], check=True)
     print(OUT)
+    print(OUT_BOTTOM)
 
 
 if __name__ == "__main__":
