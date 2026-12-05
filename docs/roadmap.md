@@ -73,12 +73,12 @@ Not started; recorded so the design does not block them.
 
   To keep Bluetooth after any other build, the link to the page would have to be added to it first.
 - **Bluetooth name: own name and the end of the module's address** (idea, 2026-12-05; not built). Today a module is `CBSound`, or
-  `CBSound-<name>` once a name was set on the page (`ble-link.md`), so several unnamed modules look the same in the browser's list. Proposed: **the
-  whole name at most 12 characters, own name, a dash and the last two bytes of the address**, for example `Tatra-b6:34`; without the `CBSound-`
-  prefix (the page finds the module by its Bluetooth service, not by the name). `-b6:34` takes 6 characters, so the own name would be at most 6
-  (today 8; what a longer stored name becomes has to be decided). A module without an own name is `CBSnd-b6:34` (decided 2026-12-05). **Open:** which
-  address the end is taken from (the MAC address printed during flashing, here `b6:34`, or the Bluetooth address of the ESP32-S3, which is that plus 2). The user must be
-  able to find the name without tools: the page shows it when the module is connected (over USB too), and it can go on a label on the model.
+  `CBSound-<name>` once a name was set on the page (`ble-link.md`), so several unnamed modules look the same in the browser's list. Proposed: **own
+  name (at most 8 characters, as today), a dash and the last two bytes of the address, at most 14 characters in all**, for example `Tatra-b6:34`;
+  without the `CBSound-` prefix (the page finds the module by its Bluetooth service, not by the name). A module without an own name is `CBSnd-b6:34`
+  (decided 2026-12-05). **Open:** which address the end is taken from (the MAC address printed during flashing, here `b6:34`, or the Bluetooth
+  address of the ESP32-S3, which is that plus 2). The user must be able to find the name without tools: the page shows it when the module is
+  connected (over USB too), and it can go on a label on the model.
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
   the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
   `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,
