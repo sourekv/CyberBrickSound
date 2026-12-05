@@ -171,6 +171,7 @@ by side; that the pictures with the ring magnet show the type of the prototype i
 | Basket | zinc plated, large open windows | zinc plated, smaller windows with a gauze inside |
 | Cone | wide black rubber surround, glossy black domed centre | wide black surround, flat grey centre |
 | Terminals | a small board on the side of the basket with two solder tags, marked plus and minus | the same kind of board with two solder tags |
+| A listing of this type | <https://allegro.cz/nabidka/mini-reproduktor-40-mm-3-w-4-ohm-pro-mp3-arduino-audio-18305557412> (the type with the ring magnet; not necessarily the maker of the prototype's piece) | <https://allegro.cz/nabidka/reproduktor-3w-4ohm-40-mm-8296039214> |
 | Marking | none seen in the pictures | `iHome JM-AL040-26-04, 4 Ohm 3 W` on the back of the magnet cup |
 | Sizes | measured with a caliper on 2026-11-07: rim 39.7 mm, rim 2.55 mm thick, depth 20.65 mm, magnet 34.45 mm (`hardware/speaker_box/speaker_box.scad`) | from the listing: 40 mm, height 20 mm |
 
