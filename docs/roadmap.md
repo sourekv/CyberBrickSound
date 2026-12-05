@@ -10,7 +10,6 @@ other documents describe what exists and link here for what is missing. Ideas th
 | Item | Where | Notes |
 |---|---|---|
 | Speaker for the model | `speaker-measurement.md` | 40 mm or a production candidate (for example 21 mm). The box is done (30 ml best, 15 ml close); more would come from another speaker or amplifier, not from the box |
-| Enclosure for the model | - | designed from scratch around the chosen speaker; the printed box is a test fixture only |
 | Long power test with the motor running | `bringup.md` | does the servo-port 5 V hold with the module and the motor together |
 
 ## To check on hardware
@@ -50,6 +49,29 @@ Not started; recorded so the design does not block them.
 - **First install of a new module from the web page** (design 2026-11-26, nothing built): flashing a blank module from Chrome or Edge, without
   PlatformIO (`web-install-design.md`). The trial waits until a spare blank ESP32-S3-Zero-N8R8 is available. Its files would be added to the build
   job that already publishes the released firmware beside the page (`firmware-release.md`).
+- **A choice of firmwares on the web page, and a speaker test from it** (idea, 2026-12-05; not designed, nothing built). Today the page offers one
+  released firmware and **From a file...** (`firmware-release.md`). It could also offer older released versions of `engine_sets`, and test programs such
+  as `speaker_sweep` (`speaker-measurement.md`). **Warning: this way the module can be broken.** A firmware written over the link may not allow the
+  next update over Bluetooth (or over the page's USB link) any more; then only the USB cable with PlatformIO brings the module back. Of the programs in
+  this repository only `engine_sets` has the link to the page, so `speaker_sweep` or `test_tone` written from the page would certainly cut it off; a
+  new version of `engine_sets` allows updates only if its link works, which is not known until it has been tried on a module. Therefore: offer only
+  versions that were tried on a module including a further update over Bluetooth after them; for the speaker test prefer a command inside
+  `engine_sets` with a button on the page (the same signal, no change of firmware).
+
+  Which builds of `firmware/platformio.ini` come into consideration (all built on 2026-12-05; the app slot of the module is 1.57 MB, and the page and
+  the module accept any ESP32-S3 image). **None but `engine_sets` has been written over Bluetooth or tried that way.**
+
+  | Build | What it is | File size | Can be written over Bluetooth (from `engine_sets`) | Bluetooth afterwards | For the offer |
+  |---|---|---|---|---|---|
+  | `engine_sets` | the module's firmware | 1.11 MB | yes, tried | yes, if the new version's link works | yes: released versions |
+  | `speaker_sweep` | sweep for measuring the speaker | 0.28 MB | it fits; not tried | **no, cable only** | candidate, better as a command in `engine_sets` |
+  | `test_tone` | 440 Hz tone, checks amplifier and speaker | 0.28 MB | it fits; not tried | **no, cable only** | candidate, better as a command in `engine_sets` |
+  | `pulse_measure`, `uart_probe` | diagnostics of the input | 0.26, 0.28 MB | they fit; not tried | **no, cable only** | no: they report only on the USB serial port |
+  | `engine`, `engine_pulse`, `engine_diesel`, `engine_truck` | earlier engine firmwares | 0.28 to 0.60 MB | they fit; not tried | **no, cable only** | no: history, their sounds are sets today or were dropped |
+  | `engine_gears`, `engine_lab`, `engine_demo` | earlier experiments with sounds (built for another partition table) | 0.81 to 1.17 MB | they fit; not tried | **no, cable only** | no |
+  | `engine_real` | a start-up and idle loop from a recording | 0.50 MB | it fits; not tried | **no, cable only** | no: the recording has an unknown licence and must not be published |
+
+  To keep Bluetooth after any other build, the link to the page would have to be added to it first.
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
   the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
   `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,
