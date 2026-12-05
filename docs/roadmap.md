@@ -92,10 +92,11 @@ Not started; recorded so the design does not block them.
   - `user-guide.md`, a section "Name of the module" before "Update the firmware": "The button **Module name** in the box **On the module** gives
     the module its own name (1 to 8 letters, digits, `-` or `_`), useful with several modules. **OK** sends and stores it at once over the open link;
     **Cancel** or an empty answer keeps the old name. Over Bluetooth the module then shows as `CBSound-<name>`, but only **after you switch the
-    receiver off and on** (with a USB cable plugged in, unplug it too). Windows may show the old name for a while."
+    module off and on**. The module has no switch of its own: switch the receiver off and on, and unplug the USB cable if one is connected.
+    Windows may show the old name for a while."
   - the page, the question of the button: "Name of this module (1 to 8 letters, digits, - or _; empty keeps it). Bluetooth shows it after the next
     power-up:"
-  - the page, a message after OK: "Name stored. Switch the receiver off and on; then Bluetooth shows the module as CBSound-<name>."
+  - the page, a message after OK: "Name stored. Switch the module off and on; then Bluetooth shows the module as CBSound-<name>."
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
   the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
   `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,
