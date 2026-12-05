@@ -68,6 +68,12 @@ Collected for the version after rev B (the silkscreen of rev B is done, see "Rev
 
 ## Ideas and open points for a later revision
 
+- **S V G on the underside too (2026-12-05, an idea for the silkscreen):** rev B has the letters only on the top side. With J1 on the underside
+  (variant b, `soldering.md`) and when the board is held bottom up they help there as well. Seen from the bottom with the J1 holes at the top
+  edge the order is G, V, S (S = the square pad, pin 1); the letters must clear the body of J1 in variant b. **Price: to be considered.** No
+  extra cost is expected (the board already has a bottom silkscreen layer and the assembly stays top side only), but this has not been checked
+  in a quote. Rev B is not ordered yet, so it could still go into it. Not in the board files.
+
 - **Marking the USB side of the Zero (2026-11-22, an idea for the silkscreen):** instead of J3 and J4 (the names of the socket strips, which tell nothing to the user) write **USB** on the board at the end where the Zero's USB-C connector is, so that the Zero is fitted the right way round without counting pins. The square pad of pin 1 stays. Shown in the picture of rev B as "USB-C" at the Zero's USB-C end (added to the picture only); not in the board files yet.
 
 - **Open (noted 2026-11-15): fitting J1/J3/J4 at JLCPCB for a large series.** Not decided, only looked at. JLCPCB offers through-hole assembly (wave/selective or hand soldering); the fee figures found are second-hand and from 2024-25 (roughly 3.50 USD fixed plus about 0.02 USD per joint), so take the real number from the order quote. LCSC has 1x9, 8.5 mm female strips: C2897372 (HCTL PM254-1-09-Z-8.5, about 8000 in stock, looks like the best match), C22373895 (Hong Cheng, gold), C7509520 (CONNFLY DS1023-1x9SF11, gold), C225506 (CJT A2541HWV-9P); price and pin length not checked. Risk: with the Zero plugged in the two strips are held parallel, the service has no Zero to do that, so they may stand a little crooked; try a few boards first. The small run (5 boards) keeps the hand-cut GME strips. Other strips looked at and not chosen: Preci-Dip 801-87-007-10-001101 (7 positions, 7 mm, precision contacts) and an eBay lot of 24 PPTC091LFBN-RC from Canada (about 815 CZK with shipping).
