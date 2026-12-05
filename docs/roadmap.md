@@ -75,8 +75,10 @@ Not started; recorded so the design does not block them.
 - **Bluetooth name: own name and the end of the module's address** (idea, 2026-12-05; not built). Today a module is `CBSound`, or
   `CBSound-<name>` once a name was set on the page (`ble-link.md`), so several unnamed modules look the same in the browser's list. Proposed: **own
   name (at most 8 characters, as today), a dash and the last two bytes of the address, at most 14 characters in all**, for example `Tatra-b6:34`;
-  without the `CBSound-` prefix (the page finds the module by its Bluetooth service, not by the name). A module without an own name is `CBSnd-b6:34`
-  (decided 2026-12-05). **Open:** which address the end is taken from (the MAC address printed during flashing, here `b6:34`, or the Bluetooth
+  without the `CBSound-` prefix (the page finds the module by its Bluetooth service, not by the name). A module without an own name is
+  `CB SND-b6:34` (decided 2026-12-05). **The short name is `CB SND` everywhere**, as printed on the rev B board (decided 2026-12-05): with this
+  version it also replaces `CBSound` wherever the user sees it (the page, the user guide, the documents of the Bluetooth link). Over Bluetooth it may be written `CB_SND` instead
+  (`CB_SND-b6:34`), if the space turns out to be a nuisance; to be decided when it is tried. **Open:** which address the end is taken from (the MAC address printed during flashing, here `b6:34`, or the Bluetooth
   address of the ESP32-S3, which is that plus 2). The user must be able to find the name without tools: the page shows it when the module is
   connected (over USB too), and it can go on a label on the model.
   **The page** (approved 2026-12-05 on a trial copy with the simulated module; nothing of it is in `web/`): in the box "On the module", under the
@@ -98,7 +100,7 @@ Not started; recorded so the design does not block them.
     power-up:"
   - the page, a message after OK: "Name stored. Switch the module off and on; then Bluetooth shows it as <full name>." The page puts in the whole
     name the module will be seen under, the default one or the user's: today `CBSound-Tatra` after naming it `Tatra` (an empty answer keeps the name,
-    so there is no way back to the default `CBSound` from the page); with the new name `Tatra-b6:34`, or `CBSnd-b6:34` after an empty answer.
+    so there is no way back to the default `CBSound` from the page); with the new name `Tatra-b6:34`, or `CB SND-b6:34` after an empty answer.
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
   the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
   `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,
