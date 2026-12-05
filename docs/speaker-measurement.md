@@ -139,40 +139,32 @@ the cable hole was sealed (`speaker_box15_unsealed_2026-11-08.csv` / `.png`); th
 - **End of the box experiments (2026-11-08).** The box shape and filling are not worth more work. If the sound needs to
   get better later, the next step is a larger or different speaker, or a different amplifier / converter.
 
-## Other speakers we tested by listening (not measured)
+## The speakers we used
 
-The speakers named here are only the models used for testing, given **for information only**: they are not a recommendation and none of them
-is required. Use any suitable speaker you can get.
+These are only the models used for testing, given **for information only**: they are not a recommendation and none of them is required. Use any
+suitable speaker you can get. "Not recorded" means we have no note of it; shop values were not checked.
 
-### 2026-12-05: a 3 W, 4 Ohm, 40 mm speaker from Allegro
+![The speaker of the prototype on the table, cut out of the photo of the breadboard prototype](speaker-prototype.jpg)
 
-**We tested this speaker: it fits the box and plays comparably well** (by ear; no sweep was recorded, so there is no frequency response and it is
-not known how well the speaker EQ of the box suits it).
+*Speaker 1, the one of the prototype (our photo). We have no photo of our own of speaker 2; the listings in the table have pictures.*
 
-| | From the shop's listing |
-|---|---|
-| Listing | <https://allegro.cz/nabidka/reproduktor-3w-4ohm-40-mm-8296039214> |
-| Maker, model | ACS, SPK3W40MM |
-| Power, impedance | 3 W, 4 Ohm |
-| Diameter | 40 mm (cone without the surround 36 mm) |
-| Height | 20 mm |
-
-A picture of the speaker shows the marking `iHome JM-AL040-26-04, 4 Ohm 3 W`, two solder tags with the polarity at the back and a wide rubber
-surround. The values are the shop's and were not checked.
-
-### What the two speakers look like
-
-Both are 40 mm, 4 Ohm, 3 W speakers; they differ at the back. The descriptions come from pictures of the two types, not from a comparison side
-by side; that the pictures with the ring magnet show the type of the prototype is judged from its measured sizes.
-
-| | The prototype's speaker (Solectro M0069, measured above) | The speaker of 2026-12-05 |
+| | Speaker 1: the prototype | Speaker 2: tried on 2026-12-05 |
 |---|---|---|
-| Magnet | a wide black ring magnet outside the basket, almost as wide as the basket | closed in a narrower zinc plated cup behind the basket |
+| Maker, model | Solectro M0069 | ACS SPK3W40MM (shop); marked `iHome JM-AL040-26-04` in the picture of it |
+| Power, impedance | 3 W, 4 Ohm | 3 W, 4 Ohm |
+| Outer diameter | 39.7 mm (measured) | 40 mm (shop) |
+| Cone without the surround | not recorded | 36 mm (shop) |
+| Depth | 20.65 mm (measured) | 20 mm (shop) |
+| Rim thickness | 2.55 mm (measured) | not recorded |
+| Magnet | wide black ring outside the basket, 34.45 mm (measured) | closed in a narrower zinc plated cup |
 | Basket | zinc plated, large open windows | zinc plated, smaller windows with a gauze inside |
 | Cone | wide black rubber surround, glossy black domed centre | wide black surround, flat grey centre |
-| Terminals | a small board on the side of the basket with two solder tags, marked plus and minus | the same kind of board with two solder tags |
-| A listing of this type | <https://allegro.cz/nabidka/mini-reproduktor-40-mm-3-w-4-ohm-pro-mp3-arduino-audio-18305557412> (the type with the ring magnet; not necessarily the maker of the prototype's piece) | <https://allegro.cz/nabidka/reproduktor-3w-4ohm-40-mm-8296039214> |
-| Marking | none seen in the pictures | `iHome JM-AL040-26-04, 4 Ohm 3 W` on the back of the magnet cup |
-| Sizes | measured with a caliper on 2026-11-07: rim 39.7 mm, rim 2.55 mm thick, depth 20.65 mm, magnet 34.45 mm (`hardware/speaker_box/speaker_box.scad`) | from the listing: 40 mm, height 20 mm |
+| Terminals | board on the side of the basket with two solder tags, plus and minus | the same kind of board |
+| Where bought | not recorded; two more of the same kind came from a seller that is not recorded either (on hand 2026-11-20) | Allegro.cz |
+| Price | not recorded | not recorded (the same model was ordered on 2026-11-13 for 126 CZK with shipping, `shield-pcb.md`) |
+| Listing | [a listing of the same type](https://allegro.cz/nabidka/mini-reproduktor-40-mm-3-w-4-ohm-pro-mp3-arduino-audio-18305557412), not necessarily the same maker | [the listing](https://allegro.cz/nabidka/reproduktor-3w-4ohm-40-mm-8296039214) |
+| How it was tested | measured with the sweep, bare and in the 30 ml and 15 ml boxes ("Results") | by ear only, no sweep |
+| Verdict | the speaker EQ of the box was made for it | fits the box and plays comparably well |
 
-When designing your own mounting, mind the shape behind the rim: the two are not the same there.
+The measured sizes of speaker 1 are from 2026-11-07, taken with a caliper (`hardware/speaker_box/speaker_box.scad`). The look of speaker 2 is
+described from pictures. When designing your own mounting, mind the shape behind the rim: the two are not the same there.
