@@ -96,7 +96,9 @@ Not started; recorded so the design does not block them.
     Windows may show the old name for a while."
   - the page, the question of the button: "Name of this module (1 to 8 letters, digits, - or _; empty keeps it). Bluetooth shows it after the next
     power-up:"
-  - the page, a message after OK: "Name stored. Switch the module off and on; then Bluetooth shows the module as CBSound-<name>."
+  - the page, a message after OK: "Name stored. Switch the module off and on; then Bluetooth shows it as <full name>." The page puts in the whole
+    name the module will be seen under, the default one or the user's: today `CBSound-Tatra` after naming it `Tatra` (an empty answer keeps the name,
+    so there is no way back to the default `CBSound` from the page); with the new name `Tatra-b6:34`, or `CBSnd-b6:34` after an empty answer.
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
   the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
   `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,
