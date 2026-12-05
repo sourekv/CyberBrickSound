@@ -141,6 +141,9 @@ the cable hole was sealed (`speaker_box15_unsealed_2026-11-08.csv` / `.png`); th
 
 ## Other speakers we tested by listening (not measured)
 
+The speakers named here are only the models used for testing, given **for information only**: they are not a recommendation and none of them
+is required. Use any suitable speaker you can get.
+
 ### 2026-12-05: a 3 W, 4 Ohm, 40 mm speaker from Allegro
 
 **We tested this speaker: it fits the box and plays comparably well** (by ear; no sweep was recorded, so there is no frequency response and it is
