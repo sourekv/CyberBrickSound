@@ -79,6 +79,12 @@ Not started; recorded so the design does not block them.
   (decided 2026-12-05). **Open:** which address the end is taken from (the MAC address printed during flashing, here `b6:34`, or the Bluetooth
   address of the ESP32-S3, which is that plus 2). The user must be able to find the name without tools: the page shows it when the module is
   connected (over USB too), and it can go on a label on the model.
+  **The page** (approved 2026-12-05 on a trial copy with the simulated module; nothing of it is in `web/`): in the box "On the module", under the
+  heading, always visible, "Module name over Bluetooth:" with the whole name in large type and a button **Change** (it replaces the button "Module
+  name"); under it a short hint, and after a change the note that the new name is used over Bluetooth after the next power-up of the receiver. The
+  question asks for the own name only (up to 8 letters, digits, `-` or `_`), says that the module adds the end, and an empty answer removes the own
+  name; Cancel keeps it. **Firmware work:** report the end of the address in `@info`, advertise the new form, and accept an empty `@name` (today it is
+  refused).
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
   the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
   `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,
