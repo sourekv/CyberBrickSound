@@ -161,8 +161,8 @@ We have no good photos of our own of the speakers yet; the listings in the table
 | Where bought | not recorded; two more of the same kind came from a seller that is not recorded either (on hand 2026-11-20) | Allegro.cz |
 | Price | not recorded | not recorded (the same model was ordered on 2026-11-13 for 126 CZK with shipping, `shield-pcb.md`) |
 | Listing | [a listing of the same type](https://allegro.cz/nabidka/mini-reproduktor-40-mm-3-w-4-ohm-pro-mp3-arduino-audio-18305557412), not necessarily the same maker | [the listing](https://allegro.cz/nabidka/reproduktor-3w-4ohm-40-mm-8296039214) |
-| How it was tested | measured with the sweep, bare and in the 30 ml and 15 ml boxes ("Results") | by ear only, no sweep |
-| Verdict | the speaker EQ of the box was made for it | fits the box and plays comparably well |
+| How it was tested | measured with the sweep, bare and in the 30 ml and 15 ml boxes ("Results") | not measured; by ear only |
+| Verdict | the speaker EQ of the box was made for it | fits the same box as speaker 1 and plays comparably well |
 
 The measured sizes of speaker 1 are from 2026-11-07, taken with a caliper (`hardware/speaker_box/speaker_box.scad`). The look of speaker 2 is
 described from pictures. When designing your own mounting, mind the shape behind the rim: the two are not the same there.
