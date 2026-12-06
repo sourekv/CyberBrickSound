@@ -18,6 +18,7 @@ the reason no longer holds.
 | Strain relief for a soldered servo cable: a cable tie through two small holes next to J1 | 2026-11-08 | a tie would not hold the cable | (see the next row) | `shield-pcb.md` |
 | Strain relief: an unplated slot (4.4 x 1.6 mm) between the board edge and J1, the cable going up through it | 2026-11-08 | complicates the prototype; only 1 mm of board left between slot and edge | right-angle header J1 | `shield-pcb.md` |
 | Servo cable soldered straight into the board (no J1 connector) | 2026-11-12 | decided against by the project owner | J1 pin header and a female-to-female servo cable | `shield-pcb.md` |
+| A printed S V G label (8 x 2.4 mm, made on a label printer) for the underside of the rev A boards, which have no letters there | 2026-12-06 | it does not stick to the board | the letters are printed on both sides of rev B (`shield-pcb-rev-b.md`); on rev A go by the square pad (pin 1) and the colour mark on the S wire. The files were in `hardware/shield/label/` (commit 25b0f08, removed) | `shield-pcb-rev-b.md` |
 
 ## Link to the receiver
 

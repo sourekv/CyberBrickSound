@@ -23,8 +23,7 @@ The two ways of fitting J1 (both tried 2026-11-23):
 
 The photo shows a board of rev A built this way (2026-12-06), after the soldering; the square pad at the right is pin 1, the S of the servo cable.
 
-The underside of a rev A board has no letters at J1. A small label with **G V S** to print and stick there: `../hardware/shield/label/`
-(rev B has the letters printed on both sides).
+The underside of a rev A board has no letters at J1; rev B has them printed on both sides. On rev A go by the square pad (pin 1, the S of the servo cable).
 
 ## The stand
 

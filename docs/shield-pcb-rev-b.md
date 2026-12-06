@@ -73,7 +73,7 @@ Collected for the version after rev B (the silkscreen of rev B is done, see "Rev
   the square pad, pin 1). They sit between the J1 holes and the board edge (y 101.7 mm, 1.0 mm text, mirrored), clear of the body of J1 in
   variant b. In the board file, in `make_shield_rev_b.py` (`--underside`) and in `fab/` (only the bottom silkscreen gerber and the zip changed;
   DRC 0 violations, 0 unconnected). No extra cost is expected (the board already had a bottom silkscreen layer and the assembly stays top side
-  only), not checked in a quote; rev B is not ordered yet. The label to print and stick on (`../hardware/shield/label/`) is for the rev A boards.
+  only), not checked in a quote; rev B is not ordered yet. A printed label for the rev A boards was tried and dropped (it does not stick to the board, see `rejected-ideas.md`).
 
   ![Rev B, underside: G V S between the holes of J1 and the board edge (3D render of the rev B files)](shield-pcb-rev-b-bottom.png)
 
