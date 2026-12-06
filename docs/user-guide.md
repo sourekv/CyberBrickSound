@@ -15,8 +15,7 @@ The module hears the channels only if the receiver runs our configuration, and t
 
 1. Download `Truck_with_Engine_Sound_Data.json` (in this repository, `docs/cyberbrick-config/`).
 2. In the CyberBrick app **import** the file.
-3. Use *Send to Device* **twice**: once for the **transmitter** and once for the **receiver** (`getting-started.md`, step 5;
-   `cyberbrick-config/README.md`).
+3. Use *Send to Device* **twice**: once for the **transmitter** and once for the **receiver**. More, and how to check it: `cyberbrick-setup.md`.
 
 Do it before the first drive with the module. After that the receiver sends the channels by itself every time it is switched on, and the
 configuration stays in the devices until you send another one (for example the stock truck, `Truck_stock.json`).

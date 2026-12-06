@@ -18,6 +18,7 @@ Where to start, by what you want to do. Every document is in English; the files 
 |---|---|
 | [User guide of the web app](user-guide.md) | the app at https://sourekv.github.io/CyberBrickSound/: test, copy, edit and write sound sets, with pictures |
 | [Controls](controls.md) | what each control of the transmitter does, all sound effects, power-up order |
+| [Set up CyberBrick to work with the module](cyberbrick-setup.md) | import the json, send it to the transmitter and the receiver, check that it works |
 | [CyberBrick app configurations](cyberbrick-config/README.md) | the configuration to import into the app |
 | [Receiver programs](cyberbrick-code/README.md) | the MicroPython snippets that run on the receiver |
 | [Bluetooth link](ble-link.md) | the Bluetooth link: PIN, module name, firmware update |
