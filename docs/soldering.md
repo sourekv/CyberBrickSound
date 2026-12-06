@@ -19,6 +19,10 @@ The two ways of fitting J1 (both tried 2026-11-23):
 - **Variant b): the pins in.** J1 is on the **opposite side** and turned by 180 degrees: the body is on the inner side of the row of holes
   and the plug is entirely under the board. That is why the board is turned over between the two passes.
 
+![A rev A board with J1 in variant b), seen from the underside with the J1 holes at the top edge: the body of J1 on the underside, its long pins pointing in over the board](j1-variant-b.jpg)
+
+The photo shows a board of rev A built this way (2026-12-06), after the soldering; the square pad at the right is pin 1, the S of the servo cable.
+
 The underside of a rev A board has no letters at J1. A small label with **G V S** to print and stick there: `../hardware/shield/label/`
 (rev B has the letters printed on both sides).
 

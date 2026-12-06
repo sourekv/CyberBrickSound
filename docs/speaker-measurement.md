@@ -144,7 +144,8 @@ the cable hole was sealed (`speaker_box15_unsealed_2026-11-08.csv` / `.png`); th
 These are only the models used for testing, given **for information only**: they are not a recommendation and none of them is required. Use any
 suitable speaker you can get. "Not recorded" means we have no note of it; shop values were not checked.
 
-We have no good photos of our own of the speakers yet; the listings in the table have pictures.
+Our own photos of both are below the table (taken in dim light on 2026-12-06, without a studio: the front of speaker 2 is washed out by the
+flash); the listings in the table have sellers' pictures.
 
 | | Speaker 1: the prototype | Speaker 2: tried on 2026-12-05 |
 |---|---|---|
@@ -157,6 +158,7 @@ We have no good photos of our own of the speakers yet; the listings in the table
 | Magnet | wide black ring outside the basket, 34.45 mm (measured) | closed in a narrower zinc plated cup |
 | Basket | zinc plated, large open windows | zinc plated, smaller windows with a gauze inside |
 | Cone | wide black rubber surround, glossy black domed centre | wide black surround, flat grey centre |
+| Marking | not recorded | `XLY F74 4Ω3W` on the magnet cup (own photo; the listing's picture shows another marking) |
 | Terminals | board on the side of the basket with two solder tags, plus and minus | the same kind of board |
 | Where bought | not recorded; two more of the same kind came from a seller that is not recorded either (on hand 2026-11-20) | Allegro.cz |
 | Price | not recorded | not recorded (the same model was ordered on 2026-11-13 for 126 CZK with shipping, `shield-pcb.md`) |
@@ -164,5 +166,16 @@ We have no good photos of our own of the speakers yet; the listings in the table
 | How it was tested | measured with the sweep, bare and in the 30 ml and 15 ml boxes ("Results") | not measured; by ear only |
 | Verdict | the speaker EQ of the box was made for it | fits the same box as speaker 1 and plays comparably well |
 
+Speaker 1, the prototype: angled from the front, and from the side with the terminals and the wide ring magnet.
+
+![Speaker 1 from the front, angled](speaker-photos/speaker-1-front.jpg)
+![Speaker 1 from the side: terminals and the wide ring magnet](speaker-photos/speaker-1-side.jpg)
+
+Speaker 2, tried on 2026-12-05: angled from the front, from the back with the marking on the magnet cup, and from the side with the terminals.
+
+![Speaker 2 from the front, angled](speaker-photos/speaker-2-front.jpg)
+![Speaker 2 from the back, angled: the marking on the magnet cup](speaker-photos/speaker-2-back.jpg)
+![Speaker 2 from the side: terminals and the narrower magnet cup](speaker-photos/speaker-2-side.jpg)
+
 The measured sizes of speaker 1 are from 2026-11-07, taken with a caliper (`hardware/speaker_box/speaker_box.scad`). The look of speaker 2 is
-described from pictures. When designing your own mounting, mind the shape behind the rim: the two are not the same there.
+described from the pictures above. When designing your own mounting, mind the shape behind the rim: the two are not the same there.
