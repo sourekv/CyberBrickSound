@@ -12,6 +12,7 @@
 //   @info                  @ok free=<bytes> total=<bytes> set=<folder or -> psram=<bytes> fw=<version> built=<date> layers=1
 //                                           default=<folder the module starts with, or ->
 //                                           (fw: include/version.h, for example 0.1.0+7da2aa8)
+//                                           name=<own name or empty> addr=<end of the module's address, b6:34> (absent in firmware up to 0.2.2)
 //                          (layers=1: the firmware plays layered sets, docs/layers-design.md; absent in older firmware)
 //   @ls                    @set <bytes> <folder>   (every folder in /sets)          @ok <count>
 //   @files <folder>        @file <bytes> <name>    (every file of /sets/<folder>)   @ok <count>
@@ -95,6 +96,20 @@ class SetLink {
     return n;
   }
 
+  // The last two bytes of the address of the module, for example "b6:34": the end of the address the flashing tool prints
+  // (ac:27:6e:d2:b6:34). Every module has its own, so several modules can be told apart.
+  static String addrEnd() {
+    const uint64_t mac = ESP.getEfuseMac();            // the first byte of the address is the lowest one
+    char b[6]; snprintf(b, sizeof b, "%02x:%02x", (unsigned)((mac >> 32) & 0xff), (unsigned)((mac >> 40) & 0xff));
+    return String(b);
+  }
+
+  // The name the module advertises over Bluetooth: its own name (or "CB SND") and the end of its address, "Tatra-b6:34".
+  static String bleName() {
+    const String own = moduleName();
+    return (own.length() ? own : String("CB SND")) + "-" + addrEnd();
+  }
+
   // The size and the used bytes of the data partition. Each of LittleFS.totalBytes() and usedBytes() walks the whole
   // file system, about a quarter of a second with a full partition, and the main loop (the sound) stands still
   // meanwhile: the PIN was cut when the page asked @info. So both are kept and counted again only after a change over a
@@ -176,9 +191,14 @@ class SetLink {
       return reply("@err wrong pin");
     }
     if (cmd == "@name") {
+      if (arg.length() == 0) {                          // no name: back to the default "CB SND-<end of the address>"
+        Preferences pr; pr.begin("cbsound", false); pr.remove("name"); pr.end();
+        everChanged = true;
+        return reply("@ok restart the module to advertise the default name");
+      }
       bool ok = arg.length() >= 1 && arg.length() <= 8;
       for (size_t i = 0; ok && i < arg.length(); i++) { char c = arg[i]; ok = isAlphaNumeric(c) || c == '_' || c == '-'; }
-      if (!ok) return reply("@err name: 1 to 8 letters, digits, - or _");
+      if (!ok) return reply("@err name: 1 to 8 letters, digits, - or _ (none: the default name)");
       Preferences pr; pr.begin("cbsound", false); pr.putString("name", arg); pr.end();
       everChanged = true;
       return reply("@ok restart the module to advertise the new name");
@@ -226,7 +246,7 @@ class SetLink {
     const Space sp = space();
     reply(String("@ok free=") + (unsigned)(sp.total - sp.used) + " total=" + (unsigned)sp.total + " set=" +
           (cur.length() ? cur : String("-")) + " psram=" + (unsigned)ESP.getFreePsram() + " fw=" FW_FULL_VERSION
-          " built=" FW_BUILD " layers=1 fwupdate=1 volume=" + moduleVolume() + " name=" + moduleName() + " auth=" + (authRequired ? (authed ? "ok" : "need") : "no") + " default=" + (SetLibrary::readState().length() ? SetLibrary::readState() : String("-")));
+          " built=" FW_BUILD " layers=1 fwupdate=1 volume=" + moduleVolume() + " name=" + moduleName() + " addr=" + addrEnd() + " auth=" + (authRequired ? (authed ? "ok" : "need") : "no") + " default=" + (SetLibrary::readState().length() ? SetLibrary::readState() : String("-")));
   }
 
   static uint32_t folderBytes(File dir) {

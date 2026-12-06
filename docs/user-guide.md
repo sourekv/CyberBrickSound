@@ -28,7 +28,7 @@ Press **Connect over USB** and choose the module's USB port in the browser's lis
 ..." and the list of sets appears. The firmware version is in the box **Firmware**.
 
 **Over Bluetooth** (without a cable, with the module in the model): switch the receiver on, press **Connect over Bluetooth**
-within 90 seconds and choose `CB SND` (or `CB SND-<name>` if the module has a name, see "Name of the module"; a module with the firmware 0.2.2 or older is `CBSound`). Only then the module sounds two tones and says a four digit PIN, twice; type it into the field that appears under the
+within 90 seconds and choose the module: `CB SND-b6:34` (the end of its address differs from module to module), or `Tatra-b6:34` if you gave it your own name (see "Name of the module"; a module with the firmware 0.2.2 or older is `CBSound`, or `CBSound-<name>`). Only then the module sounds two tones and says a four digit PIN, twice; type it into the field that appears under the
 buttons (once the right PIN is accepted, the module does not say the rest). After you
 have written or deleted a set the module restarts and Bluetooth stays off until you switch the receiver off and on again.
 Needs Chrome or Edge with Bluetooth in the computer. USB works at any time.
@@ -53,13 +53,18 @@ starter, horn and shift; the spoken names and the PIN are at full level already,
 
 ### Name of the module
 
-With several modules, give each its own name. In the box **On the module** press **Module name**: a panel opens with a field (1 to 8 letters,
-digits, `-` or `_`). Under it the page shows the whole name the module will have over Bluetooth, for example `CB SND-Tatra`; without a name the
-module is just `CB SND` (`CBSound` with the firmware 0.2.2 or older). **Write to the module** sends and stores the name at once over the open link; **Cancel** sends nothing and keeps the old name.
+With several modules, each one is told apart by its name over Bluetooth. Without any setting a module is `CB SND-` and the **end of its own
+address**, for example `CB SND-b6:34` (the same two bytes the flashing tool prints at the end of the address, `ac:27:6e:d2:b6:34`). You can
+give it your own name in front of that, for example `Tatra-b6:34`.
+
+The box **Module** shows the whole name. **Change** opens a panel with a field (1 to 8 letters, digits, `-` or `_`) and, under it, the whole name
+the module will have. **Write to the module** sends and stores the name at once over the open link; **Cancel** sends nothing and keeps the old name.
+**Default** removes your own name at once, so the module goes back to `CB SND-` and the end of its address.
 
 **The new name is used only after you switch the module off and on.** The module has no switch of its own: switch the receiver off and on, and
 unplug the USB cable if one is connected. Until then the module keeps advertising the old name, and Windows may show the old name for a while
-after that. A name cannot be removed again from the page; to change it, write another one.
+after that. With the firmware 0.2.2 or older the name is `CBSound` or `CBSound-<name>`, there is no end of the address and **Default** is off:
+such a module cannot remove its name; update its firmware first.
 
 ### Update the firmware
 

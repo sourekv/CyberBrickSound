@@ -8,7 +8,7 @@ USB stays as the basic and the backup way, see below.
 ## How it works for the user
 
 Switch the receiver on. For **90 seconds** the module can be reached over Bluetooth, and says nothing about it. On the page
-choose **Connect over Bluetooth** and pick `CB SND` (or `CB SND-<name of the module>`; up to firmware 0.2.2 the name was `CBSound`); the module then sounds two tones and says a
+choose **Connect over Bluetooth** and pick the module by its name (`CB SND-b6:34`, or `<own name>-b6:34`: the end of the module's address; up to firmware 0.2.2 `CBSound` or `CBSound-<name>`); the module then sounds two tones and says a
 four digit PIN (twice); enter the PIN. It does everything the USB link does (list, test, read, write, delete the sets). If
 something was written, deleted or renamed, the module restarts after the page has left and Bluetooth stays off until the next power-up of the receiver;
 otherwise the page may connect again within the 90 seconds.
@@ -47,7 +47,7 @@ session (restart after a change), writing sets and the firmware update. What sta
 ## Several modules: name and PIN (decided 2026-11-22, built)
 
 - **Name of the module** (for example `Truck`, up to about 8 characters, because it goes into the BLE advertising
-  of 31 bytes: `CB SND-Truck`). Kept in **NVS** (`Preferences`), not in the file system: `uploadfs` rewrites the whole data
+  of 31 bytes: `Truck-b6:34`; no name: `CB SND-b6:34`). The end of the address is the last two bytes of the address that the flashing tool prints. Kept in **NVS** (`Preferences`), not in the file system: `uploadfs` rewrites the whole data
   partition and would erase it. Set with a new command `@name <text>` from the page, reported in `@info`
   (`name=...`); the page shows it in the device list and in its status line. The module may speak it on entry.
 - **PIN at the level of the protocol**, not the operating system's pairing: the first command of a session must be

@@ -199,9 +199,19 @@ details.guide li { margin-bottom: 4px; }
       <button id="btnFwOnline" class="small hidden" title="download the published firmware and write it to the module, after a question; the module restarts with it"></button>
       <button id="btnFw" class="small" title="write a firmware file from this computer (the .bin of engine_sets) to the module, after a question; the module restarts with it">From a file...</button>
       <input id="fwFile" type="file" accept=".bin" class="hidden">
-      <button id="btnName" class="small" title="the name of this module (for several modules); kept in the module, shown when connecting over Bluetooth, used after the next power-up">Module name</button>
     </div>
-    <div id="modNamePanel" class="saypanel hidden">
+    <div id="fwProgText" class="progtext"></div>
+    <div class="progress hidden" id="fwProg"><div id="fwBar"></div></div>
+  </section>
+
+  <section id="secModule" class="hidden">
+    <h2 style="margin:0 0 8px">Module</h2>
+    <div class="row">
+      <span>Name over Bluetooth:</span> <strong id="modNameNow" style="font-size:18px"></strong>
+      <button id="btnName" class="small" title="give this module its own name (useful with several modules); kept in the module and used after the next power-up">Change</button>
+      <button id="btnNameDefault" class="small" title="remove the own name: the module goes back to its default name; used after the next power-up">Default</button>
+    </div>
+    <div id="modNamePanel" class="saypanel hidden" style="margin-top:10px">
       <div class="row">
         <label for="modNameInput"><strong>Name of this module</strong></label>
         <input id="modNameInput" type="text" maxlength="8" autocomplete="off" spellcheck="false" style="width:10em">
@@ -216,8 +226,6 @@ details.guide li { margin-bottom: 4px; }
       </div>
     </div>
     <div id="modNameNote" class="hint hidden" style="margin-top:8px"></div>
-    <div id="fwProgText" class="progtext"></div>
-    <div class="progress hidden" id="fwProg"><div id="fwBar"></div></div>
   </section>
 
   <section id="secSets" class="hidden">
@@ -850,8 +858,8 @@ class MockTransport {
     }
     this.put = null;
     if (cmd === "@hello") return r("@ok cbsound 1");
-    if (cmd === "@info") return r(`@ok free=${this.total - this.used()} total=${this.total} set=${this.current || "-"} psram=7800000 fw=simulated built=- layers=1 volume=${this.volume ?? 60} name=${this.name || ""} auth=no default=${this.def || "-"}`);
-    if (cmd === "@name") { this.name = arg; return r("@ok restart the module to advertise the new name"); }
+    if (cmd === "@info") return r(`@ok free=${this.total - this.used()} total=${this.total} set=${this.current || "-"} psram=7800000 fw=simulated built=- layers=1 volume=${this.volume ?? 60} name=${this.name || ""} addr=b6:34 auth=no default=${this.def || "-"}`);
+    if (cmd === "@name") { this.name = arg; return r("@ok restart the module to advertise the " + (arg ? "new" : "default") + " name"); }
     if (cmd === "@auth") return r("@ok");
     if (cmd === "@volume") { const v = parseInt(arg, 10); if (!(v >= 0 && v <= 100)) return r("@err usage: @volume <0..100>"); this.volume = v; return r("@ok"); }
     if (cmd === "@default") {
@@ -1116,7 +1124,7 @@ async function connect(sim, ble) {
     setStatus(sim ? "Simulated module (nothing is written to a real module)." : ble ? "Connected over Bluetooth." : "Connected.", "ok");
     $("btnConnect").classList.add("hidden"); $("btnSim").classList.add("hidden"); $("btnBle").classList.add("hidden"); $("btnDisconnect").classList.remove("hidden");
     $("fwProgText").textContent = ""; $("fwProg").classList.add("hidden");   // nothing left over from the last write
-    $("secFw").classList.remove("hidden"); $("secSets").classList.remove("hidden");
+    $("secFw").classList.remove("hidden"); $("secModule").classList.remove("hidden"); $("secSets").classList.remove("hidden");
     await refresh();
     checkPublished();                                        // not awaited: the page does not wait for the internet
     if (!sim && info && info.name) setStatus((ble ? "Connected over Bluetooth" : "Connected") + " to " + info.name + ".", "ok");
@@ -1132,7 +1140,7 @@ function disconnected(bleEnded) {
   endPin(null);
   $("btnConnect").classList.remove("hidden"); $("btnSim").classList.remove("hidden"); $("btnDisconnect").classList.add("hidden");
   if ("bluetooth" in navigator) $("btnBle").classList.remove("hidden");
-  $("secFw").classList.add("hidden"); $("secSets").classList.add("hidden"); $("secEdit").classList.add("hidden");
+  $("secFw").classList.add("hidden"); $("secModule").classList.add("hidden"); $("secSets").classList.add("hidden"); $("secEdit").classList.add("hidden");
   closeModName(); $("modNameNote").classList.add("hidden");
   if (bleEnded) {
     setStatus("Bluetooth session over. After a change the module restarts and Bluetooth stays off until the receiver is switched off and on again; otherwise you can connect again within 90 seconds after the power-up.", "muted");
@@ -1163,6 +1171,7 @@ async function refresh() {
     sets = list;
     if (link) await link.bye();
     renderSets();
+    showModName();
   });
 }
 
@@ -2043,9 +2052,18 @@ $("volRange").onchange = () => guarded(async () => {
 });
 $("fwFile").onchange = () => { const f = $("fwFile").files[0]; $("fwFile").value = ""; if (f) updateFirmware(f); };
 // The name of the module: a panel with the field, the whole Bluetooth name as a preview, the warning that a new name is used only after
-// a restart, and Write / Cancel. (The firmware advertises "CB SND-<name>", or "CB SND" without a name; up to 0.2.2 it was "CBSound".)
+// a restart, and Write / Cancel; the button Default removes the own name. (Up to firmware 0.2.2 the name was "CBSound-<name>"; see bleNameOf.)
 const NAME_RE = /^[A-Za-z0-9_-]{1,8}$/;
-const bleNameOf = (n) => n ? "CB SND-" + n : "CB SND";
+// The name over Bluetooth: from firmware 0.2.3 on the own name (or "CB SND") and the end of the module's address ("Tatra-b6:34"; the
+// module reports it as addr= in @info); the firmware up to 0.2.2 has "CB SND-<name>" or "CB SND" and refuses an empty name.
+const bleNameOf = (n) => info.addr ? (n || "CB SND") + "-" + info.addr : n ? "CB SND-" + n : "CB SND";
+function showModName() {
+  $("modNameNow").textContent = bleNameOf(info.name);
+  const d = $("btnNameDefault");
+  d.disabled = !info.addr || !info.name;           // the firmware up to 0.2.2 cannot remove a name; with no own name there is nothing to remove
+  d.title = !info.addr ? "needs the firmware 0.2.3 or newer (update it in the box Firmware)" : !info.name ? "the module already has its default name" :
+    "remove the own name: the module goes back to its default name; used after the next power-up";
+}
 function closeModName() { $("modNamePanel").classList.add("hidden"); }
 function modNameUpdate() {
   const v = $("modNameInput").value.trim(), ok = NAME_RE.test(v), now = info.name || "";
@@ -2065,12 +2083,23 @@ $("modNameInput").onkeydown = (e) => {
   if (e.key === "Escape") closeModName();
 };
 $("btnNameCancel").onclick = closeModName;
+$("btnNameDefault").onclick = () => guarded(async () => {
+  if (!info.name || !info.addr) return;
+  const r = await link.cmd("@name");
+  log("module name: default (" + r.ok + ")", "ok");
+  info.name = "";
+  showModName(); closeModName();
+  const note = "Default name stored. Switch the module off and on; then Bluetooth shows it as " + bleNameOf("") + ".";
+  $("modNameNote").textContent = note; $("modNameNote").classList.remove("hidden");
+  notify(note);
+});
 $("btnNameWrite").onclick = () => guarded(async () => {
   const name = $("modNameInput").value.trim();
   if (!NAME_RE.test(name)) return;
   const r = await link.cmd("@name " + name);
   log("module name: " + name + " (" + r.ok + ")", "ok");
   info.name = name;
+  showModName();
   closeModName();
   const note = "Name stored. Switch the module off and on; then Bluetooth shows it as " + bleNameOf(name) + ".";
   $("modNameNote").textContent = note; $("modNameNote").classList.remove("hidden");
