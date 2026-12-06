@@ -43,7 +43,11 @@ and a new firmware can also be changed from the web page over USB or Bluetooth.
 Plug the speaker's JST SH cable into J2. If it is too quiet, raise `MASTER_VOLUME` in the firmware, or bridge the solder jumper JP1
 for 6 dB more (`speaker-measurement.md`).
 
-## 5. Connect the module to the receiver
+## 5. Set up CyberBrick to work with the module
+
+Before the module is connected: import `Truck_with_Engine_Sound_Data.json` in the CyberBrick app and send it to **both** the transmitter and the receiver. Steps and a check: **`cyberbrick-setup.md`**.
+
+## 6. Connect the module to the receiver
 
 The servo cable goes from **J1** on the shield to the receiver's **S4** header. Two things are easy to get wrong:
 
@@ -65,17 +69,14 @@ The photo shows the connection the right way (variant a of J1, the pins out). On
 The shield's diode D2 lets USB and the receiver's 5 V be connected at the same time. With only USB connected the amplifier is silent by
 design (it takes its power from the servo port); sound needs the receiver.
 
-## 6. Switch on
+## 7. Switch on
 
 Transmitter and truck on, in any order. The data start within about a second and the engine stays silent until you turn the ignition on or
 drive off (`controls.md`, "Power-up order"; the controls of the transmitter are in the same document).
 
-## 7. The CyberBrick configuration and the sounds
+## 8. Change the sounds
 
-**Once, before the first switch-on with the module (step 6):** import `Truck_with_Engine_Sound_Data.json` in the CyberBrick app and send it to **both** the 
-transmitter and the receiver: **`cyberbrick-setup.md`**. Without it the receiver sends no data to the module.
-
-**Then change the sounds** with the web app, **https://sourekv.github.io/CyberBrickSound/**: **`user-guide.md`**.
+With the web app, **https://sourekv.github.io/CyberBrickSound/**: **`user-guide.md`**.
 
 ## When something does not work
 

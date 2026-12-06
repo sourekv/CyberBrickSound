@@ -15,7 +15,7 @@ transmitter --radio--> receiver in the model --S4 servo header (S, V, G)--> soun
 2. In the CyberBrick app **import** the file.
 3. Use *Send to Device* for the **transmitter** and again for the **receiver**. Both need it: each uses its own part of the configuration
    (`controls.md`, the table at the top).
-4. Connect the module to the receiver's **S4** header with the servo cable (`getting-started.md`, step 5) and switch on the transmitter and
+4. Connect the module to the receiver's **S4** header with the servo cable (`getting-started.md`, step 6) and switch on the transmitter and
    the truck, in any order. The receiver and the transmitter pair, and within about a second the data start by themselves.
 
 ## What the configuration does
