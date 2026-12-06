@@ -91,7 +91,7 @@ Not started; recorded so the design does not block them.
   refused).
   **The user guide** (with the same version): describe the setting of the name in `user-guide.md`: **Write to the module** sends and stores the name at once over the open
   link, and **the change takes effect only after a restart** of the module (switch the receiver off and on).
-- **Say that a new module name needs a restart** (decided 2026-12-05, not written yet; for today's name `CBSound-<name>`, without waiting for the
+- **Say that a new module name needs a restart** (decided 2026-12-05; done 2026-12-06 in `web/index.html` and `user-guide.md`; for today's name `CBSound-<name>`, without waiting for the
   new one):
   - `user-guide.md`, a section "Name of the module" before "Update the firmware": "The button **Module name** in the box **On the module** gives
     the module its own name (1 to 8 letters, digits, `-` or `_`), useful with several modules. **Write to the module** sends and stores it at once over the open link;

@@ -207,8 +207,23 @@ details.guide li { margin-bottom: 4px; }
   <section id="secSets" class="hidden">
     <div class="row" style="justify-content:space-between">
       <h2 style="margin:0">On the module</h2>
-      <div class="row"><button id="btnRefresh" class="small">Refresh</button><button id="btnName" class="small" title="the name of this module (for several modules); kept in the module, shown when connecting over Bluetooth">Module name</button><button id="btnNew" class="small">New empty set</button></div>
+      <div class="row"><button id="btnRefresh" class="small">Refresh</button><button id="btnName" class="small" title="the name of this module (for several modules); kept in the module, shown when connecting over Bluetooth, used after the next power-up">Module name</button><button id="btnNew" class="small">New empty set</button></div>
     </div>
+    <div id="modNamePanel" class="saypanel hidden">
+      <div class="row">
+        <label for="modNameInput"><strong>Name of this module</strong></label>
+        <input id="modNameInput" type="text" maxlength="8" autocomplete="off" spellcheck="false" style="width:10em">
+        <span class="hint">1 to 8 letters, digits, - or _</span>
+      </div>
+      <div id="modNamePreview" class="hint"></div>
+      <div class="warn"><strong>The new name is used only after you switch the module off and on.</strong>
+        The module has no switch of its own: switch the receiver off and on, and unplug the USB cable if one is connected.</div>
+      <div class="row">
+        <button id="btnNameWrite" class="primary">Write to the module</button>
+        <button id="btnNameCancel">Cancel</button>
+      </div>
+    </div>
+    <div id="modNameNote" class="hint hidden" style="margin-top:8px"></div>
     <div id="readProgText" class="progtext"></div>
     <div class="progress hidden" id="readProg"><div id="readBar"></div></div>
     <div class="tablewrap" style="margin-top:8px">
@@ -1117,6 +1132,7 @@ function disconnected(bleEnded) {
   $("btnConnect").classList.remove("hidden"); $("btnSim").classList.remove("hidden"); $("btnDisconnect").classList.add("hidden");
   if ("bluetooth" in navigator) $("btnBle").classList.remove("hidden");
   $("secFw").classList.add("hidden"); $("secSets").classList.add("hidden"); $("secEdit").classList.add("hidden");
+  closeModName(); $("modNameNote").classList.add("hidden");
   if (bleEnded) {
     setStatus("Bluetooth session over. After a change the module restarts and Bluetooth stays off until the receiver is switched off and on again; otherwise you can connect again within 90 seconds after the power-up.", "muted");
     notify("Bluetooth session over (after a change the module restarts and Bluetooth is off until the next power-up).");
@@ -2025,12 +2041,39 @@ $("volRange").onchange = () => guarded(async () => {
   setSaveStatus("", "");
 });
 $("fwFile").onchange = () => { const f = $("fwFile").files[0]; $("fwFile").value = ""; if (f) updateFirmware(f); };
-$("btnName").onclick = () => guarded(async () => {
-  const name = window.prompt("Name of this module (1 to 8 letters, digits, - or _; empty keeps it):", info.name || "");
-  if (!name) return;
-  const r = await link.cmd("@name " + name.trim());
-  log("module name: " + name.trim() + " (" + r.ok + ")", "ok");
-  info.name = name.trim();
+// The name of the module: a panel with the field, the whole Bluetooth name as a preview, the warning that a new name is used only after
+// a restart, and Write / Cancel. (The firmware of today advertises "CBSound-<name>", or "CBSound" without a name.)
+const NAME_RE = /^[A-Za-z0-9_-]{1,8}$/;
+const bleNameOf = (n) => n ? "CBSound-" + n : "CBSound";
+function closeModName() { $("modNamePanel").classList.add("hidden"); }
+function modNameUpdate() {
+  const v = $("modNameInput").value.trim(), ok = NAME_RE.test(v), now = info.name || "";
+  $("btnNameWrite").disabled = !ok || v === now;
+  $("modNamePreview").textContent = !v || v === now ? "Over Bluetooth now: " + bleNameOf(now) :
+    ok ? "Bluetooth will show: " + bleNameOf(v) + " (now: " + bleNameOf(now) + ")" : "Only 1 to 8 letters, digits, - or _.";
+}
+$("btnName").onclick = () => {
+  $("modNameNote").classList.add("hidden");
+  $("modNameInput").value = info.name || "";
+  $("modNamePanel").classList.remove("hidden");
+  modNameUpdate(); $("modNameInput").focus(); $("modNameInput").select();
+};
+$("modNameInput").oninput = modNameUpdate;
+$("modNameInput").onkeydown = (e) => {
+  if (e.key === "Enter" && !$("btnNameWrite").disabled) $("btnNameWrite").click();
+  if (e.key === "Escape") closeModName();
+};
+$("btnNameCancel").onclick = closeModName;
+$("btnNameWrite").onclick = () => guarded(async () => {
+  const name = $("modNameInput").value.trim();
+  if (!NAME_RE.test(name)) return;
+  const r = await link.cmd("@name " + name);
+  log("module name: " + name + " (" + r.ok + ")", "ok");
+  info.name = name;
+  closeModName();
+  const note = "Name stored. Switch the module off and on; then Bluetooth shows it as " + bleNameOf(name) + ".";
+  $("modNameNote").textContent = note; $("modNameNote").classList.remove("hidden");
+  notify(note);
 });
 $("btnNew").onclick = () => { editor = newEditor(); showEditor("New sound set"); autoNumber(); setSaveStatus("Choose the sounds; a copy of an existing set is often the easier start.", "muted"); setBar("saveBar", 0); };
 $("btnCancel").onclick = closeEditor;

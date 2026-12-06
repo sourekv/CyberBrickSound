@@ -28,7 +28,7 @@ Press **Connect over USB** and choose the module's USB port in the browser's lis
 ..." and the list of sets appears. The firmware version is in the box **Firmware**.
 
 **Over Bluetooth** (without a cable, with the module in the model): switch the receiver on, press **Connect over Bluetooth**
-within 90 seconds and choose `CBSound`. Only then the module sounds two tones and says a four digit PIN, twice; type it into the field that appears under the
+within 90 seconds and choose `CBSound` (or `CBSound-<name>` if the module has a name, see "Name of the module"). Only then the module sounds two tones and says a four digit PIN, twice; type it into the field that appears under the
 buttons (once the right PIN is accepted, the module does not say the rest). After you
 have written or deleted a set the module restarts and Bluetooth stays off until you switch the receiver off and on again.
 Needs Chrome or Edge with Bluetooth in the computer. USB works at any time.
@@ -50,6 +50,16 @@ The slider **Volume** above the list of sets sets the overall loudness of the mo
 the sets; it stays when sets are written), and 60 % is the level the module had before the volume could be set. It acts on the whole sound: engine,
 starter, horn and shift; the spoken names and the PIN are at full level already, so they follow it only downwards. You hear a change with the next
 **Test**. Each set also has its own **Level** in the editor (loudness of that set relative to the others).
+
+### Name of the module
+
+With several modules, give each its own name. In the box **On the module** press **Module name**: a panel opens with a field (1 to 8 letters,
+digits, `-` or `_`). Under it the page shows the whole name the module will have over Bluetooth, for example `CBSound-Tatra`; without a name the
+module is just `CBSound`. **Write to the module** sends and stores the name at once over the open link; **Cancel** sends nothing and keeps the old name.
+
+**The new name is used only after you switch the module off and on.** The module has no switch of its own: switch the receiver off and on, and
+unplug the USB cable if one is connected. Until then the module keeps advertising the old name, and Windows may show the old name for a while
+after that. A name cannot be removed again from the page; to change it, write another one.
 
 ### Update the firmware
 
