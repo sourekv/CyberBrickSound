@@ -10,8 +10,12 @@ The module (the shield board with the ESP32-S3-Zero and the amplifier) and the s
 Zero (a new module: `first-install.md`). How to get the sound out of the truck:
 
 1. **The speaker:** plug its JST SH cable into **J2** on the board.
-2. **The CyberBrick configuration:** in the CyberBrick app import `cyberbrick-config/Truck_with_Engine_Sound_Data.json` and use *Send to Device*
-   for **both** the transmitter and the receiver (`getting-started.md`, step 5). The receiver then sends the channels to the module by itself.
+2. **Load the configuration into the transmitter and the receiver:** the module hears the channels only if the receiver runs our configuration, and the
+   transmitter has to carry the same one (each uses its own part of it). Download `Truck_with_Engine_Sound_Data.json` (in this repository,
+   `docs/cyberbrick-config/`), then in the CyberBrick app import the file, and use *Send to Device* **twice**: once for the transmitter and once for the
+   receiver (`getting-started.md`, step 5; `cyberbrick-config/README.md`). Do it before the first drive with the module; after that the receiver sends
+   the channels by itself every time it is switched on, and the configuration stays in the devices until you send another one (for example the stock
+   truck, `Truck_stock.json`).
 3. **The servo cable:** from **J1** on the board to the receiver's **S4** header, **S, V, G in the same order on both ends** (not another port, and
    not turned round; with the cable turned round the module does not start, nothing is damaged; with J1 on the underside of the board, the pins in, the plug sits under the board and needs about 5 mm of room, `getting-started.md`, step 6):
 
