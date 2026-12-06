@@ -66,7 +66,7 @@ The photo shows the connection the right way (variant a of J1, the pins out). On
 
 **The other variant of J1: the connector under the board (variant b, the pins in).** Some boards have J1 on the underside, turned round, so that the plug is entirely under the board and the cable leaves sideways or at the far end, nothing passes the edge of the board (`soldering.md`, `shield-pcb.md`). It is plugged in the same way and the order is the same, **S, V, G on both ends**; with the GME cable 775-123 the yellow wire is S, on the right seen from the bottom of the board. It needs about **5 mm of room under the board**, so mount the board with that gap (the layers of the model leave it).
 
-![A board with J1 in variant b, seen from the underside: the body of J1 on the underside, its pins pointing in over the board](j1-variant-b.jpg)
+![A board with J1 in variant b, seen from the underside: the body of J1 on the underside, its pins pointing in over the board; the pins marked G, V, S from the left, S at the square pad](j1-variant-b.jpg)
 
 The shield's diode D2 lets USB and the receiver's 5 V be connected at the same time. With only USB connected the amplifier is silent by
 design (it takes its power from the servo port); sound needs the receiver.
