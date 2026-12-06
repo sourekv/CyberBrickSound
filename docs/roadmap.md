@@ -83,22 +83,26 @@ Not started; recorded so the design does not block them.
   connected (over USB too), and it can go on a label on the model.
   **The page** (approved 2026-12-05 on a trial copy with the simulated module; nothing of it is in `web/`): in the box "On the module", under the
   heading, always visible, "Module name over Bluetooth:" with the whole name in large type and a button **Change** (it replaces the button "Module
-  name"); under it a short hint, and after a change the note that the new name is used over Bluetooth after the next power-up of the receiver. The
-  question asks for the own name only (up to 8 letters, digits, `-` or `_`), says that the module adds the end, and an empty answer removes the own
-  name; Cancel keeps it. **Firmware work:** report the end of the address in `@info`, advertise the new form, and accept an empty `@name` (today it is
+  name"); under it a short hint, and after a change the note that the new name is used over Bluetooth after the next power-up of the receiver. **Change**
+  opens a small panel on the page (changed 2026-12-06, instead of the browser's question window): a field for the own name only (up to 8
+  letters, digits, `-` or `_`), a line saying that the module adds the end, a preview of the whole name, a **warning that the new name is used only
+  after the module is switched off and on**, and the buttons **Write to the module** and **Cancel** (the same wording as for the sets). Write sends
+  and stores the name at once over the open link; Cancel sends nothing. An empty field removes the own name (with the firmware of this version). **Firmware work:** report the end of the address in `@info`, advertise the new form, and accept an empty `@name` (today it is
   refused).
-  **The user guide** (with the same version): describe the setting of the name in `user-guide.md`: OK sends and stores the name at once over the open
+  **The user guide** (with the same version): describe the setting of the name in `user-guide.md`: **Write to the module** sends and stores the name at once over the open
   link, and **the change takes effect only after a restart** of the module (switch the receiver off and on).
 - **Say that a new module name needs a restart** (decided 2026-12-05, not written yet; for today's name `CBSound-<name>`, without waiting for the
   new one):
   - `user-guide.md`, a section "Name of the module" before "Update the firmware": "The button **Module name** in the box **On the module** gives
-    the module its own name (1 to 8 letters, digits, `-` or `_`), useful with several modules. **OK** sends and stores it at once over the open link;
-    **Cancel** or an empty answer keeps the old name. Over Bluetooth the module then shows as `CBSound-<name>`, but only **after you switch the
+    the module its own name (1 to 8 letters, digits, `-` or `_`), useful with several modules. **Write to the module** sends and stores it at once over the open link;
+    **Cancel** keeps the old name. Over Bluetooth the module then shows as `CBSound-<name>`, but only **after you switch the
     module off and on**. The module has no switch of its own: switch the receiver off and on, and unplug the USB cable if one is connected.
     Windows may show the old name for a while."
-  - the page, the question of the button: "Name of this module (1 to 8 letters, digits, - or _; empty keeps it). Bluetooth shows it after the next
-    power-up:"
-  - the page, a message after OK: "Name stored. Switch the module off and on; then Bluetooth shows it as <full name>." The page puts in the whole
+  - the page, a panel under the button **Module name** (changed 2026-12-06, instead of the browser's question window): a field for the name
+    (1 to 8 letters, digits, `-` or `_`), a preview line "Bluetooth will show: <full name>", the **warning** "The new name is used only after you
+    switch the module off and on.", and the buttons **Write to the module** and **Cancel**. With today's firmware the button Write is off while the
+    field is empty (the module refuses an empty name).
+  - the page, a message after the write: "Name stored. Switch the module off and on; then Bluetooth shows it as <full name>." The page puts in the whole
     name the module will be seen under, the default one or the user's: today `CBSound-Tatra` after naming it `Tatra` (an empty answer keeps the name,
     so there is no way back to the default `CBSound` from the page); with the new name `Tatra-b6:34`, or `CB SND-b6:34` after an empty answer.
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
