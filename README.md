@@ -115,7 +115,7 @@ A short map of every directory: `docs/contents.md`.
 
 Open `firmware/` in VS Code with the PlatformIO extension, or run `pio run -e <env> -t upload`. **A new module, step by step (the firmware, the default sets, the check): `docs/first-install.md`.**
 
-**Firmware version**: `FW_VERSION` in `firmware/include/version.h` (now 0.2.2), raised by hand for every release,
+**Firmware version**: `FW_VERSION` in `firmware/include/version.h` (now 0.2.3), raised by hand for every release,
 which gets the git tag `v<version>`. At build time `firmware/version.py` adds the short hash of the commit (with
 `-dirty` for uncommitted changes) and the date, so the full version reads like `0.1.0+7da2aa8`. `engine_sets`
 prints it at boot (`cyberbrick_sound engine_sets 0.1.0+7da2aa8, built 2026-11-14`) and reports it to the web app

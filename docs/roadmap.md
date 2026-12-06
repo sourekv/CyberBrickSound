@@ -81,8 +81,7 @@ Not started; recorded so the design does not block them.
   end as `addr=` in `@info` and accepts an empty `@name`, which removes the own name. **The page:** its own box **Module** with "Name over
   Bluetooth:" (the whole name), **Change** (a panel with the field, a preview, the warning that the new name is used only after the module is switched off
   and on, **Write to the module** and **Cancel**) and **Default** (removes the own name at once). With the firmware 0.2.2 or older the page shows the old
-  form and **Default** is off. Described in `user-guide.md`. **Open:** a trial on a module (a name with a space and a colon on Windows, Android), and a
-  release (the page mentions the version 0.2.3, which is the next one if nothing else changes).
+  form and **Default** is off. Described in `user-guide.md`. Released as firmware 0.2.3 on 2026-12-06. **Open:** a name with a space and a colon on Windows and Android (to be noted when seen).
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
   the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
   `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,

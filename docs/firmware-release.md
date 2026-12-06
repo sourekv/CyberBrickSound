@@ -7,6 +7,7 @@ after power-up, the engine and the horn of 0.2.0 were confirmed the same day, af
 over Bluetooth) was released the same day, after the owner had tried the clean build `0.2.1+0574263` on the module.
 Version 0.2.2 (the spoken PIN, `ble-link.md`) was released on 2026-12-04: the code was tried on the module by microphone
 recordings; of the clean build `0.2.2+8a983af` only the start and the reported version were checked before the tag.
+Version 0.2.3 (the Bluetooth name: own name or `CB SND` plus the end of the address, the page's box Module with Default) was released on 2026-12-06 after the owner had tried the build on a module.
 
 The web page offers one firmware for download: the released one. The user connects, sees the version on the module and
 the published one in the box **Firmware**, presses **Update to ...** and confirms; the page downloads the file, checks its
