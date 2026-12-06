@@ -59,7 +59,7 @@ Restore the truck afterwards with `Truck_stock.json` or `Truck_with_Engine_Sound
   fully left and back restarts the snippet (a short gap in the data).
 - **L Shoulder Button**: short press = lights as in the stock truck; long press = start the snippet again (backup).
 - The data goes out on the **PWM4** servo port (S4). The servo cable to the module has the order S, V, G on both ends
-  (colours differ between cables, `docs/getting-started.md`, step 6). With the shield board USB may be connected at the
+  (colours differ between cables, `docs/getting-started.md`, step 5). With the shield board USB may be connected at the
   same time; on the breadboard prototype see `docs/bringup.md` (the USB power rule). PWM4 has no servo in this config
   (the earlier "Sound" servo there, which carried the throttle pulse until the long press, was removed).
 - Sound module: the engine is silent after power-up; the ignition switch or the throttle starts it

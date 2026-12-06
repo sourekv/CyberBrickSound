@@ -24,7 +24,7 @@ configuration stays in the devices until you send another one (for example the s
 
 1. **The speaker:** plug its JST SH cable into **J2** on the board.
 2. **The servo cable:** from **J1** on the board to the receiver's **S4** header, **S, V, G in the same order on both ends** (not another port, and
-   not turned round; with the cable turned round the module does not start, nothing is damaged; with J1 on the underside of the board, the pins in, the plug sits under the board and needs about 5 mm of room, `getting-started.md`, step 6):
+   not turned round; with the cable turned round the module does not start, nothing is damaged; with J1 on the underside of the board, the pins in, the plug sits under the board and needs about 5 mm of room, `getting-started.md`, step 5):
 
    ![The servo cable from J1 to S4 of the receiver](wiring-cable-photo.jpg)
 3. **Switch on** the transmitter and the truck, in any order. After a second or so the module is ready; the engine stays silent until you turn
@@ -32,7 +32,7 @@ configuration stays in the devices until you send another one (for example the s
 4. **Change the sounds** from here on: the steps below, over USB or, for 90 seconds after the receiver is switched on, over Bluetooth.
 
 The Zero's LED tells how it goes: blue flash then **green** means data arrive; **red** means no signal (cable, port, transmitter); **dark** with
-the power LED lit on the board means the servo cable is turned round. More in `getting-started.md` (steps 4 to 7 and "When something does not work").
+the power LED lit on the board means the servo cable is turned round. More in `getting-started.md` (steps 4 to 6 and "When something does not work").
 
 ## What you need
 
