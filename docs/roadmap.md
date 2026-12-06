@@ -72,12 +72,12 @@ Not started; recorded so the design does not block them.
   | `engine_real` | a start-up and idle loop from a recording | 0.50 MB | it fits; not tried | **no, cable only** | no: the recording has an unknown licence and must not be published |
 
   To keep Bluetooth after any other build, the link to the page would have to be added to it first.
-- **Bluetooth name: own name and the end of the module's address** (idea, 2026-12-05; not built). Today a module is `CBSound`, or
-  `CBSound-<name>` once a name was set on the page (`ble-link.md`), so several unnamed modules look the same in the browser's list. Proposed: **own
+- **Bluetooth name: own name and the end of the module's address** (idea, 2026-12-05; not built). Today (since 2026-12-06) a module is `CB SND`, or
+  `CB SND-<name>` once a name was set (up to firmware 0.2.2: `CBSound`, `CBSound-<name>`) on the page (`ble-link.md`), so several unnamed modules look the same in the browser's list. Proposed: **own
   name (at most 8 characters, as today), a dash and the last two bytes of the address, at most 14 characters in all**, for example `Tatra-b6:34`;
-  without the `CBSound-` prefix (the page finds the module by its Bluetooth service, not by the name). A module without an own name is
-  `CB SND-b6:34` (decided 2026-12-05). **The short name is `CB SND` everywhere**, as printed on the rev B board (decided 2026-12-05): with this
-  version it also replaces `CBSound` wherever the user sees it (the page, the user guide, the documents of the Bluetooth link). Over Bluetooth it may be written `CB_SND` instead
+  without the `CB SND-` prefix (the page finds the module by its Bluetooth service, not by the name). A module without an own name is
+  `CB SND-b6:34` (decided 2026-12-05). **The short name is `CB SND` everywhere**, as printed on the rev B board (decided 2026-12-05): the firmware, the page
+  and the documents use it since 2026-12-06 (not yet in a release). Over Bluetooth it may be written `CB_SND` instead
   (`CB_SND-b6:34`), if the space turns out to be a nuisance; to be decided when it is tried. **Open:** which address the end is taken from (the MAC address printed during flashing, here `b6:34`, or the Bluetooth
   address of the ESP32-S3, which is that plus 2). The user must be able to find the name without tools: the page shows it when the module is
   connected (over USB too), and it can go on a label on the model.
@@ -91,11 +91,11 @@ Not started; recorded so the design does not block them.
   refused).
   **The user guide** (with the same version): describe the setting of the name in `user-guide.md`: **Write to the module** sends and stores the name at once over the open
   link, and **the change takes effect only after a restart** of the module (switch the receiver off and on).
-- **Say that a new module name needs a restart** (decided 2026-12-05; done 2026-12-06 in `web/index.html` and `user-guide.md`; for today's name `CBSound-<name>`, without waiting for the
+- **Say that a new module name needs a restart** (decided 2026-12-05; done 2026-12-06 in `web/index.html` and `user-guide.md`; for today's name `CB SND-<name>`, without waiting for the
   new one):
   - `user-guide.md`, a section "Name of the module" before "Update the firmware": "The button **Module name** in the box **On the module** gives
     the module its own name (1 to 8 letters, digits, `-` or `_`), useful with several modules. **Write to the module** sends and stores it at once over the open link;
-    **Cancel** keeps the old name. Over Bluetooth the module then shows as `CBSound-<name>`, but only **after you switch the
+    **Cancel** keeps the old name. Over Bluetooth the module then shows as `CB SND-<name>`, but only **after you switch the
     module off and on**. The module has no switch of its own: switch the receiver off and on, and unplug the USB cable if one is connected.
     Windows may show the old name for a while."
   - the page, a panel under the button **Module name** (changed 2026-12-06, instead of the browser's question window): a field for the name
@@ -103,8 +103,8 @@ Not started; recorded so the design does not block them.
     switch the module off and on.", and the buttons **Write to the module** and **Cancel**. With today's firmware the button Write is off while the
     field is empty (the module refuses an empty name).
   - the page, a message after the write: "Name stored. Switch the module off and on; then Bluetooth shows it as <full name>." The page puts in the whole
-    name the module will be seen under, the default one or the user's: today `CBSound-Tatra` after naming it `Tatra` (an empty answer keeps the name,
-    so there is no way back to the default `CBSound` from the page); with the new name `Tatra-b6:34`, or `CB SND-b6:34` after an empty answer.
+    name the module will be seen under, the default one or the user's: today `CB SND-Tatra` after naming it `Tatra` (an empty answer keeps the name,
+    so there is no way back to the default `CB SND` from the page); with the new name `Tatra-b6:34`, or `CB SND-b6:34` after an empty answer.
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
   the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
   `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,

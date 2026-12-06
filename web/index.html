@@ -199,15 +199,7 @@ details.guide li { margin-bottom: 4px; }
       <button id="btnFwOnline" class="small hidden" title="download the published firmware and write it to the module, after a question; the module restarts with it"></button>
       <button id="btnFw" class="small" title="write a firmware file from this computer (the .bin of engine_sets) to the module, after a question; the module restarts with it">From a file...</button>
       <input id="fwFile" type="file" accept=".bin" class="hidden">
-    </div>
-    <div id="fwProgText" class="progtext"></div>
-    <div class="progress hidden" id="fwProg"><div id="fwBar"></div></div>
-  </section>
-
-  <section id="secSets" class="hidden">
-    <div class="row" style="justify-content:space-between">
-      <h2 style="margin:0">On the module</h2>
-      <div class="row"><button id="btnRefresh" class="small">Refresh</button><button id="btnName" class="small" title="the name of this module (for several modules); kept in the module, shown when connecting over Bluetooth, used after the next power-up">Module name</button><button id="btnNew" class="small">New empty set</button></div>
+      <button id="btnName" class="small" title="the name of this module (for several modules); kept in the module, shown when connecting over Bluetooth, used after the next power-up">Module name</button>
     </div>
     <div id="modNamePanel" class="saypanel hidden">
       <div class="row">
@@ -224,6 +216,15 @@ details.guide li { margin-bottom: 4px; }
       </div>
     </div>
     <div id="modNameNote" class="hint hidden" style="margin-top:8px"></div>
+    <div id="fwProgText" class="progtext"></div>
+    <div class="progress hidden" id="fwProg"><div id="fwBar"></div></div>
+  </section>
+
+  <section id="secSets" class="hidden">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">On the module</h2>
+      <div class="row"><button id="btnRefresh" class="small">Refresh</button><button id="btnNew" class="small">New empty set</button></div>
+    </div>
     <div id="readProgText" class="progtext"></div>
     <div class="progress hidden" id="readProg"><div id="readBar"></div></div>
     <div class="tablewrap" style="margin-top:8px">
@@ -2042,9 +2043,9 @@ $("volRange").onchange = () => guarded(async () => {
 });
 $("fwFile").onchange = () => { const f = $("fwFile").files[0]; $("fwFile").value = ""; if (f) updateFirmware(f); };
 // The name of the module: a panel with the field, the whole Bluetooth name as a preview, the warning that a new name is used only after
-// a restart, and Write / Cancel. (The firmware of today advertises "CBSound-<name>", or "CBSound" without a name.)
+// a restart, and Write / Cancel. (The firmware advertises "CB SND-<name>", or "CB SND" without a name; up to 0.2.2 it was "CBSound".)
 const NAME_RE = /^[A-Za-z0-9_-]{1,8}$/;
-const bleNameOf = (n) => n ? "CBSound-" + n : "CBSound";
+const bleNameOf = (n) => n ? "CB SND-" + n : "CB SND";
 function closeModName() { $("modNamePanel").classList.add("hidden"); }
 function modNameUpdate() {
   const v = $("modNameInput").value.trim(), ok = NAME_RE.test(v), now = info.name || "";

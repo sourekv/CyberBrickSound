@@ -345,7 +345,7 @@ void setup() {
   bleActive = true;
   for (int d = 0; d < 10; d++) { String err; loadWav("/voice/d" + String(d) + ".wav", digitClip[d], err); }
   makePinBeep(pinBeepClip);
-  String nm = SetLink::moduleName(), adv = nm.length() ? "CBSound-" + nm : String("CBSound");
+  String nm = SetLink::moduleName(), adv = nm.length() ? "CB SND-" + nm : String("CB SND");
   bleUart.begin(adv.c_str());
   bleLink.attach(&bleUart);
   // only digits that sound different on the small speaker: 0 1 2 3 4 6 8 (no 5, 7, 9: five and nine, six and seven run together)
