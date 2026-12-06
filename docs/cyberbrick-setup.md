@@ -37,4 +37,4 @@ configuration missing in one of the two devices); **dark** with the power LED of
 
 ## Back to the stock truck
 
-Import `Truck_stock.json` and send it to the transmitter and the receiver again. The module then gets no data and plays its built-in sound only.
+Import `Truck_stock.json` and send it to the transmitter and the receiver again. The receiver then sends no data, so the module has nothing to play: take it out of the truck (unplug the servo cable from S4). Without our configuration the module makes no sense in the model.
