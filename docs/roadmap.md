@@ -77,10 +77,6 @@ Not started; recorded so the design does not block them.
   "prototype" and the default setting. The firmware runs on the Zero, which can be moved between boards, so the ID belongs to the shield. Not worth it
   while the shield does not change in function: rev A and rev B do not differ in a way the firmware must know, so rev B gets none. Add it to the first
   revision whose pin assignment, gain or inputs differ; keep a free pin for it when that board is designed.
-- **Revisions for the printed parts** (to consider, noted 2026-11-14; the solder stand was changed on 2026-11-22: a thicker base and grooves for rubber
-  bands, no revision letters yet): the speaker box, its cap and the solder stand (`hardware/speaker_box/`, `hardware/solder_stand/`) could get revision
-  letters like the shield (rev A, ..., git tags `hw-speaker_box-revA` and so on) once printed copies need telling apart, perhaps with the revision
-  embossed in the part (a small text in the OpenSCAD model). Until then git alone tracks them.
 - **Integrate the ESP32-S3 into the board** (the third iteration: the chip itself instead of the plugged-in Zero), only if size or cost demands it.
 - **A variant for a classic RC receiver** (between receiver and ESC), not needed for CyberBrick (`shield-pcb.md`).
 
