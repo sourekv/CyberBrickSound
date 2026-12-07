@@ -30,7 +30,7 @@ module sees every control of the transmitter, so the one-button design below is 
 - The starter, the stall and the horn are synthesised in the firmware (no recordings, no licences). The samples
   chosen below are not used.
 - Reverse (engine_lab): detected from the direction of L3; no upshift while reversing (see `RC_REVERSE_SIGN` in `config.h`).
-- Not done yet (`roadmap.md`): stalling by itself after a long idle, reverse beeper.
+- Not done and not planned (taken off the roadmap on 2026-12-07): stalling by itself after a long idle, reverse beeper.
 
 ## History: earlier design notes (one button through PWM3)
 

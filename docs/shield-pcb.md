@@ -253,7 +253,7 @@ To connect the finished board in the model, whichever service makes it:
 | J3, J4: female socket strip 1x9, 2.54 mm, 8.5 mm tall | 10 | Sullins PPTC091LFBN-RC; soldered by hand (plug them onto the Zero first so they stay straight) |
 | Servo cable, flat, JR female to female | 5 | J1 to the receiver's S4; length to suit the model |
 | Speaker cable Bambu Lab IC007 (SH1.0-2P, 200 mm) | 1 pack of 5 | one plug cut off, or better **cut in the middle: two pieces** (see the note below). **All lengths exist** in the same store: IC005 50 mm, IC004 100 mm, IC007 200 mm (5 pcs each) and XC014 300 mm (2 pcs); the 200 and 300 mm ones suit cutting in the middle |
-| Speaker, 4 Ohm | up to 5 | the type is still open (`roadmap.md`) |
+| Speaker, 4 Ohm | up to 5 | the type is still open |
 | Waveshare ESP32-S3-Zero-N8R8-M | up to 5 | one is in the prototype; the "-M" variant (SKU 33549) has its pin headers fitted, so it plugs into J3/J4; the same 8 MB board without headers is SKU 33879 |
 
 **Soldering J1/J3/J4:** with the printed stand, in two variants of fitting J1; the procedure and the pictures are in `soldering.md`.
@@ -285,7 +285,7 @@ shipped on 2026-11-14 by DHL; **delivered, five pieces (reported by the owner on
 
 The Zero is for a second board (received, so there are now two Zeros: the prototype's and this one). On Allegro, many "ESP32-S3-Zero" listings are the ESP32-S3FH4R2 variant (4 MB flash,
 2 MB PSRAM), which does not fit the firmware's 8 MB partition table; only N8R8 boards are usable. Still to buy:
-Zeros and speakers for the remaining boards, once the speaker type is chosen (`roadmap.md`).
+Zeros and speakers for the remaining boards, once the speaker type is chosen.
 
 ## Decided
 

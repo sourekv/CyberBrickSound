@@ -9,7 +9,6 @@ other documents describe what exists and link here for what is missing. Ideas th
 
 | Item | Where | Notes |
 |---|---|---|
-| Speaker for the model | `speaker-measurement.md` | 40 mm or a production candidate (for example 21 mm). The box is done (30 ml best, 15 ml close); more would come from another speaker or amplifier, not from the box |
 | Long power test with the motor running | `bringup.md` | does the servo-port 5 V hold with the module and the motor together |
 
 ## To check on hardware
@@ -20,17 +19,9 @@ other documents describe what exists and link here for what is missing. Ideas th
   plays fine at it, and so does the bare chip on the first rev A shield (checked by ear on 2026-11-21, not measured).
   Keep an eye on it in the long run; 44.1 kHz would be the fallback.
 - **Lower sockets** (option, open): 3.5 mm female strips with short pins would make the stack about 5 mm lower; try one pair first (`shield-pcb.md`, "lower sockets").
-- **The loaded layer** of the truck sound (`LOADED_GAIN`, `LOADED_RATE_SCALE`): set from measured values, not by ear.
-- **`engine_diesel`** (an earlier variant): the firmware never ran on hardware; its recording is the default set `13_diesel_car` (`user-sounds.md`).
-- **The Bluetooth window of 90 s:** whether it is enough in use (the quiet start itself is confirmed on the module with 0.2.0, 2026-11-29;
-  `ble-link.md`).
-- **The Bluetooth name on Android:** to be tried later (on Windows with Chrome `CB SND-b6:34` works, 2026-12-06).
 
 ## Sound features not done yet
 
-- Stalling by itself after a long idle (idea from 2026-11-03; the timeout is open). `start-stop-horn.md`
-- A reverse beeper. Reverse itself is detected already (no upshift while reversing, `RC_REVERSE_SIGN`).
-- Re-tune the sounds once the speaker is chosen; it changes which frequencies matter.
 - Better recordings: CC0 loops of a truck diesel at several rpm with mid-frequency content, or own recordings to
   extract grains from (`sound-research.md`); more layers by rpm from better recordings (`layers-design.md`), and a loaded
   axis for the layers if the layered sound lacks it.
@@ -74,12 +65,16 @@ Not started; recorded so the design does not block them.
   | `engine_real` | a start-up and idle loop from a recording | 0.50 MB | it fits; not tried | **no, cable only** | no: the recording has an unknown licence and must not be published |
 
   To keep Bluetooth after any other build, the link to the page would have to be added to it first.
-- **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
-  the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
-  `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,
-  the rest value and the threshold in NVS; the web app could show the result on a page "Controls". How the learning
-  would be started is open: there is no setup mode on the transmitter (`rejected-ideas.md`); starting it from the web page, in the same session as
-  the sounds, is one way (not decided).
+- **Assigning the controls of the transmitter, by learning** (idea, noted 2026-11-25 and 2026-12-07; not designed, nothing built or measured): let the user
+  give the starter (ignition) and the horn another channel or control from the web page. Today the throttle, the ignition and the horn are fixed in the
+  firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in `firmware/include/config.h`;
+  `controls.md`). The receiver already sends all ten channels, so the CyberBrick configuration would not change. The firmware would keep the channel,
+  the rest value and the threshold of each function in NVS and get a command that reads the channel values; the page would get a box **Controls** with
+  **Learn** (move the control, the module sees which channel changed, confirm) and **Default**. Learning rather than a list of channels: the user does not
+  know the channel names, and the movement also gives the rest value and the direction. To mind: L2 starts the receiver's program and cannot be offered;
+  a control that already does something in the truck (throttle, steering, lights) would do both, the page should warn; a switch, a stick and a button
+  behave differently, above all for the ignition (today either side of the switch); a trial needs the real transmitter and receiver. There is no setup
+  mode on the transmitter (`rejected-ideas.md`), so learning would be started from the page (not decided).
 - **Shield revision ID by a resistor** (considered 2026-11-16, not planned). A resistor (or a divider) on the shield on a free pin of the Zero's right
   column, read by the firmware at start (ADC), would tell one firmware which shield revision the Zero is plugged into; no resistor (breadboard) would mean
   "prototype" and the default setting. The firmware runs on the Zero, which can be moved between boards, so the ID belongs to the shield. Not worth it
@@ -89,9 +84,6 @@ Not started; recorded so the design does not block them.
   bands, no revision letters yet): the speaker box, its cap and the solder stand (`hardware/speaker_box/`, `hardware/solder_stand/`) could get revision
   letters like the shield (rev A, ..., git tags `hw-speaker_box-revA` and so on) once printed copies need telling apart, perhaps with the revision
   embossed in the part (a small text in the OpenSCAD model). Until then git alone tracks them.
-- **USB audio** (the Zero as a USB speaker for the PC, to compare the same sound from the PC and from the module): tried on 2026-11-08, does not work with
-  the current Arduino core; parked until a move to core 3.x (`rejected-ideas.md`).
-- **Spare inputs** on the shield (IO10..IO12 on a cable connector), only if a use turns up (`shield-pcb.md`).
 - **Iteration 3** of the board with the ESP32-S3 itself instead of the Zero, only if size or cost demands it.
 - **A variant for a classic RC receiver** (between receiver and ESC), not needed for CyberBrick (`shield-pcb.md`).
 
@@ -119,7 +111,7 @@ The detail is in the document named at the end of each line.
   real module (`ble-link.md`).
 - **Sound sets and firmware update over Bluetooth Low Energy** (2026-11-22): in the one firmware `engine_sets`; a window of 3 minutes after the power-up, a
   spoken random PIN (digits that are easy to hear), a name of the module, reconnecting, a restart after a change; no trigger from the transmitter
-  (`rejected-ideas.md`); since 2026-11-28 the window is 90 s and the PIN is spoken only on a connection, see "To check on hardware"
+  (`rejected-ideas.md`); since 2026-11-28 the window is 90 s and the PIN is spoken only on a connection
   (`ble-link.md`). Why Bluetooth rather than Wi-Fi is in the same document.
 - **Sample layers by rpm** (2026-11-22): several loops at different steady speeds, crossfaded; sets without them play as before; the page edits and previews
   them (`layers-design.md`).
