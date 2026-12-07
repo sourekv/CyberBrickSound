@@ -22,9 +22,6 @@ other documents describe what exists and link here for what is missing. Ideas th
 
 ## Sound features not done yet
 
-- Better recordings: CC0 loops of a truck diesel at several rpm with mid-frequency content, or own recordings to
-  extract grains from (`sound-research.md`); more layers by rpm from better recordings (`layers-design.md`), and a loaded
-  axis for the layers if the layered sound lacks it.
 - `make_default_sets.py` and `make_user_sounds.py` do not read `layers` (no default set uses them).
 - Free transmitter controls for later sound functions: R3, K2..K4 (`controls.md`).
 

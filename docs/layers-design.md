@@ -107,4 +107,4 @@ CPU: two `playLoop` calls per sample instead of one (two with the loaded blend t
 - **Where `ratio` comes from when the first layer is not at idle.** Defined as relative to the first layer, so a
   set whose first layer is at higher rpm is also fine; `rate` then means the pitch of the first layer at `rpm` 0.
 - **Better material**: clean steady loops at five or so rpm; today's recordings give three, two of them close.
-- **Layers by other means** (grain synthesis from the recording) stay open as a different route, `roadmap.md`.
+- **Layers by other means** (grain synthesis from the recording) would be a different route; it is left to users (taken off the roadmap on 2026-12-07).
