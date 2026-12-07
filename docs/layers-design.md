@@ -1,6 +1,6 @@
 # Design: sample layers by rpm
 
-Status: 2026-11-22. **The firmware is built and was tried on the module**: layers.h, the loader and the playback (commit b7ecc77); all eight old sets load and play as before, and the test set `12_layers` (three layers, `tools/make_mot_set.py --layered`) was judged "very good" by ear against the same recordings played faster. **The page knows layers too** (2026-11-22, tried with the real module the same day: the list, Edit and Preview of the set `12_layers` all worked): the list shows them, the editor has Engine: layers by rpm with layer rows (file, ratio measured as a guess, Play loop, Remove), a Preview of the sweep, the simulated module plays them, `@info` carries `layers=1` and the page warns when a set has layers and the firmware does not report it; `web/index.html#selftest` checks it (25 checks, `python tools/run_page_selftest.py`). Still to do: `tools/make_default_sets.py` and `make_user_sounds.py` do not read `layers` (no default set uses them). The idea and the prototype
+Status: 2026-11-22. **The firmware is built and was tried on the module**: layers.h, the loader and the playback (commit b7ecc77); all eight old sets load and play as before, and the test set `12_layers` (three layers, `tools/make_mot_set.py --layered`) was judged "very good" by ear against the same recordings played faster. **The page knows layers too** (2026-11-22, tried with the real module the same day: the list, Edit and Preview of the set `12_layers` all worked): the list shows them, the editor has Engine: layers by rpm with layer rows (file, ratio measured as a guess, Play loop, Remove), a Preview of the sweep, the simulated module plays them, `@info` carries `layers=1` and the page warns when a set has layers and the firmware does not report it; `web/index.html#selftest` checks it (25 checks, `python tools/run_page_selftest.py`). `tools/make_default_sets.py` takes a layered set too (2026-12-07; no default set uses layers). The idea and the prototype
 result are in `roadmap.md` ("Sample layers by rpm"); this is the plan to build it. Set format today:
 `user-sounds.md`; playback today: `firmware/src/engine_sets/main.cpp` (the block that mixes `idleWav` and `loadedWav`).
 
@@ -85,7 +85,7 @@ CPU: two `playLoop` calls per sample instead of one (two with the loaded blend t
 - **A page that does not know layers must not damage a layered set.** The page that knows them is released together
   with the firmware; the page also shows the firmware version, so a layered set with an old firmware gets a warning.
 - The simulated module of the page plays layered sets too.
-- `tools/make_default_sets.py` and `tools/make_user_sounds.py` read `layers` too; `tools/make_mot_set.py` gets a
+- `tools/make_default_sets.py` takes a layered set: `layers` goes to the module and each layer file is a `sources` entry of the same name, checked (2026-12-07; `make_user_sounds.py` has nothing to do with sets); `tools/make_mot_set.py` gets a
   layered variant of the Retro set as the first test material (the sources stay out of git).
 
 ## Tests

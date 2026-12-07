@@ -22,7 +22,6 @@ other documents describe what exists and link here for what is missing. Ideas th
 
 ## Sound features not done yet
 
-- `make_default_sets.py` and `make_user_sounds.py` do not read `layers` (no default set uses them).
 - Free transmitter controls for later sound functions: R3, K2..K4 (`controls.md`).
 
 ## Later (development outlook)

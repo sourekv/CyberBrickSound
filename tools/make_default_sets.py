@@ -204,6 +204,28 @@ def module_json(src):
     return d
 
 
+def check_layers(folder, src):
+    """The "layers" of a set (docs/layers-design.md), by the rules of the firmware (sound_sets.h): a sample set with 2 to 8
+    layers, rising ratios, and every layer file made by a "sources" entry of the same name ("layer_1" -> layer_1.wav)."""
+    layers = src.get("layers")
+    if layers is None:
+        return
+    def bad(text):
+        raise SystemExit("%s/set.json: %s" % (folder, text))
+    if src.get("type") != "sample":
+        bad("layers belong to a sample set")
+    if not isinstance(layers, list) or not 2 <= len(layers) <= 8:
+        bad("layers must be 2 to 8 entries")
+    last = 0.0
+    for k, e in enumerate(layers, 1):
+        name, ratio = (e.get("file"), e.get("ratio")) if isinstance(e, dict) else (None, None)
+        if not isinstance(ratio, (int, float)) or ratio <= last:
+            bad("layer %d needs a ratio above the one before" % k)
+        if not isinstance(name, str) or not name.endswith(".wav") or name[:-4] not in src["sources"]:
+            bad('layer %d: its file %r has no entry in "sources"' % (k, name))
+        last = ratio
+
+
 def write_demo_js():
     """The built sets as window.DEMO_SETS = {folder: {file: base64}} for the page's simulated module."""
     sets = {}
@@ -229,6 +251,8 @@ def main():
         return write_demo_js()
     cache = {"render:starter": to_i16(render_starter()), "render:horn": to_i16(render_horn()),
              "header:shift_sound": header_array(os.path.join(INC, "shift_sound.h"), "SHIFT_SOUND")}
+    for folder in sorted(os.listdir(SRC)):                      # before anything is deleted
+        check_layers(folder, json.load(open(os.path.join(SRC, folder, "set.json"), encoding="utf8")))
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     total = 0
