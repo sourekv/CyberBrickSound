@@ -17,7 +17,7 @@ cannot tell them apart), a USB-C data cable and **Chrome or Edge** on a computer
    Erasing is not needed, and on a used module it also removes its name and volume. Confirm; it takes about 2 minutes.
 4. Unplug the module and plug it in again, then **Connect over USB** on the same page: it shows the version and eight sets.
 
-This is for a new module. On one that already works it would replace its sound sets with the default ones: use the box **Firmware** instead. Then continue
+The install **overwrites everything** on the module; to only update a module that works, use the box **Firmware**. Then continue
 with "Check that it works" (the sound) and "What next".
 
 ## With PlatformIO
