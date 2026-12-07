@@ -328,14 +328,6 @@ Also collected with all other open points in `roadmap.md`.
 - Further sound features beyond the current firmware.
 - **Future option: spare inputs.** A connector for the unused GPIOs (IO12, IO11, IO10 and GND) for later inputs, for example a switch for an engine-stop sound. It has to be a cable connector, because a plain vertical pin header beside the Zero is hard to plug into from above; for example a JST SH 1.0 mm or a right-angle header at a board edge. Added only if a use turns up; the right-hand column of the Zero is left free for it.
 
-## Possible future variant: classic RC receiver
-
-**This will be a separate project** (decided 2026-12-07), so it is not on the roadmap of this one; the notes stay here as its starting point.
-
-On a classic RC model the receiver drives the ESC with a servo-type signal, so a module would sit between receiver and ESC: read the signal, play the sound and pass the signal on unchanged. That needs a different board (input from the receiver, output to the ESC, a pass-through path that never interferes). It is **not** needed for CyberBrick and is not planned now.
-
-Before such a variant, the signals of the target receiver would have to be measured, because they are more varied than the CyberBrick servo port: signal level (3.3 V or 5 V), pulse range and neutral point of the throttle channel, frame rate (50 Hz up to several hundred Hz for some receivers), behaviour at failsafe and whether the ESC's BEC powers the receiver (and so whether the module may take power from it). The firmware's pulse constants in `config.h` would then be re-derived from those measurements.
-
 ## Reference: Waveshare ESP32-S3-Zero documentation
 
 Wiki: https://docs.waveshare.com/ESP32-S3-Zero (main page read on 2026-11-01; the sub-pages Resources, FAQ, Arduino could not be fetched from the build environment). What it says that matters for the shield:
