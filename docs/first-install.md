@@ -10,13 +10,14 @@ You need a Waveshare **ESP32-S3-Zero-N8R8** (8 MB flash, 8 MB PSRAM; the basic Z
 cannot tell them apart), a USB-C data cable and **Chrome or Edge** on a computer.
 
 1. Connect the module and open **https://sourekv.github.io/CyberBrickSound/**.
-2. Open the box **New module** and press **Install**. Choose the module's port. If none appears: hold the button **B** on the module,
-   press and release **R**, release **B**; close other tabs and programs that use the port.
+2. Open the box **New module** and press **Install**. Choose the module's port. Normally that is all.
+   Only if no port appears: close other tabs and programs that use it; if that does not help, hold the button **B** on the module,
+   press and release **R**, release **B**.
 3. Choose **Install CB SND**. The dialog asks "Do you want to erase the device before installing CB SND?": leave the box **unticked**.
    Erasing is not needed, and on a used module it also removes its name and volume. Confirm; it takes about 2 minutes.
 4. Unplug the module and plug it in again, then **Connect over USB** on the same page: it shows the version and eight sets.
 
-The install **overwrites all sound sets** on the module. For a module that already works use the box **Firmware** instead. Then continue
+This is for a new module. On one that already works it would replace its sound sets with the default ones: use the box **Firmware** instead. Then continue
 with "Check that it works" (the sound) and "What next".
 
 ## With PlatformIO

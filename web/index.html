@@ -122,15 +122,15 @@ details.guide li { margin-bottom: 4px; }
   <section id="secNew" class="hidden">
   <details id="newModule">
     <summary><strong>New module</strong> (first install on a blank ESP32-S3, over USB)</summary>
-    <p style="margin:10px 0 6px">Puts the firmware <strong id="newVersion"></strong> and the default sound sets on a new module.
-      For a module that already works, connect to it and use the box <strong>Firmware</strong>.</p>
+    <p style="margin:10px 0 6px">Puts the firmware <strong id="newVersion"></strong> and the default sound sets on a new module; nothing
+      needs to be on it before. A module that already works does not need this: connect to it and use the box
+      <strong>Firmware</strong> (an install here would replace its sound sets with the default ones).</p>
     <ul style="margin:0 0 10px; padding-left:20px">
       <li>Only the <strong>ESP32-S3-Zero-N8R8</strong> (8 MB flash, 8 MB PSRAM). The basic Zero with 2 MB PSRAM does not work, and the
         installer cannot tell them apart.</li>
-      <li class="warn">The install <strong>overwrites all sound sets</strong> on the module.</li>
-      <li>Connect the module with a USB-C data cable, press <strong>Install</strong> and choose its port. If no port appears: hold the
-        button <strong>B</strong>, press and release <strong>R</strong>, release <strong>B</strong>. Close other tabs and programs
-        that use the port.</li>
+      <li>Connect the module with a USB-C data cable, press <strong>Install</strong> and choose its port. Normally that is all.</li>
+      <li><em>Only if no port appears:</em> close other tabs and programs that use it; if that does not help, hold the button
+        <strong>B</strong> on the module, press and release <strong>R</strong>, release <strong>B</strong>.</li>
       <li>When the dialog asks whether to <strong>erase the device</strong>, leave the box unticked. Erasing is not needed, and on a
         used module it also removes its name and volume.</li>
       <li>After the install unplug the module and plug it in again, then <strong>Connect over USB</strong>. USB alone gives no sound:
