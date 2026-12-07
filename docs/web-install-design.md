@@ -4,7 +4,7 @@ Status: 2026-12-07. **Built.** The box **New module** of the page (ESP Web Tools
 installs the released version; `tools/make_web_install.py` and `.github/workflows/pages.yml` make its files from the tag named in
 `firmware/RELEASE`. The way of writing was tried with a local test page: a module whose flash had been erased was installed from Chrome on
 Windows, ran 0.2.3 with the eight default sets (all 46 files identical to the build, test 1 below) and plays with the receiver. Open: tests 2
-to 5 below, and test 1 once more from the published page. The rest of this document is the design as it was written before.
+to 4 below, and test 1 once more from the published page. The rest of this document is the design as it was written before.
 
 ## Goal
 
@@ -81,9 +81,8 @@ the job is the same as on a developer's computer.
 
 1. A blank module: install, the module starts, speaks the name of the set, the page connects, eight sets are there.
 2. A module with own sets and a name: the install overwrites the sets and keeps the name and volume.
-3. A Zero with 2 MB PSRAM: what the user sees (the firmware says `sets: no PSRAM`); the text on the page must lead them there.
-4. The cable pulled out during the install: install again works.
-5. The version shown by the module is the version of the tag.
+3. The cable pulled out during the install: install again works.
+4. The version shown by the module is the version of the tag.
 
 ## Steps
 
@@ -95,4 +94,4 @@ the job is the same as on a developer's computer.
 ## Open questions
 
 - Publish on a version tag (proposed) or on every change of the firmware?
-- No spare blank module is available yet (owner, 2026-11-26); **the trial waits until the owner has one**. The alternative without it: The tests use a working module whose flash is erased first (`pio run -e engine_sets -t erase`), which makes it behave like a new one. Its own sound sets, name and volume are lost, so save what matters with the page first; the cable install (`first-install.md`) brings the default state back. A bought spare module would avoid this. Test 3 (a Zero with 2 MB PSRAM) needs such a basic module and stays open without one.
+- No spare blank module is available yet (owner, 2026-11-26); **the trial waits until the owner has one**. The alternative without it: The tests use a working module whose flash is erased first (`pio run -e engine_sets -t erase`), which makes it behave like a new one. Its own sound sets, name and volume are lost, so save what matters with the page first; the cable install (`first-install.md`) brings the default state back. A bought spare module would avoid this. A test with the basic Zero (2 MB PSRAM) was dropped (2026-12-07): no such module, the page and the guide say which one is needed.

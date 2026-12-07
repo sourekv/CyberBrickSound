@@ -30,7 +30,7 @@ Not started; recorded so the design does not block them.
   and the controls of the ignition (3-position switch, L1) and of the horn (R1). It should use pictures of the app.
 - **First install of a new module from the web page** (built 2026-12-07): flashing a blank module from Chrome or Edge,
   without PlatformIO (`web-install-design.md`). The box **New module** of the page; a local test page had installed an erased module. Open: a try from the published page and the remaining
-  tests of the design (name and volume kept, cable pulled out, a Zero with 2 MB PSRAM).
+  tests of the design (name and volume kept, cable pulled out, the version shown).
 - **A choice of firmwares on the web page, and a speaker test from it** (idea, 2026-12-05; not designed, nothing built). Today the page offers one
   released firmware and **From a file...** (`firmware-release.md`). It could also offer older released versions of `engine_sets`, and test programs such
   as `speaker_sweep` (`speaker-measurement.md`). **Warning: this way the module can be broken.** A firmware written over the link may not allow the
