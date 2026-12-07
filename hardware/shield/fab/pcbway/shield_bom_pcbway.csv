@@ -10,7 +10,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description,Value,Package,Type,LCS
 9,J2,1,JST,SM02B-SRSS-TB(LF)(SN),"Connector JST SH 1.0 mm 2-pin, right angle, SMD",Speaker JST SH 1.0,JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,SMD,C160402
 10,J3,1,Sullins Connector Solutions,PPTC091LFBN-RC,"Female socket strip 1x9 2.54 mm, straight, through hole, 8.5 mm high",Zero left: 5V GND 3V3 IO1 IO2 IO3 IO4 IO5 IO6,PinSocket_1x09_P2.54mm_Vertical,THT,
 11,J4,1,Sullins Connector Solutions,PPTC091LFBN-RC,"Female socket strip 1x9 2.54 mm, straight, through hole, 8.5 mm high",Zero right: TX RX IO13..IO7 (unused),PinSocket_1x09_P2.54mm_Vertical,THT,
-12,LED1,1,Kento,KT-0603G,LED green 0603,green,LED_0603_1608Metric,SMD,C12624
+12,LED1,1,Kento,KT-0603R,LED red 0603,red,LED_0603_1608Metric,SMD,C2286
 13,"R1,R3",2,Uni-Royal,0603WAF1001T5E,Resistor 1 k 1 % 0603,1k,R_0603_1608Metric,SMD,C21190
 14,"R2,R4",2,Uni-Royal,0603WAF1003T5E,Resistor 100 k 1 % 0603,100k,R_0603_1608Metric,SMD,C25803
 15,R5,1,Uni-Royal,0603WAF1004T5E,Resistor 1 M 1 % 0603,1M,R_0603_1608Metric,SMD,C22935

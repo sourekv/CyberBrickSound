@@ -30,7 +30,9 @@ each option: `shield-pcb.md` "Ordering at JLCPCB" and "Ordering at PCBWay".
 | J1, J3, J4 (servo header, the Zero's sockets) | fitted by PCBWay | buy and solder by hand (about 3-5) | buy and solder by hand (about 3-5) |
 | **Total, estimate** | **about 111-146** | **about 82** with DHL, **about 69** with EuroPacket | **about 73** with DHL, **about 60** with EuroPacket |
 | Who checks the files | a person at PCBWay, before production | the customer, in the placement preview | the customer, in the placement preview |
-| Visible difference | green LED | green LED | **red** LED |
+| LED1 as quoted | green | green | red |
+
+Since 2026-12-07 LED1 is red in all variants (a basic part), so the full BOM has one extended part type less than quoted.
 
 Import charges (VAT, customs duty, clearance fees) are added to every option when the parcel enters the EU; see
 "Import charges" below.
@@ -103,8 +105,7 @@ silkscreen. The basic option has:
 - C3/C6/C7: YAGEO CC0603KRX7R9BB104 (C14663) instead of Samsung CL10B104KB8NNNC: the same 100 nF X7R 0603.
 - FB1/FB2: Murata BLM18PG121SN1D (C14709), 120 R at 100 MHz, 2 A, instead of BLM18KG601SN1D (600 R, 1.3 A). It
   filters the speaker lines a little less; the design allows even 0 R there.
-- LED1: red Kento KT-0603R (C2286) instead of the green KT-0603G; no green 0603 LED is a basic part. About 3 mA
-  through the 1 k resistor. Check its polarity in the placement preview.
+- LED1 is no longer a difference: red Kento KT-0603R (C2286) is in both variants since 2026-12-07. Check its polarity in the placement preview.
 
 C1, F1, J2, TVS1 and U1 have no basic equivalent.
 
@@ -139,7 +140,7 @@ white silkscreen), prices in EUR:
   6 boards of 29 x 30 mm.
 - **What was uploaded:** a copy of the rev B KiCad board with an `MPN` field on the parts, taken from
   `fab/pcbway/shield_bom_pcbway.csv` (AISLER reads that field); the file in the repository was not changed.
-- **Parts:** as the full rev B BOM (green LED, 600 R ferrites), mounting holes excluded, with these replacements:
+- **Parts:** as the full rev B BOM of that day (green LED, 600 R ferrites), mounting holes excluded, with these replacements:
   R1/R3 Yageo RC0603FR-071KL, R2/R4 RC0603FR-07100KL, R5 RC0603FR-071ML (the original was out of stock), R6-R8
   RC0402JR-0733RL, TVS1 Nexperia PESD5V0S1BA,115.
 - **Not checked:** the placement and polarity of the parts in AISLER's board viewer. Component prices are valid for

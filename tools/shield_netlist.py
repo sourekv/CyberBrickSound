@@ -30,7 +30,7 @@ PARTS = {
     "C6": ("Device:C", "100n", FP_C, {"1": "+5V", "2": "GND"}, "General decoupling"),
     "C7": ("Device:C", "100n", FP_C, {"1": "+5V", "2": "GND"}, "General decoupling"),
     "R3": ("Device:R", "1k", FP_R, {"1": "+5V", "2": "LED_A"}, "Power LED resistor (about 3 mA)"),
-    "LED1": ("Device:LED", "green", "LED_SMD:LED_0603_1608Metric", {"1": "GND", "2": "LED_A"}, "Power LED"),
+    "LED1": ("Device:LED", "red", "LED_SMD:LED_0603_1608Metric", {"1": "GND", "2": "LED_A"}, "Power LED"),
     # ---- ESP32-S3-Zero on two 9-pin female headers (left: 5V GND 3V3 IO1..IO6, right: TX RX IO13..IO7) ----
     "J3": ("Connector_Generic:Conn_01x09", "Zero left: 5V GND 3V3 IO1 IO2 IO3 IO4 IO5 IO6",
            "Connector_PinSocket_2.54mm:PinSocket_1x09_P2.54mm_Vertical",

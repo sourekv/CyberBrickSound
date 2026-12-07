@@ -1456,7 +1456,7 @@
   (symbol (lib_id "Device:LED") (at 90 165 0) (unit 1) (in_bom yes) (on_board yes) (dnp no)
     (uuid f03316de-b677-5e32-8872-ec4b719d867c)
     (property "Reference" "LED1" (at 90 158.96 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "green" (at 90 171.04 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "red" (at 90 171.04 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 90 165 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "~" (at 90 165 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid df16bdc1-b97a-55f8-b6e8-4db859995038))

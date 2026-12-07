@@ -44,7 +44,7 @@ LCSC = {
     "FB1": "C85833",    # Murata BLM18KG601SN1D, 600 R @ 100 MHz, 1.3 A, 0603
     "FB2": "C85833",
     "J2": "C160402",    # JST SM02B-SRSS-TB(LF)(SN), SH 1.0 mm 2-pin, right angle
-    "LED1": "C12624",   # Kento KT-0603G, green 0603 (first choice Everlight 19-217/GHC-YR1S2/3T C72043, out of stock 2026-11-08)
+    "LED1": "C2286",    # Kento KT-0603R, red 0603 (red in all variants since 2026-12-07, as the rev A boards are)
     "R1": "C21190",     # Uni-Royal 0603WAF1001T5E, 1 k 0603
     "R2": "C25803",     # Uni-Royal 0603WAF1003T5E, 100 k 0603
     "R3": "C21190",
@@ -73,7 +73,7 @@ MPN = {
     "J1": ("Sullins Connector Solutions", "PRPC003SBAN-M71RC", "Pin header 1x3 2.54 mm, right angle, through hole"),
     "J2": ("JST", "SM02B-SRSS-TB(LF)(SN)", "Connector JST SH 1.0 mm 2-pin, right angle, SMD"),
     "J3": ("Sullins Connector Solutions", "PPTC091LFBN-RC", "Female socket strip 1x9 2.54 mm, straight, through hole, 8.5 mm high"),
-    "LED1": ("Kento", "KT-0603G", "LED green 0603"),
+    "LED1": ("Kento", "KT-0603R", "LED red 0603"),
     "R1": ("Uni-Royal", "0603WAF1001T5E", "Resistor 1 k 1 % 0603"),
     "R2": ("Uni-Royal", "0603WAF1003T5E", "Resistor 100 k 1 % 0603"),
     "R5": ("Uni-Royal", "0603WAF1004T5E", "Resistor 1 M 1 % 0603"),
@@ -101,7 +101,6 @@ JLC_BASIC = {
     "C7": ("C14663", "100n"),
     "FB1": ("C14709", "ferrite 120R@100MHz"),  # Murata BLM18PG121SN1D, 120 R @ 100 MHz, 2 A, 0603
     "FB2": ("C14709", "ferrite 120R@100MHz"),
-    "LED1": ("C2286", "red"),                  # Kento KT-0603R, red 0603 (no green 0603 among the basic parts)
 }
 
 

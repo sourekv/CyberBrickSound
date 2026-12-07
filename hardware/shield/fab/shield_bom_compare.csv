@@ -17,7 +17,7 @@ J3,PinSocket_1x09_P2.54mm_Vertical,Zero left: 5V GND 3V3 IO1 IO2 IO3 IO4 IO5 IO6
 J4,PinSocket_1x09_P2.54mm_Vertical,Zero right: TX RX IO13..IO7 (unused),hand-soldered,Zero right: TX RX IO13..IO7 (unused),hand-soldered,hand-soldered,
 JP1,SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,GAIN 15 dB,,,,no part (solder jumper),
 JP2,SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm,SD_MODE (L+R)/2,,,,no part (solder jumper),
-LED1,LED_0603_1608Metric,green,C12624,red,C2286,different,"Kento KT-0603G green -> KT-0603R red: no green 0603 LED among JLCPCB's basic parts; the red one has a lower drop, so a little more than the 3 mA through the 1 k resistor (to be seen at the first power-up)"
+LED1,LED_0603_1608Metric,red,C2286,red,C2286,same,
 R1,R_0603_1608Metric,1k,C21190,1k,C21190,same,
 R2,R_0603_1608Metric,100k,C25803,100k,C25803,same,
 R3,R_0603_1608Metric,1k,C21190,1k,C21190,same,

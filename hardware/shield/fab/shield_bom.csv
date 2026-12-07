@@ -14,7 +14,7 @@ J3,1,Zero left: 5V GND 3V3 IO1 IO2 IO3 IO4 IO5 IO6,PinSocket_1x09_P2.54mm_Vertic
 J4,1,Zero right: TX RX IO13..IO7 (unused),PinSocket_1x09_P2.54mm_Vertical,hand-soldered,Socket for the right pin row of the ESP32-S3-Zero (no signals used)
 JP1,1,GAIN 15 dB,SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,,Open: GAIN floating = 9 dB. Bridged: 100k to ground = 15 dB
 JP2,1,SD_MODE (L+R)/2,SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm,,Bridged by default; cut open = amplifier in shutdown
-LED1,1,green,LED_0603_1608Metric,C12624,Power LED
+LED1,1,red,LED_0603_1608Metric,C2286,Power LED
 R1,1,1k,R_0603_1608Metric,C21190,Series resistor to GPIO1
 R2,1,100k,R_0603_1608Metric,C25803,Pull-down on GPIO1
 R3,1,1k,R_0603_1608Metric,C21190,Power LED resistor (about 3 mA)

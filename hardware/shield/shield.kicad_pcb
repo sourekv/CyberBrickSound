@@ -6964,7 +6964,7 @@
 				)
 			)
 		)
-		(property "Value" "green"
+		(property "Value" "red"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(hide yes)

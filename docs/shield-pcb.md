@@ -86,9 +86,8 @@ been built and tried is rev A. Details: `shield-pcb-rev-b.md`. The record of the
 ### Order of 2026-11-13
 
 - JLCPCB order (number not recorded here), paid 2026-11-13: PCB and Economic PCBA,
-  5 boards, files from `fab/jlcpcb_basic/`. **LED1 is therefore red** (Kento KT-0603R, C2286), not green: the
-  board files and `shield_bom.csv` still say "green" (the design value, rev A tag), the files that were ordered say
-  red. Its drop is lower than a green one's, so with the 1 k resistor it takes a little more than the 3 mA estimated
+  5 boards, files from `fab/jlcpcb_basic/`. **LED1 is therefore red** (Kento KT-0603R, C2286), not green as the design
+  said then. Since 2026-12-07 LED1 is red in the board files and in every BOM (the tag of rev A still says green). Its drop is lower than a green one's, so with the 1 k resistor it takes a little more than the 3 mA estimated
   below; to be seen at the first power-up. All differences between the ideal and the ordered parts: `shield-bom-compare.md`.
 - Options: 2 layers, 1.6 mm, green, HASL with lead (free, easiest for hand-soldering J1/J3/J4), Confirm Production
   file and Confirm Parts Placement (JLCPCB sends both for approval before production), tooling holes added by
@@ -124,7 +123,7 @@ Parts (LCSC numbers, all in stock on 2026-11-08; the list is in `tools/make_shie
 | D1, D2 | B5819W, Schottky 40 V 1 A, SOD-123 | C8598 |
 | F1 | PTC 500 mA hold, 13.2 V, 1206 (Ruilon SMD1206P050TF/13.2) | C43379 |
 | FB1, FB2 | ferrite 600 R @ 100 MHz, 1.3 A, 0603 (Murata BLM18KG601SN1D) | C85833 |
-| LED1 | green LED 0603 in this full BOM (rev A was ordered with the red one from the basic-parts variant, see "Order of 2026-11-13"; Kento KT-0603G; first choice Everlight 19-217/GHC-YR1S2/3T, C72043, out of stock on 2026-11-08) | C12624 |
+| LED1 | red LED 0603, Kento KT-0603R, a JLCPCB basic part (since 2026-12-07, as on the rev A boards; green before) | C2286 |
 | R1, R3 | 1 k 0603 | C21190 |
 | R2, R4 | 100 k 0603 | C25803 |
 | R5 | 1 M 0603 | C22935 |
@@ -146,9 +145,9 @@ Steps:
 2. Assembly: top side only. Upload `fab/jlcpcb/shield_bom_jlcpcb.csv` (BOM) and `fab/jlcpcb/shield_cpl_jlcpcb.csv`
    (positions). J1, J3, J4, the solder jumpers JP1/JP2, the test points and the holes are not in these files.
    A cheaper variant is in `fab/jlcpcb_basic/` (same positions): JLCPCB "basic" parts where one exists, so 5
-   instead of 8 extended part types (about 9 USD less in loading fees, checked 2026-11-12): C3/C6/C7 YAGEO
-   CC0603KRX7R9BB104 (C14663), FB1/FB2 Murata BLM18PG121SN1D (C14709, 120 R, 2 A) and LED1 **red** Kento KT-0603R
-   (C2286; no green 0603 is a basic part). C1, F1, J2, TVS1 and U1 have no basic equivalent. Upload one variant or
+   instead of 7 extended part types (about 9 USD less in loading fees, checked 2026-11-12): C3/C6/C7 YAGEO
+   CC0603KRX7R9BB104 (C14663), FB1/FB2 Murata BLM18PG121SN1D (C14709, 120 R, 2 A).
+   C1, F1, J2, TVS1 and U1 have no basic equivalent. Upload one variant or
    the other, not both. Price comparison of all options: `shield-cost-comparison.md`.
 3. **Check every part in the placement preview.** The rotations are KiCad's and JLCPCB's footprints can be turned
    differently; fix the rotation in the preview where a part is off. Found in the preview on 2026-11-12 and already
@@ -368,5 +367,5 @@ Part numbers are examples to be checked when the schematic is drawn; values mark
 | | Diode (or ideal diode) between servo 5 V and USB 5 V | 1 | so both can be connected; check first whether the Zero's 5V pin already has a diode towards USB |
 | | Ceramic capacitors 100 nF | 2-3 | general decoupling |
 | Service | Test points (5 V, 3.3 V, GND, GPIO1, BCLK, LRC, DIN) | 7 | 1 mm pads on the bottom side |
-| | Power LED (0603; red on rev A, green in the full BOM) + 1 kOhm resistor | 1 + 1 | beside the Zero; about 3 mA from the servo-port 5 V |
+| | Power LED (0603; red) + 1 kOhm resistor | 1 + 1 | beside the Zero; about 3 mA from the servo-port 5 V |
 | Mechanical | Mounting holes 2.7 mm, 23.0 x 24.0 mm apart | 4 | same pattern as the CyberBrick receiver shield |
