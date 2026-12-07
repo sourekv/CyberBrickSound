@@ -84,7 +84,7 @@ Not started; recorded so the design does not block them.
   bands, no revision letters yet): the speaker box, its cap and the solder stand (`hardware/speaker_box/`, `hardware/solder_stand/`) could get revision
   letters like the shield (rev A, ..., git tags `hw-speaker_box-revA` and so on) once printed copies need telling apart, perhaps with the revision
   embossed in the part (a small text in the OpenSCAD model). Until then git alone tracks them.
-- **Iteration 3** of the board with the ESP32-S3 itself instead of the Zero, only if size or cost demands it.
+- **Integrate the ESP32-S3 into the board** (the third iteration: the chip itself instead of the plugged-in Zero), only if size or cost demands it.
 - **A variant for a classic RC receiver** (between receiver and ESC), not needed for CyberBrick (`shield-pcb.md`).
 
 ## Done
