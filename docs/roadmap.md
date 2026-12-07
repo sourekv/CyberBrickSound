@@ -1,6 +1,6 @@
 # Roadmap: what is open
 
-Status: 2026-12-05. The one place for everything that is still open: decisions, checks on hardware and the plans for
+Status: 2026-12-07. The one place for everything that is still open: decisions, checks on hardware and the plans for
 later. What has been done is in the short list at the end ("Done"), with a pointer to the document that describes it. The
 other documents describe what exists and link here for what is missing. Ideas that were dropped, with the reasons (among them Wi-Fi for the sets and the firmware, in favour of Bluetooth), are in
 `rejected-ideas.md`.
@@ -24,6 +24,7 @@ other documents describe what exists and link here for what is missing. Ideas th
 - **`engine_diesel`** (an earlier variant): the firmware never ran on hardware; its recording is the default set `13_diesel_car` (`user-sounds.md`).
 - **The Bluetooth window of 90 s:** whether it is enough in use (the quiet start itself is confirmed on the module with 0.2.0, 2026-11-29;
   `ble-link.md`).
+- **The Bluetooth name on Android:** to be tried later (on Windows with Chrome `CB SND-b6:34` works, 2026-12-06).
 
 ## Sound features not done yet
 
@@ -40,8 +41,9 @@ other documents describe what exists and link here for what is missing. Ideas th
 
 Not started; recorded so the design does not block them.
 
-- **A guide to the CyberBrick app, two ways** (noted 2026-11-24, not written). Today there is only the import of the ready configuration
-  `Truck_with_Engine_Sound_Data.json` (`getting-started.md`, step 5). The guide would offer (a) that import, and (b) for someone who wants to keep
+- **A guide to the CyberBrick app, two ways** (noted 2026-11-24; the way (a) is written since 2026-12-06 in `cyberbrick-setup.md`, without pictures of the
+  app; (b) is not written). Today there is only the import of the ready configuration
+  `Truck_with_Engine_Sound_Data.json` (`cyberbrick-setup.md`). The guide would offer (a) that import, and (b) for someone who wants to keep
   their own configuration, the two things to add by hand: on the receiver the **Code** module "Sound data" (`cyberbrick-code/uart_forward.py`),
   which sends from the servo port **S4**, and the event that starts it after power-up (left stick left / right, L2: centre 600, dead zone 100;
   `controls.md`, "How the program starts by itself"). It should name what the transmitter and the receiver need to have free: S4, the L2 channel,
@@ -72,16 +74,6 @@ Not started; recorded so the design does not block them.
   | `engine_real` | a start-up and idle loop from a recording | 0.50 MB | it fits; not tried | **no, cable only** | no: the recording has an unknown licence and must not be published |
 
   To keep Bluetooth after any other build, the link to the page would have to be added to it first.
-- **Bluetooth name: own name and the end of the module's address** (built 2026-12-06 in the firmware, the page and the documents; tried on one
-  module with an earlier step of it, `CB SND-Demo-1`; the final form not yet tried on a module, not released). A module is `CB SND-b6:34`, or with an
-  own name (up to 8 characters) `Tatra-b6:34`: a dash and the last two bytes of the address, at most 14 characters. The end of the address is the one
-  the flashing tool prints (`ac:27:6e:d2:b6:34`, not the Bluetooth address of the chip, which is that plus 2); the page finds the module by its
-  Bluetooth service, not by the name. **The short name is `CB SND` everywhere**, as printed on the rev B board (decided 2026-12-05). Over Bluetooth it
-  may be written `CB_SND` instead (`CB_SND-b6:34`), if the space turns out to be a nuisance; to be decided when it is tried. The firmware reports the
-  end as `addr=` in `@info` and accepts an empty `@name`, which removes the own name. **The page:** its own box **Module** with "Name over
-  Bluetooth:" (the whole name), **Change** (a panel with the field, a preview, the warning that the new name is used only after the module is switched off
-  and on, **Write to the module** and **Cancel**) and **Default** (removes the own name at once). With the firmware 0.2.2 or older the page shows the old
-  form and **Default** is off. Described in `user-guide.md`. Released as firmware 0.2.3 on 2026-12-06. Tried on the first module (2026-12-06): a name with a space and a colon (`CB SND-b6:34`) works in Windows with Chrome, so `CB_SND` is not needed. **Open:** Android will be tried later.
 - **Learning the controls of the transmitter** (idea, noted 2026-11-25; not designed, nothing built or measured): today the throttle, the ignition and
   the horn are fixed in the firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in
   `firmware/include/config.h`; `controls.md`). The module would instead watch all ten channels while the user moves a control, and keep the channel,
@@ -107,6 +99,9 @@ Not started; recorded so the design does not block them.
 
 The detail is in the document named at the end of each line.
 
+- **Bluetooth name: own name and the end of the module's address** (2026-12-06, released as firmware 0.2.3): `CB SND-b6:34`, or `<own name>-b6:34`;
+  the end of the address is the one the flashing tool prints. On the page the box **Module** with **Change** and **Default**; a new name is used after the
+  module is switched off and on. The name with a space and a colon works on Windows with Chrome, so `CB_SND` is not needed (`user-guide.md`, `ble-link.md`).
 - **Solder stand, third iteration** (2026-11-23): the base with the grooves for rubber bands, two sockets and one loose insert for J1 (pins out: J1 on the Zero side, one pass; pins in: J1 on the opposite side, two passes), printed and works, both variants tried; the J1 pins have to be held in place by hand first and then the board is put into the stand (`shield-pcb.md`, `hardware/solder_stand/`).
 - **Choose the engine sound** (2026-11-14): the choice is left to the user; the candidates became the default sets of the sets app, with the shift sound in all
   of them (`user-sounds.md`, `sound-research.md`).
