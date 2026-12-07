@@ -28,33 +28,7 @@ Not started; recorded so the design does not block them.
   which sends from the servo port **S4**, and the event that starts it after power-up (left stick left / right, L2: centre 600, dead zone 100;
   `controls.md`, "How the program starts by itself"). It should name what the transmitter and the receiver need to have free: S4, the L2 channel,
   and the controls of the ignition (3-position switch, L1) and of the horn (R1). It should use pictures of the app.
-- **First install of a new module from the web page** (built 2026-12-07): flashing a blank module from Chrome or Edge,
-  without PlatformIO (`web-install-design.md`). The box **New module** of the page; a local test page had installed an erased module. Open: a try from the published page and the remaining
-  tests of the design (name and volume kept, cable pulled out, the version shown).
-- **Test programs on the web page, and a speaker test from it** (idea, 2026-12-05; not designed, nothing built). The page offers the released
-  versions of `engine_sets` to choose from and **From a file...** (`firmware-release.md`). It could also offer test programs such
-  as `speaker_sweep` (`speaker-measurement.md`). **Warning: this way the module can be broken.** A firmware written over the link may not allow the
-  next update over Bluetooth (or over the page's USB link) any more; then only the USB cable with PlatformIO brings the module back. Of the programs in
-  this repository only `engine_sets` has the link to the page, so `speaker_sweep` or `test_tone` written from the page would certainly cut it off; a
-  new version of `engine_sets` allows updates only if its link works, which is not known until it has been tried on a module. Therefore: offer only
-  versions that were tried on a module including a further update over Bluetooth after them; for the speaker test prefer a command inside
-  `engine_sets` with a button on the page (the same signal, no change of firmware).
-
-  Which builds of `firmware/platformio.ini` come into consideration (all built on 2026-12-05; the app slot of the module is 1.57 MB, and the page and
-  the module accept any ESP32-S3 image). **None but `engine_sets` has been written over Bluetooth or tried that way.**
-
-  | Build | What it is | File size | Can be written over Bluetooth (from `engine_sets`) | Bluetooth afterwards | For the offer |
-  |---|---|---|---|---|---|
-  | `engine_sets` | the module's firmware | 1.11 MB | yes, tried | yes, if the new version's link works | done: released versions |
-  | `speaker_sweep` | sweep for measuring the speaker | 0.28 MB | it fits; not tried | **no, cable only** | candidate, better as a command in `engine_sets` |
-  | `test_tone` | 440 Hz tone, checks amplifier and speaker | 0.28 MB | it fits; not tried | **no, cable only** | candidate, better as a command in `engine_sets` |
-  | `pulse_measure`, `uart_probe` | diagnostics of the input | 0.26, 0.28 MB | they fit; not tried | **no, cable only** | no: they report only on the USB serial port |
-  | `engine`, `engine_pulse`, `engine_diesel`, `engine_truck` | earlier engine firmwares | 0.28 to 0.60 MB | they fit; not tried | **no, cable only** | no: history, their sounds are sets today or were dropped |
-  | `engine_gears`, `engine_lab`, `engine_demo` | earlier experiments with sounds (built for another partition table) | 0.81 to 1.17 MB | they fit; not tried | **no, cable only** | no |
-  | `engine_real` | a start-up and idle loop from a recording | 0.50 MB | it fits; not tried | **no, cable only** | no: the recording has an unknown licence and must not be published |
-
-  To keep Bluetooth after any other build, the link to the page would have to be added to it first.
-- **Setting up the use of further channels** (idea, noted 2026-11-25 and 2026-12-07; not designed, nothing built or measured): which channel of the
+- **Assigning functions to channels and using further channels** (idea, noted 2026-11-25 and 2026-12-07; not designed, nothing built or measured): which channel of the
   transmitter does what in the module. Assigning the controls by learning, and later functions on the controls that are free today (R3, K2..K4,
   `controls.md`). First of all: let the user
   give the starter (ignition) and the horn another channel or control from the web page. Today the throttle, the ignition and the horn are fixed in the
@@ -76,6 +50,11 @@ Not started; recorded so the design does not block them.
 
 The detail is in the document named at the end of each line.
 
+- **First install of a new module from the web page** (2026-12-07): the box **New module**, no PlatformIO needed; an erased module was
+  installed with a local test page and plays (`web-install-design.md`, `first-install.md`).
+- **A choice of firmwares on the web page** (2026-12-07): the last three released versions in the box **Firmware** (`firmware-release.md`).
+  A speaker test and test programs from the page, the other half of the idea, are not planned: a test program has no link to the page,
+  so only the USB cable would bring the module back.
 - **Bluetooth name: own name and the end of the module's address** (2026-12-06, released as firmware 0.2.3): `CB SND-b6:34`, or `<own name>-b6:34`;
   the end of the address is the one the flashing tool prints. On the page the box **Module** with **Change** and **Default**; a new name is used after the
   module is switched off and on. The name with a space and a colon works on Windows with Chrome, so `CB_SND` is not needed (`user-guide.md`, `ble-link.md`).

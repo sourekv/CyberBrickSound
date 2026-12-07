@@ -3,8 +3,7 @@
 Status: 2026-12-07. **Built.** The box **New module** of the page (ESP Web Tools 10.5.2, loaded from unpkg.com only when the box is opened)
 installs the released version; `tools/make_web_install.py` and `.github/workflows/pages.yml` make its files from the tag named in
 `firmware/RELEASE`. The way of writing was tried with a local test page: a module whose flash had been erased was installed from Chrome on
-Windows, ran 0.2.3 with the eight default sets (all 46 files identical to the build, test 1 below) and plays with the receiver. Open: tests 2
-to 4 below, and test 1 once more from the published page. The rest of this document is the design as it was written before.
+Windows, ran 0.2.3 with the eight default sets (all 46 files identical to the build, test 1 below) and plays with the receiver. Tests 2 to 4 below were not made; the owner counts the item as done (2026-12-07). The rest of this document is the design as it was written before.
 
 ## Goal
 
