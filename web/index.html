@@ -122,7 +122,7 @@ details.guide li { margin-bottom: 4px; }
   <section id="secNew" class="hidden">
   <details id="newModule">
     <summary><strong>New module</strong> (first install on a blank ESP32-S3, over USB)</summary>
-    <p style="margin:10px 0 6px">Puts the firmware <strong id="newVersion"></strong> and the default sound sets on the module.
+    <p style="margin:10px 0 6px">Puts the firmware and the default sound sets on the module.
       <strong class="warn">Everything on it is overwritten.</strong> To only update a module that works, connect to it and use the box
       <strong>Firmware</strong>.</p>
     <ul style="margin:0 0 10px; padding-left:20px">
@@ -1322,7 +1322,6 @@ async function checkInstallable() {
     if (!r.ok) return;
     const m = await r.json();
     if (!/^\d+\.\d+\.\d+$/.test(m.version)) return;
-    $("newVersion").textContent = m.version;
     $("newSource").href = "https://github.com/sourekv/CyberBrickSound/tree/v" + m.version;
     installable = true;
     showNewModule(!transport);
