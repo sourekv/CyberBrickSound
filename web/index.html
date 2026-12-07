@@ -223,6 +223,7 @@ details.guide li { margin-bottom: 4px; }
     <div id="fwModuleText"></div>
     <div class="hint" id="fwOnlineText" style="margin-top:4px"></div>
     <div class="row" style="margin-top:10px">
+      <label id="fwVersionBox" class="hidden">Version <select id="fwVersion"></select></label>
       <button id="btnFwOnline" class="small hidden" title="download the published firmware and write it to the module, after a question; the module restarts with it"></button>
       <button id="btnFw" class="small" title="write a firmware file from this computer (the .bin of engine_sets) to the module, after a question; the module restarts with it">From a file...</button>
       <input id="fwFile" type="file" accept=".bin" class="hidden">
@@ -1090,7 +1091,7 @@ let link = null, transport = null, sets = [], info = {}, editor = null;
 
 function setStatus(text, cls) { const s = $("connStatus"); s.textContent = text; s.className = "status " + (cls || "muted"); }
 function busy(on) {
-  for (const id of ["btnRefresh", "btnNew", "btnSave", "btnFw", "btnFwOnline"]) $(id).disabled = on;
+  for (const id of ["btnRefresh", "btnNew", "btnSave", "btnFw", "btnFwOnline", "fwVersion"]) $(id).disabled = on;
   for (const b of document.querySelectorAll("#setRows button")) b.disabled = on || b.dataset.never === "1";
 }
 async function guarded(fn) {
@@ -1349,7 +1350,15 @@ async function loadInstaller() {
 // from the public page. Nothing is written by itself: the button downloads, checks the size and the CRC and asks.
 const FW_PUBLIC = "https://sourekv.github.io/CyberBrickSound/firmware/";
 const FW_BASE = location.protocol === "file:" ? FW_PUBLIC : "firmware/";
-let published = null, publishedNote = "";                      // the manifest once read, otherwise what to say instead
+let published = null, publishedNote = "";                      // the chosen version once read, otherwise what to say instead
+let versions = [];                                             // all published versions, the current one first
+
+// the manifest describes the current version; "older" lists the earlier ones that can be chosen
+function versionList(m) { return [m, ...(Array.isArray(m.older) ? m.older.filter((o) => !manifestProblem(o)) : [])]; }
+function showVersions() {
+  $("fwVersion").replaceChildren(...versions.map((v, i) => new Option(v.version + (i ? "" : " (current)"), i)));
+  $("fwVersionBox").classList.toggle("hidden", versions.length < 2);
+}
 
 function manifestProblem(m) {
   if (!m || !/^\d+\.\d+\.\d+$/.test(m.version) || !/^[0-9a-z-]+$/.test(m.git)) return "no version in it";
@@ -1379,14 +1388,14 @@ function renderFirmware() {
   $("fwModuleText").textContent = info.fw === "simulated" ? "On the module: simulated, no real firmware." :
     info.fw ? `On the module: ${info.fw}${built}` : "On the module: a firmware that does not say its version.";
   const o = published ? firmwareOffer(info.fw, published) : null, b = $("btnFwOnline");
-  $("fwOnlineText").textContent = o ? o.text : publishedNote;
+  $("fwOnlineText").textContent = o ? o.text + (published.note ? ` ${published.version}: ${published.note}.` : "") : publishedNote;
   b.textContent = o ? o.button : "";
   b.classList.toggle("hidden", !o);
   b.classList.toggle("primary", !!o && o.primary);
 }
 async function checkPublished() {
-  published = null; publishedNote = "Looking for a published firmware...";
-  renderFirmware();
+  published = null; versions = []; publishedNote = "Looking for a published firmware...";
+  showVersions(); renderFirmware();
   try {
     const r = await fetch(FW_BASE + "manifest.json", { cache: "no-store" });
     if (r.status === 404) publishedNote = "No firmware is published for download yet.";
@@ -1394,7 +1403,8 @@ async function checkPublished() {
     else {
       const m = await r.json(), bad = manifestProblem(m);
       if (bad) throw new Error("manifest.json: " + bad);
-      published = m;
+      versions = versionList(m); published = versions[0];
+      showVersions();
     }
   } catch (e) {
     publishedNote = "The published firmware could not be checked (no internet?).";
@@ -2110,6 +2120,7 @@ $("btnPinCancel").onclick = () => endPin(null);
 $("btnRefresh").onclick = refresh;
 $("btnFw").onclick = () => $("fwFile").click();
 $("btnFwOnline").onclick = updateFromPublished;
+$("fwVersion").onchange = () => { published = versions[+$("fwVersion").value] || null; renderFirmware(); };
 $("volRange").oninput = () => { $("volText").textContent = $("volRange").value + " %"; };
 $("volRange").onchange = () => guarded(async () => {
   const v = +$("volRange").value;
@@ -2329,6 +2340,11 @@ async function selftest() {
     }
 
     // ---- firmware update (set_link.h @fwput, @fww, @fwend)
+    {
+      const one = (v) => ({ version: v, git: "abc1234", file: `engine_sets-${v}-abc1234.bin`, size: 1, crc32: "00000000" });
+      check(versionList({ ...one("0.2.3"), older: [one("0.2.2"), { version: "x" }] }).map((v) => v.version).join() === "0.2.3,0.2.2" && versionList(one("0.2.3")).length === 1,
+            "the published versions to choose from: the current one first, a broken entry left out");
+    }
     {
       const img = new Uint8Array(120000);
       for (let i = 0; i < img.length; i++) img[i] = (i * 7 + 3) & 255;

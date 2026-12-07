@@ -3,10 +3,11 @@
 # It runs when web/ or the choice of the released firmware (firmware/RELEASE) changes on main, or by hand
 # (Actions > Pages > Run workflow).
 #
-# Firmware: only the tag named in firmware/RELEASE is built and put into web/firmware/ (the .bin and manifest.json,
-# tools/publish_firmware.py) for the update from the page, and into web/firmware/install/ (tools/make_web_install.py,
-# with the default sets) for the first install of a new module. A change on main alone publishes no new firmware.
-# If the build fails, nothing is deployed and the published page stays as it was. docs/firmware-release.md
+# Firmware: only the tags listed in firmware/RELEASE are built and put into web/firmware/ (the .bin files and
+# manifest.json, tools/publish_firmware.py) for the update from the page; the first one also into web/firmware/install/
+# (tools/make_web_install.py, with the default sets) for the first install of a new module. A change on main alone
+# publishes no new firmware.
+# If a build fails, nothing is deployed and the published page stays as it was. docs/firmware-release.md
 name: Pages
 
 on:
@@ -32,46 +33,49 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # with the tags of the released versions
 
       - name: Which firmware is released
         id: release
         run: |
-          tag=$(grep -v '^[[:space:]]*#' firmware/RELEASE | tr -d ' \t\r' | grep -m 1 . || true)
-          if [ -n "$tag" ] && ! echo "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "firmware/RELEASE: '$tag' is not a release tag like v0.2.0"; exit 1
-          fi
-          echo "released firmware: ${tag:-none}"
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          grep -v '^[[:space:]]*#' firmware/RELEASE | tr -d '\r' | grep . > "$RUNNER_TEMP/release.txt" || true
+          while read -r tag note; do
+            if ! echo "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+              echo "firmware/RELEASE: '$tag' is not a release tag like v0.2.0"; exit 1
+            fi
+            echo "released firmware: $tag ($note)"
+          done < "$RUNNER_TEMP/release.txt"
+          echo "any=$(test -s "$RUNNER_TEMP/release.txt" && echo yes)" >> "$GITHUB_OUTPUT"
 
-      - name: Check out the released source
-        if: steps.release.outputs.tag != ''
-        uses: actions/checkout@v7
-        with:
-          ref: refs/tags/${{ steps.release.outputs.tag }}
-          path: release-src
-
-      - if: steps.release.outputs.tag != ''
+      - if: steps.release.outputs.any == 'yes'
         uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
-      - if: steps.release.outputs.tag != ''
+      - if: steps.release.outputs.any == 'yes'
         uses: actions/cache@v6
         with:
           path: ~/.platformio
-          key: platformio-${{ hashFiles('release-src/firmware/platformio.ini') }}
+          key: platformio-${{ hashFiles('firmware/platformio.ini') }}
 
       - name: Build the released firmware
-        if: steps.release.outputs.tag != ''
-        env:
-          TAG: ${{ steps.release.outputs.tag }}
+        if: steps.release.outputs.any == 'yes'
         run: |
           pip install platformio==6.2.0 numpy
-          pio run -d release-src/firmware -e engine_sets
-          python tools/publish_firmware.py release-src "$TAG" web/firmware
-          python release-src/tools/make_default_sets.py
-          pio run -d release-src/firmware -e engine_sets -t buildfs
-          python tools/make_web_install.py release-src web/firmware/install
+          older=""
+          while read -r tag note <&3; do
+            src="$RUNNER_TEMP/$tag"
+            git clone -q --branch "$tag" "$GITHUB_WORKSPACE" "$src"
+            pio run -d "$src/firmware" -e engine_sets
+            python tools/publish_firmware.py "$src" "$tag" web/firmware --note "$note" $older
+            if [ -z "$older" ]; then
+              python "$src/tools/make_default_sets.py"
+              pio run -d "$src/firmware" -e engine_sets -t buildfs
+              python tools/make_web_install.py "$src" web/firmware/install
+            fi
+            older="--older"
+          done 3< "$RUNNER_TEMP/release.txt"
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

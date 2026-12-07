@@ -9,7 +9,7 @@ Version 0.2.2 (the spoken PIN, `ble-link.md`) was released on 2026-12-04: the co
 recordings; of the clean build `0.2.2+8a983af` only the start and the reported version were checked before the tag.
 Version 0.2.3 (the Bluetooth name: own name or `CB SND` plus the end of the address, the page's box Module with Default) was released on 2026-12-06 after the owner had tried the build on a module.
 
-The web page offers one firmware for download: the released one. The user connects, sees the version on the module and
+The web page offers the last three released versions for download, the current one preselected (0.2.0 was removed from the page on 2026-12-07). The user connects, sees the version on the module and
 the published one in the box **Firmware**, presses **Update to ...** and confirms; the page downloads the file, checks its
 size and CRC and sends it over the link in use (`ble-link.md`, "Firmware update over the link"). Nothing is saved on the
 computer and nothing is written without the question. With the same version on the module the button reads **Write ...
@@ -18,7 +18,7 @@ again**. **From a file...** writes a file the user chooses.
 ## Why a release is a separate step
 
 A module whose new firmware does not start does not return to the old one and can only be fixed over USB. Therefore a
-change on `main` publishes no firmware: only the tag named in `firmware/RELEASE` is built, and a version goes there only
+change on `main` publishes no firmware: only the tags listed in `firmware/RELEASE` are built, and a version goes there only
 after it has been tried on the module.
 
 ## How to release a version
@@ -34,18 +34,21 @@ The tag `v0.1.0` marks an early state that was not tried; the first version rele
    git push origin main v0.2.0
    ```
 
-4. Write the tag as a line of its own into `firmware/RELEASE`, commit and push.
+4. Add a line with the tag and a short note for the page as the **first** line of `firmware/RELEASE` (the earlier versions stay
+   below and can be chosen on the page). **At most three versions:** remove the oldest line in the same commit; its tag stays and its
+   history is in this document. Commit and push.
 5. Watch GitHub, Actions, "Pages". Then connect from the page: it should show the new version.
    After the first release, try the download into the module once with a USB cable at hand.
 
-To withdraw a version, put the previous tag back into `firmware/RELEASE` (or remove the line) and push.
+To withdraw a version, remove its line from `firmware/RELEASE` and push. Keep there only versions that can update a module again
+over the link.
 
 ## What happens on GitHub
 
-`.github/workflows/pages.yml` reads the tag, checks out the tagged source, builds `engine_sets` and runs
-`tools/publish_firmware.py`, which puts into `web/firmware/` the file `engine_sets-<version>-<commit>.bin` and
-`manifest.json` (version, commit, build date, file name, size, CRC-32). The folder `web/` is then deployed as before.
-The same job then builds the default sets and the data partition of the tag and puts the files of the first install into
+`.github/workflows/pages.yml` reads the tags, builds `engine_sets` of each tagged source and runs `tools/publish_firmware.py`, which puts into
+`web/firmware/` the files `engine_sets-<version>-<commit>.bin` and `manifest.json` (of the current version: version, commit, build
+date, file name, size, CRC-32 and note; the same of the others in the list `older`). The folder `web/` is then deployed as before.
+The same job then builds the default sets and the data partition of the tag and puts the files of the first install (of the first line only) into
 `web/firmware/install/` (`tools/make_web_install.py`; the box **New module** of the page, `web-install-design.md`).
 The tag must be `v<FW_VERSION>` of the tagged source, otherwise the job fails. If anything fails, nothing is deployed
 and the published page stays as it was.

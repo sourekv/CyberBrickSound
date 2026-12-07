@@ -31,8 +31,8 @@ Not started; recorded so the design does not block them.
 - **First install of a new module from the web page** (built 2026-12-07): flashing a blank module from Chrome or Edge,
   without PlatformIO (`web-install-design.md`). The box **New module** of the page; a local test page had installed an erased module. Open: a try from the published page and the remaining
   tests of the design (name and volume kept, cable pulled out, the version shown).
-- **A choice of firmwares on the web page, and a speaker test from it** (idea, 2026-12-05; not designed, nothing built). Today the page offers one
-  released firmware and **From a file...** (`firmware-release.md`). It could also offer older released versions of `engine_sets`, and test programs such
+- **Test programs on the web page, and a speaker test from it** (idea, 2026-12-05; not designed, nothing built). The page offers the released
+  versions of `engine_sets` to choose from and **From a file...** (`firmware-release.md`). It could also offer test programs such
   as `speaker_sweep` (`speaker-measurement.md`). **Warning: this way the module can be broken.** A firmware written over the link may not allow the
   next update over Bluetooth (or over the page's USB link) any more; then only the USB cable with PlatformIO brings the module back. Of the programs in
   this repository only `engine_sets` has the link to the page, so `speaker_sweep` or `test_tone` written from the page would certainly cut it off; a
@@ -45,7 +45,7 @@ Not started; recorded so the design does not block them.
 
   | Build | What it is | File size | Can be written over Bluetooth (from `engine_sets`) | Bluetooth afterwards | For the offer |
   |---|---|---|---|---|---|
-  | `engine_sets` | the module's firmware | 1.11 MB | yes, tried | yes, if the new version's link works | yes: released versions |
+  | `engine_sets` | the module's firmware | 1.11 MB | yes, tried | yes, if the new version's link works | done: released versions |
   | `speaker_sweep` | sweep for measuring the speaker | 0.28 MB | it fits; not tried | **no, cable only** | candidate, better as a command in `engine_sets` |
   | `test_tone` | 440 Hz tone, checks amplifier and speaker | 0.28 MB | it fits; not tried | **no, cable only** | candidate, better as a command in `engine_sets` |
   | `pulse_measure`, `uart_probe` | diagnostics of the input | 0.26, 0.28 MB | they fit; not tried | **no, cable only** | no: they report only on the USB serial port |
