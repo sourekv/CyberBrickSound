@@ -15,14 +15,7 @@ other documents describe what exists and link here for what is missing. Ideas th
 
 - **Current:** the current of the module with the receiver and with USB at the same time (the OR-ing diode D2), and at the final volume and speaker.
   57 mA idle and 105 mA at full throttle were measured earlier on the breadboard with `MASTER_VOLUME` 0.6 and the 40 mm speaker.
-- **MAX98357A at 22.05 kHz:** the datasheet does not list 22.05 kHz as a supported sample rate, yet the prototype
-  plays fine at it, and so does the bare chip on the first rev A shield (checked by ear on 2026-11-21, not measured).
-  Keep an eye on it in the long run; 44.1 kHz would be the fallback.
 - **Lower sockets** (option, open): 3.5 mm female strips with short pins would make the stack about 5 mm lower; try one pair first (`shield-pcb.md`, "lower sockets").
-
-## Sound features not done yet
-
-- Free transmitter controls for later sound functions: R3, K2..K4 (`controls.md`).
 
 ## Later (development outlook)
 
@@ -61,7 +54,9 @@ Not started; recorded so the design does not block them.
   | `engine_real` | a start-up and idle loop from a recording | 0.50 MB | it fits; not tried | **no, cable only** | no: the recording has an unknown licence and must not be published |
 
   To keep Bluetooth after any other build, the link to the page would have to be added to it first.
-- **Assigning the controls of the transmitter, by learning** (idea, noted 2026-11-25 and 2026-12-07; not designed, nothing built or measured): let the user
+- **Setting up the use of further channels** (idea, noted 2026-11-25 and 2026-12-07; not designed, nothing built or measured): which channel of the
+  transmitter does what in the module. Assigning the controls by learning, and later functions on the controls that are free today (R3, K2..K4,
+  `controls.md`). First of all: let the user
   give the starter (ignition) and the horn another channel or control from the web page. Today the throttle, the ignition and the horn are fixed in the
   firmware (the channels L3, L1 and R1 in `firmware/src/engine_sets/main.cpp`, their rest values and thresholds in `firmware/include/config.h`;
   `controls.md`). The receiver already sends all ten channels, so the CyberBrick configuration would not change. The firmware would keep the channel,
@@ -76,7 +71,6 @@ Not started; recorded so the design does not block them.
   "prototype" and the default setting. The firmware runs on the Zero, which can be moved between boards, so the ID belongs to the shield. Not worth it
   while the shield does not change in function: rev A and rev B do not differ in a way the firmware must know, so rev B gets none. Add it to the first
   revision whose pin assignment, gain or inputs differ; keep a free pin for it when that board is designed.
-- **A variant for a classic RC receiver** (between receiver and ESC), not needed for CyberBrick (`shield-pcb.md`).
 
 ## Done
 

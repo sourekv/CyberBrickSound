@@ -76,5 +76,5 @@ Based on the speaker measurement (`docs/speaker-measurement.md`: plays about 210
 
 ## Open questions and ideas
 
-Moved to `roadmap.md` ("Sound features not done yet" and "To check on hardware"). The start-up and stop sounds
+Moved to `roadmap.md`. The start-up and stop sounds
 once listed here exist now (synthesised, `start-stop-horn.md`).
