@@ -355,7 +355,7 @@ installing Chrome is enough. Tested so far only in Edge on Windows.
   "active" mark; the button "Activate" on any other row makes it the active set (the protocol keeps the old word: `@default`). Test only
   tries a set and does not change it; BOOT on the module does (it steps to the next set and remembers it). The small
   green dot is the set chosen on the module now. Renaming the active set keeps it the active one.
-- **On the module**: every set with its number, name, type and size, and the free space. "Test" chooses the set on
+- **Sound sets on the module**: every set with its number, name, type and size, and the free space. "Test" chooses the set on
   the module, it speaks the name and plays a demo of about 25 s (below; this was "Demo", and a separate "Play" that
   only spoke the name was dropped on 2026-11-15 because users could not tell the two apart), "Edit" and "Copy" open it in the editor, "Delete" removes it after a question. Folders the module skips
   (no number, a number used twice, no `set.json`) are marked. Every Test and every Play of a sound on the app has a Stop beside it (on the module it sends `@stop`; checked on the module on 2026-11-15: it stops a running demo).
