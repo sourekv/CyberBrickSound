@@ -31,8 +31,10 @@ def main():
         pg.mouse.move(0, 0); pg.wait_for_timeout(200)      # no button shown as under the mouse
         pg.locator("#secSets").screenshot(path=os.path.join(OUT, "03-list.png"))
         # the box Firmware as with an older module and a published version, whatever is really published today
-        pg.evaluate("""() => { info.fw = '0.1.0+444278e'; info.built = '2026-11-28';
-            published = { version: '0.2.0', git: 'bca53e2', built: '2026-11-29' }; renderFirmware(); }""")
+        pg.wait_for_timeout(2000)                           # the page's own look for the published version ends first
+        pg.evaluate("""() => { info.fw = '0.2.2+8a983af'; info.built = '2026-12-04';
+            versions = [{ version: '0.2.3', git: 'a715795', built: '2026-12-06' }, { version: '0.2.2' }, { version: '0.2.1' }];
+            published = versions[0]; showVersions(); renderFirmware(); }""")
         pg.locator("#secFw").screenshot(path=os.path.join(OUT, "06-firmware.png"))
         pg.locator("#setRows tr").first.get_by_text("Copy", exact=True).click(); pg.wait_for_timeout(2500)
         pg.locator("#secEdit").screenshot(path=os.path.join(OUT, "04-editor.png"))

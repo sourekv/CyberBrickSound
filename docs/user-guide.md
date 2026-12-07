@@ -87,7 +87,7 @@ With several modules, each one is told apart by its name over Bluetooth. Without
 address**, for example `CB SND-b6:34` (the same two bytes the flashing tool prints at the end of the address, `ac:27:6e:d2:b6:34`). You can
 give it your own name in front of that, for example `Tatra-b6:34`.
 
-The box **Module** shows the whole name. **Change** opens a panel with a field (1 to 8 letters, digits, `-` or `_`) and, under it, the whole name
+The box **Bluetooth name** shows the whole name. **Change** opens a panel with a field (1 to 8 letters, digits, `-` or `_`) and, under it, the whole name
 the module will have. **Write to the module** sends and stores the name at once over the open link; **Cancel** sends nothing and keeps the old name.
 **Default** removes your own name at once, so the module goes back to `CB SND-` and the end of its address.
 
@@ -103,7 +103,7 @@ such a module cannot remove its name; update its firmware first.
 Everything about the firmware is in the box **Firmware** above the list of sets: the version on the module, the published version and two buttons. The new
 firmware goes to the module over USB or over Bluetooth, whichever you are connected by:
 
-- **The published firmware:** the button **Update to ...** (highlighted when the published version is newer; otherwise it reads **Write ... again** or **Go
+- **The published firmware:** **Version** offers the last three released ones, the current one preselected, and the button **Update to ...** (highlighted when the published version is newer; otherwise it reads **Write ... again** or **Go
   back to ...**). Confirm, and the page loads the file, checks it and writes it; nothing is saved on the computer. It needs internet; as long as no version
   has been released, the box says so and the button is not there (`firmware-release.md`).
 - **A file of your own:** the button **From a file...**. Choose the file `firmware.bin` that `pio run -e engine_sets` makes

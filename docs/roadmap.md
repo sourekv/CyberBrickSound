@@ -56,7 +56,7 @@ The detail is in the document named at the end of each line.
   A speaker test and test programs from the page, the other half of the idea, are not planned: a test program has no link to the page,
   so only the USB cable would bring the module back.
 - **Bluetooth name: own name and the end of the module's address** (2026-12-06, released as firmware 0.2.3): `CB SND-b6:34`, or `<own name>-b6:34`;
-  the end of the address is the one the flashing tool prints. On the page the box **Module** with **Change** and **Default**; a new name is used after the
+  the end of the address is the one the flashing tool prints. On the page the box **Bluetooth name** with **Change** and **Default**; a new name is used after the
   module is switched off and on. The name with a space and a colon works on Windows with Chrome, so `CB_SND` is not needed (`user-guide.md`, `ble-link.md`).
 - **Solder stand, third iteration** (2026-11-23): the base with the grooves for rubber bands, two sockets and one loose insert for J1 (pins out: J1 on the Zero side, one pass; pins in: J1 on the opposite side, two passes), printed and works, both variants tried; the J1 pins have to be held in place by hand first and then the board is put into the stand (`shield-pcb.md`, `hardware/solder_stand/`).
 - **Choose the engine sound** (2026-11-14): the choice is left to the user; the candidates became the default sets of the sets app, with the shift sound in all
