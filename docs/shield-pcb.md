@@ -297,7 +297,7 @@ Zeros and speakers for the remaining boards, once the speaker type is chosen.
 - **Flashing with the servo cable plugged in must be safe** (requirement from the project owner, 2026-11-08): the module hangs on one cable and the V wire cannot be unplugged on its own. The OR-ing diode D2 stops the USB 5 V from flowing into the receiver, and the servo 5 V reaches the Zero's 5V pad (= USB VBUS) only through D2, about 0.3 V lower than USB, so normally nothing flows back into the computer either. The breadboard rule (never USB and V together) applies only to the prototype without D2. To check on the first boards: voltages and currents with USB and the receiver connected at the same time.
 - Power LED on the board (from the servo-port 5 V); the signal status is shown by the Zero's RGB LED in firmware.
 - No spare GPIO header in this iteration, to keep the scope small (see "Out of scope").
-- **The ESP32-S3-Zero sits in two 9-pin female socket strips (J3, J4), decided 2026-11-08.** It stays replaceable and can go back to the breadboard. Soldering it in only makes sense together with a single board that carries the ESP32-S3 itself (iteration 3, see "Out of scope").
+- **The ESP32-S3-Zero sits in two 9-pin female socket strips (J3, J4), decided 2026-11-08.** It stays replaceable and can go back to the breadboard. Soldering it in only makes sense together with a single board that carries the ESP32-S3 itself (dropped on 2026-12-07, `rejected-ideas.md`).
 - Servo input J1 stays a 3-pin right-angle pin header (male) for now; it mates with a female-to-female servo/Dupont cable to PWM4 (S4, data configuration) or PWM2 (pulse configuration). It is the only servo input. A female socket (so that a standard servo extension cable could be used) is left as a possible later change.
 - Speaker connector J2: JST SH 1.0 mm 2-pin, as used by the CyberBrick motor and button ports (confirmed by the project owner on 2026-11-08: the same connector as the CyberBrick motor port; no screw terminal, no dual footprint).
 - The amplifier is a bare MAX98357A chip on the board, **assembled by a PCB service** (the TQFN-16 package is not practical to hand-solder). No plug-in breakout module.
@@ -324,7 +324,7 @@ Also collected with all other open points in `roadmap.md`.
 
 ## Out of scope for this iteration
 
-- ESP32 module directly on the board without the Zero (iteration 3, only if size or cost demands it).
+- ESP32 module directly on the board without the Zero (dropped on 2026-12-07, `rejected-ideas.md`).
 - Further sound features beyond the current firmware.
 - **Future option: spare inputs.** A connector for the unused GPIOs (IO12, IO11, IO10 and GND) for later inputs, for example a switch for an engine-stop sound. It has to be a cable connector, because a plain vertical pin header beside the Zero is hard to plug into from above; for example a JST SH 1.0 mm or a right-angle header at a board edge. Added only if a use turns up; the right-hand column of the Zero is left free for it.
 
