@@ -4,14 +4,15 @@
 # (Actions > Pages > Run workflow).
 #
 # Firmware: only the tag named in firmware/RELEASE is built and put into web/firmware/ (the .bin and manifest.json,
-# tools/publish_firmware.py); the page downloads it from there. A change on main alone publishes no new firmware.
+# tools/publish_firmware.py) for the update from the page, and into web/firmware/install/ (tools/make_web_install.py,
+# with the default sets) for the first install of a new module. A change on main alone publishes no new firmware.
 # If the build fails, nothing is deployed and the published page stays as it was. docs/firmware-release.md
 name: Pages
 
 on:
   push:
     branches: [main]
-    paths: ["web/**", "firmware/RELEASE", "tools/publish_firmware.py", ".github/workflows/pages.yml"]
+    paths: ["web/**", "firmware/RELEASE", "tools/publish_firmware.py", "tools/make_web_install.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -65,9 +66,12 @@ jobs:
         env:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
-          pip install platformio==6.2.0
+          pip install platformio==6.2.0 numpy
           pio run -d release-src/firmware -e engine_sets
           python tools/publish_firmware.py release-src "$TAG" web/firmware
+          python release-src/tools/make_default_sets.py
+          pio run -d release-src/firmware -e engine_sets -t buildfs
+          python tools/make_web_install.py release-src web/firmware/install
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

@@ -91,7 +91,7 @@ the header of `speaker_box.scad`.
 | File | What it covers |
 |---|---|
 | `docs/roadmap.md` | everything open: next steps, checks on hardware, missing sound features, the development outlook |
-| `docs/web-install-design.md` | design (not built): the first install of a new module from the web page |
+| `docs/web-install-design.md` | design of the first install of a new module from the web page |
 | `docs/rejected-ideas.md` | ideas that were considered and dropped (shield, receiver link, sound, speaker box, USB audio), why, and what is used instead |
 
 ## Structure
@@ -113,7 +113,7 @@ A short map of every directory: `docs/contents.md`.
 
 ## Firmware
 
-Open `firmware/` in VS Code with the PlatformIO extension, or run `pio run -e <env> -t upload`. **A new module, step by step (the firmware, the default sets, the check): `docs/first-install.md`.**
+Open `firmware/` in VS Code with the PlatformIO extension, or run `pio run -e <env> -t upload`. **A new module needs none of this: the web page installs it (box New module), `docs/first-install.md`.**
 
 **Firmware version**: `FW_VERSION` in `firmware/include/version.h` (now 0.2.3), raised by hand for every release,
 which gets the git tag `v<version>`. At build time `firmware/version.py` adds the short hash of the commit (with

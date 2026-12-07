@@ -9,7 +9,7 @@ Where to start, by what you want to do. Every document is in English; the files 
 |---|---|
 | [Getting started from scratch](getting-started.md) | **start here**: the whole way from the parts to the engine sound in the truck |
 | [Soldering the shield and the printed stand](soldering.md) | J1, J3 and J4, both ways of fitting the servo header, the solder stand, pictures |
-| [First install by cable](first-install.md) | the firmware and the default sound sets on a new module |
+| [First install of a new module](first-install.md) | the firmware and the default sound sets on a new module |
 | [The shield board, rev A](shield-pcb.md) | the board that exists: schematic, parts to buy, ordering, connectors, first power-up |
 
 ## I want to drive it and change the sounds

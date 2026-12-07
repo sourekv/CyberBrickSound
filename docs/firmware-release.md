@@ -45,6 +45,8 @@ To withdraw a version, put the previous tag back into `firmware/RELEASE` (or rem
 `.github/workflows/pages.yml` reads the tag, checks out the tagged source, builds `engine_sets` and runs
 `tools/publish_firmware.py`, which puts into `web/firmware/` the file `engine_sets-<version>-<commit>.bin` and
 `manifest.json` (version, commit, build date, file name, size, CRC-32). The folder `web/` is then deployed as before.
+The same job then builds the default sets and the data partition of the tag and puts the files of the first install into
+`web/firmware/install/` (`tools/make_web_install.py`; the box **New module** of the page, `web-install-design.md`).
 The tag must be `v<FW_VERSION>` of the tagged source, otherwise the job fails. If anything fails, nothing is deployed
 and the published page stays as it was.
 

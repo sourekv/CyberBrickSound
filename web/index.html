@@ -119,6 +119,33 @@ details.guide li { margin-bottom: 4px; }
       receiver on and connect within 90 seconds (also again and again); the module says its PIN when you connect. If you changed something (wrote, deleted, renamed), the module restarts when you leave and Bluetooth stays off until the receiver is switched off and on again. USB works at any time.</div>
   </section>
 
+  <section id="secNew" class="hidden">
+  <details id="newModule">
+    <summary><strong>New module</strong> (first install on a blank ESP32-S3, over USB)</summary>
+    <p style="margin:10px 0 6px">Puts the firmware <strong id="newVersion"></strong> and the default sound sets on a new module.
+      For a module that already works, connect to it and use the box <strong>Firmware</strong>.</p>
+    <ul style="margin:0 0 10px; padding-left:20px">
+      <li>Only the <strong>ESP32-S3-Zero-N8R8</strong> (8 MB flash, 8 MB PSRAM). The basic Zero with 2 MB PSRAM does not work, and the
+        installer cannot tell them apart.</li>
+      <li class="warn">The install <strong>overwrites all sound sets</strong> on the module.</li>
+      <li>Connect the module with a USB-C data cable, press <strong>Install</strong> and choose its port. If no port appears: hold the
+        button <strong>B</strong>, press and release <strong>R</strong>, release <strong>B</strong>. Close other tabs and programs
+        that use the port.</li>
+      <li>When the dialog asks whether to <strong>erase the device</strong>, leave the box unticked. Erasing is not needed, and on a
+        used module it also removes its name and volume.</li>
+      <li>After the install unplug the module and plug it in again, then <strong>Connect over USB</strong>. USB alone gives no sound:
+        the amplifier is powered by the receiver.</li>
+    </ul>
+    <div id="newButton"><span class="hint">Loading the installer...</span></div>
+    <p class="hint" style="margin:10px 0 0">The firmware is free software, GNU GPL v3 or later:
+      <a id="newSource" target="_blank" rel="noopener">source of this version</a>,
+      <a href="https://github.com/sourekv/CyberBrickSound/blob/main/docs/firmware-licences.md" target="_blank" rel="noopener">libraries in it</a>,
+      <a href="https://github.com/sourekv/CyberBrickSound/blob/main/assets/samples/LICENSE-SAMPLES.md" target="_blank" rel="noopener">sounds of the default sets</a>.
+      The installer is <a href="https://github.com/esphome/esp-web-tools" target="_blank" rel="noopener">ESP Web Tools</a> (Apache 2.0),
+      loaded from unpkg.com when you open this box.</p>
+  </details>
+  </section>
+
   <section>
   <details class="guide" id="howto">
     <summary><strong>How to use</strong> (the steps, and what each button does)</summary>
@@ -1100,6 +1127,7 @@ async function connect(sim, ble) {
     transport = sim ? new MockTransport() : ble ? new BleTransport() : new SerialTransport();
     await transport.open();
     link = new Link(transport);
+    showNewModule(false);
     const mine = transport;                                  // a late event of an earlier connection must not end this one
     mine.onClose = () => { if (transport === mine) { log("disconnected", "warn"); disconnected(mine instanceof BleTransport); } };
     const v = await link.hello();
@@ -1132,11 +1160,13 @@ async function connect(sim, ble) {
     if (e.name === "NotFoundError") { setStatus("No port chosen.", "muted"); return; }
     log(e.message, "err"); setStatus(e.message, "err");
     if (transport) { const t = transport; transport = null; await t.close(); }
+    showNewModule(true);
   }
   finally { connectButtons(true); }
 }
 function disconnected(bleEnded) {
   transport = null; link = null;
+  showNewModule(true);
   endPin(null);
   $("btnConnect").classList.remove("hidden"); $("btnSim").classList.remove("hidden"); $("btnDisconnect").classList.add("hidden");
   if ("bluetooth" in navigator) $("btnBle").classList.remove("hidden");
@@ -1275,6 +1305,42 @@ async function writeFirmware(what, bytes, remark) {
     log("firmware, " + what + ", CRC " + hex8(crc32(bytes)) + ", written: " + r.ok, "ok");
     notify("Done: the firmware is written, the module restarts with it." + (ble ? " Switch the receiver off and on, then connect again." : ""));
   });
+}
+
+// ------------------------------------------------------------------ first install of a new module
+// ESP Web Tools writes a blank module through the chip's boot loader: firmware/install/ holds the five files and their
+// manifest (tools/make_web_install.py). The box is shown only where they are published and the browser has Web Serial,
+// and not while the page is connected (it would hold the port). The library is loaded only when the box is opened.
+const INSTALLER_LIB = "https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module";
+const INSTALL_MANIFEST = "firmware/install/manifest.json";
+let installable = false;
+function showNewModule(on) { $("secNew").classList.toggle("hidden", !(on && installable)); }
+async function checkInstallable() {
+  if (location.protocol === "file:" || !("serial" in navigator)) return;
+  try {
+    const r = await fetch(INSTALL_MANIFEST, { cache: "no-store" });
+    if (!r.ok) return;
+    const m = await r.json();
+    if (!/^\d+\.\d+\.\d+$/.test(m.version)) return;
+    $("newVersion").textContent = m.version;
+    $("newSource").href = "https://github.com/sourekv/CyberBrickSound/tree/v" + m.version;
+    installable = true;
+    showNewModule(!transport);
+  } catch (e) { log("install files: " + e.message, "err"); }
+}
+async function loadInstaller() {
+  if (!$("newModule").open || loadInstaller.started) return;
+  loadInstaller.started = true;
+  try {
+    await import(INSTALLER_LIB);
+    const el = document.createElement("esp-web-install-button");
+    el.setAttribute("manifest", INSTALL_MANIFEST);
+    el.innerHTML = '<button slot="activate" class="primary">Install</button>';
+    $("newButton").replaceChildren(el);
+  } catch (e) {
+    loadInstaller.started = false;
+    $("newButton").textContent = "The installer could not be loaded (" + e.message + "). Close and open this box to try again.";
+  }
 }
 
 // ------------------------------------------------------------------ the published firmware
@@ -2033,6 +2099,8 @@ async function save() {
 
 // ------------------------------------------------------------------ wiring
 $("btnConnect").onclick = () => connect(false);
+$("newModule").ontoggle = loadInstaller;
+checkInstallable();
 $("btnSim").onclick = () => connect(true);
 $("btnBle").onclick = () => connect(false, true);
 if (!("bluetooth" in navigator)) $("btnBle").classList.add("hidden");

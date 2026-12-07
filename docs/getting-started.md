@@ -17,9 +17,9 @@ transmitter --radio--> receiver in the model --S4 servo header (S, V, G)--> soun
 | By hand on the shield: **J1** (right-angle pin header 1x3), **J3, J4** (female socket strips 1x9, 8.5 mm tall) | `shield-pcb.md`, "Needed besides the board" |
 | **Servo cable**, 3 pins, female to female | from J1 to the receiver's S4 header |
 | **Speaker**, 4 Ohm (8 Ohm also works, a little quieter) with a JST SH 1.0 mm 2-pin cable | to J2; `speaker-measurement.md` |
-| A **USB-C data cable** (not a charge-only one) | for the first firmware |
+| A **USB-C data cable** (not a charge-only one) | for the first install |
 | Soldering iron, and the **printed solder stand** (optional but it makes J1, J3 and J4 easy) | `soldering.md` |
-| On the computer: **PlatformIO**, **Python 3 with numpy**, **Git**, and **Chrome or Edge** | `first-install.md` |
+| On the computer: **Chrome or Edge** | nothing else to install; `first-install.md` |
 
 ## 1. The board
 
@@ -35,7 +35,8 @@ With the printed stand, in one of two variants of fitting the servo header J1 (t
 
 ## 3. The firmware and the default sound sets
 
-Once, by cable: **`first-install.md`** (PlatformIO builds and writes `engine_sets`, then the default sets). After that sets, the volume
+Once, over the USB cable: on **https://sourekv.github.io/CyberBrickSound/** the box **New module**, button **Install**
+(**`first-install.md`**, also the way with PlatformIO). After that sets, the volume
 and a new firmware can also be changed from the web page over USB or Bluetooth.
 
 ## 4. The speaker
