@@ -12,12 +12,13 @@ sch = Path(__file__).resolve().parent.parent / "hardware" / "shield" / "shield.k
 with tempfile.TemporaryDirectory() as d:
     out = Path(d) / "n.net"
     subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadsexpr", "-o", str(out), str(sch)], check=True)
-    text = out.read_text()
+    text = out.read_text(encoding="utf-8")
 text = text[text.index("(nets"):]
 got = {}
-for blk in text.split("(net (code")[1:]:
+# \s+ everywhere: KiCad 10 writes every item of the netlist on its own line, earlier versions did not
+for blk in re.split(r"\(net\s+\(code", text)[1:]:
     name = re.search(r'\(name "([^"]*)"\)', blk).group(1).lstrip("/")
-    nodes = sorted(f"{r}.{p}" for r, p in re.findall(r'\(node \(ref "([^"]+)"\) \(pin "([^"]+)"\)', blk) if not r.startswith("#"))
+    nodes = sorted(f"{r}.{p}" for r, p in re.findall(r'\(node\s+\(ref\s+"([^"]+)"\)\s+\(pin\s+"([^"]+)"\)', blk) if not r.startswith("#"))
     if not name.startswith("unconnected") and nodes:
         got[name] = nodes
 want = N.nets()
@@ -27,4 +28,4 @@ for k in sorted(set(want) | set(got)):
         bad += 1
         print("DIFF", k, "\n  want", want.get(k), "\n  got ", got.get(k))
 print(f"{len(want)} nets intended, {len(got)} found, {bad} differences")
-sys.exit(1 if bad else 0)
+sys.exit(1 if bad or not got else 0)
