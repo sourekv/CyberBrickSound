@@ -46,7 +46,7 @@ A short map of the repository. What each document says is in the table in `READM
 |---|---|
 | `shield/` | KiCad project: schematic, board, DRC report |
 | `shield/fab/` | Manufacturing files: Gerbers, assembly files for JLCPCB and PCBWay, BOMs, the interactive BOM (`shield_ibom.html`) |
-| `speaker_box/` | The sealed speaker box: OpenSCAD source, STL files, the 3MF project, a Fusion 360 script |
+| `speaker_box/` | The sealed speaker box: OpenSCAD source, the 3MF project with the meshes of the 30 ml box, the 15 ml box and the cap (STL files are generated, not committed), a Fusion 360 script |
 | `solder_stand/` | The printed stand for soldering the sockets and J1 onto the shield |
 
 ## tools/
