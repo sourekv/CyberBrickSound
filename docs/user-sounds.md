@@ -353,8 +353,8 @@ installing Chrome is enough. Tested so far only in Edge on Windows.
   2026-11-15).
 - **Active set (2026-11-15, renamed from "default" on 2026-11-17)**: the row of the set the module starts with after power-up is tinted and has a green
   "active" mark; the button "Activate" on any other row makes it the active set (the protocol keeps the old word: `@default`). Test only
-  tries a set and does not change it; BOOT on the module does (it steps to the next set and remembers it). The small
-  green dot is the set chosen on the module now. Renaming the active set keeps it the active one.
+  tries a set and does not change it; BOOT on the module does (it steps to the next set and remembers it).
+  Renaming the active set keeps it the active one.
 - **Sound sets on the module**: every set with its number, name, type and size, and the free space. "Test" chooses the set on
   the module, it speaks the name and plays a demo of about 25 s (below; this was "Demo", and a separate "Play" that
   only spoke the name was dropped on 2026-11-15 because users could not tell the two apart), "Edit" and "Copy" open it in the editor, "Delete" removes it after a question. Folders the module skips
@@ -377,6 +377,12 @@ installing Chrome is enough. Tested so far only in Edge on Windows.
 - **Write to the module** writes only the changed WAVs and `set.json`; a new number or description renames the
   folder first, and a set changed to synth loses its `idle.wav` and `loaded.wav`.
 - **Copy** is the easy way to a new set: the starter, horn and shift come along and only the engine changes.
+- **A set as one file (2026-12-08)**: "Download" reads the files of a set and saves them as `<folder>.zip` (one folder inside, stored
+  without compression). "Upload a set" takes such a file, also one packed again with compression, checks it before anything is written
+  (one `set.json`, every sound the type needs, WAVs in the module's format) and writes it under its own number, or a free one if that
+  is taken; only a missing `name.wav` is filled in, with the spoken number. A write that fails removes the half set. The page does all of
+  it with the commands below; the firmware did not change.
+- The list shows the size of each set and its share of the memory for sets.
 - **Simulated module**: the same protocol inside the app, for trying the app without hardware. It holds the
   eight default sets from `web/demo_sets.js` (about 3.3 MB of base64, written by `tools/make_default_sets.py`, or alone
   with `--demo-only`; generated, not committed); without that file, two small demo sets with beeps. Changes live

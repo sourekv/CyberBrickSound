@@ -272,8 +272,6 @@ details.guide li { margin-bottom: 4px; }
         <tbody id="setRows"></tbody>
       </table>
     </div>
-    <div class="hint hidden" id="markHint" style="margin-top:6px"><span class="ok">&#9679;</span> the set the module has chosen now, for example after Test;
-      after the next power-up it starts with the <span class="defbadge">active</span> one again</div>
     <div class="row" style="margin-top:12px">
       <label for="volRange" style="min-width:5em"><strong>Volume</strong></label>
       <input id="volRange" type="range" min="0" max="100" step="5" style="flex:1;max-width:320px">
@@ -398,7 +396,7 @@ details.guide li { margin-bottom: 4px; }
 <script>
 "use strict";
 const RATE = 22050;
-const PAGE_VERSION = "2026-12-08 (a set as a ZIP file: Download and Upload a set; sizes in percent)";   // shown in the log, to tell a cached old page from a new one
+const PAGE_VERSION = "2026-12-08 c (active always marked on one set; no dot; an uploaded set without a spoken name gets its number)";   // shown in the log, to tell a cached old page from a new one
 const CHUNK = 3072;                       // bytes per @w line (4096 base64 characters, set_link.h)
 const SPEAKER_BOX_EQ = [                  // LAB_EQ (firmware/include/engine_lab_data.h): the 30 ml box, 40 mm speaker
   [1.10869112, -2.21738224, 1.10869112, -1.92739111, 0.928925821],
@@ -1217,6 +1215,8 @@ function share(bytes, total) { if (!(total > 0)) return ""; const p = Math.round
 function renderSets() {
   const tb = $("setRows");
   tb.textContent = "";
+  // the active set; if none is stored (or it is gone), the module starts with the first one it can play
+  const startFolder = (sets.find((s) => s.folder === info.default) || sets.find((s) => indexOf(s.folder) && s.json) || {}).folder;
   const seen = new Set();
   for (const s of sets) {
     const tr = document.createElement("tr"), idx = indexOf(s.folder), j = s.json;
@@ -1232,10 +1232,8 @@ function renderSets() {
     const part = share(s.bytes, +info.total);
     const cells = [idx || "-", j ? j.name || "" : "", type, kB(s.bytes) + (part ? " (" + part + ")" : ""), s.folder];
     for (const c of cells) { const td = document.createElement("td"); td.textContent = c; tr.appendChild(td); }
-    const isDef = s.folder === info.default;
+    const isDef = s.folder === startFolder;
     if (isDef) { tr.className = "isdef"; tr.children[1].insertAdjacentHTML("beforeend", ' <span class="defbadge" title="the active set: the module starts with it after power-up">active</span>'); }
-    // the dot only where it says something: a chosen set (after Test or BOOT) that is not the active one
-    if (s.folder === info.set && !isDef) tr.children[1].insertAdjacentHTML("beforeend", ' <span class="ok chosen" title="the module has this set chosen now; it starts with the active one">&#9679;</span>');
     if (note) tr.children[1].insertAdjacentHTML("beforeend", `<div class="warn hint">${note}</div>`);
     const td = document.createElement("td"); td.className = "actions";
     const btn = (label, fn, title) => { const b = document.createElement("button"); b.className = "small"; b.textContent = label; b.title = title || ""; b.onclick = fn; td.appendChild(b); td.appendChild(document.createTextNode(" ")); return b; };
@@ -1265,7 +1263,6 @@ function renderSets() {
     tr.appendChild(td);
     tb.appendChild(tr);
   }
-  $("markHint").classList.toggle("hidden", !tb.querySelector(".chosen"));
   { const known = info.volume !== undefined, v = known ? +info.volume : 60;
     $("volRange").value = v; $("volText").textContent = known ? v + " %" : "-";
     $("volRange").disabled = !known;                                   // an older firmware does not know @volume
@@ -1492,7 +1489,7 @@ function setFromZip(entries, fileName) {
   }
   let j;
   try { j = JSON.parse(new TextDecoder().decode(files.get("set.json"))); } catch (e) { throw new Error("set.json is broken"); }
-  const need = ["name.wav", "start.wav", "horn.wav", "shift.wav"];
+  const need = ["start.wav", "horn.wav", "shift.wav"];          // a missing name.wav is made from the number (uploadSet)
   if (j.type !== "synth") {
     if (Array.isArray(j.layers)) need.push(...j.layers.map((l) => String(l.file))); else need.push("idle.wav", "loaded.wav");
   }
@@ -1542,6 +1539,17 @@ async function uploadSet(bytes, fileName) {
   await guarded(async () => {
     const set = setFromZip(await unzip(bytes), fileName);
     const where = folderFor(set.source, set.json.name);
+    let spoken = "";
+    if (!set.files.has("name.wav")) {                            // no spoken name: the number of the set, as in the editor
+      const number = where.folder.slice(0, 2), b64 = window.NUMBER_NAMES && window.NUMBER_NAMES[number];
+      if (!b64) throw new Error("the set is not complete, missing: name.wav");
+      set.files.set("name.wav", wavBytes(await pcmFromBuffer(NAME_DEF(), b64dec(b64).slice().buffer)));
+      if (set.json.spoken_text) {                                // words of a recording that is not there
+        delete set.json.spoken_text;
+        set.files.set("set.json", new TextEncoder().encode(JSON.stringify(set.json, null, 1) + "\n"));
+      }
+      spoken = " It had no spoken name, so it says its number.";
+    }
     const names = [...set.files.keys()].sort((a, b) => (a === "set.json") - (b === "set.json"));   // set.json last
     const total = names.reduce((a, n) => a + set.files.get(n).length, 0);
     info = await link.info();
@@ -1560,7 +1568,8 @@ async function uploadSet(bytes, fileName) {
     }
     await link.bye();
     folder = where.folder;
-    const note = where.was ? ` Number ${where.was} was taken, so it is ${folder.slice(0, 2)}; if its spoken name says the number, change it with Edit.` : "";
+    const moved = !where.was ? "" : ` Number ${where.was} was taken, so it is ${folder.slice(0, 2)}` + (spoken ? "." : "; if its spoken name says the number, change it with Edit.");
+    const note = moved + spoken;
     log(`uploaded ${fileName} as ${folder} (${kB(total)}).${note}`, "ok");
     notify(`Done: the set ${folder} is on the module.${note}`);
   });
@@ -2429,11 +2438,14 @@ async function selftest() {
       await new Promise((r) => setTimeout(r, 500));
       check(info.default === folder && info.set === folder && transport.current === folder && button(row()).disabled,
             "Activate makes " + folder + " the active set and switches the module to it");
-      check(!document.querySelector("#setRows .chosen") && $("markHint").classList.contains("hidden"), "no dot while the chosen set is the active one");
       info.set = sets[0].folder; renderSets();                       // as after a Test of another set
       check(!button(row()).disabled, "the active set can be switched back to while another one is chosen");
-      check(document.querySelectorAll("#setRows .chosen").length === 1 && !$("markHint").classList.contains("hidden"),
-            "another chosen set gets the dot and its explanation");
+      check(document.querySelectorAll("#setRows .defbadge").length === 1 && row().querySelector(".defbadge"),
+            "Test of another set leaves the active mark where it is");
+      const kept = info.default; info.default = "-"; renderSets();
+      check(document.querySelector("#setRows tr .defbadge") === document.querySelector("#setRows .defbadge") && document.querySelectorAll("#setRows .defbadge").length === 1,
+            "with no active set stored, the first set is marked");
+      info.default = kept;
       stopPlay();
     }
 
@@ -2451,6 +2463,9 @@ async function selftest() {
       const refusedZip = async (list) => (await uploadSet(zipStore(list), "x.zip")) === null && sets.length === before;
       check(await refusedZip(entries.filter((e) => !e.name.endsWith("set.json"))), "a ZIP without set.json is refused");
       check(await refusedZip(entries.filter((e) => !e.name.endsWith("start.wav"))), "an incomplete set is refused");
+      const nameless = await uploadSet(zipStore(entries.filter((e) => !e.name.endsWith("name.wav"))), first + ".zip");
+      check(!!nameless && parseModuleWav(await link.get(`/sets/${nameless}/name.wav`)).length > 4000, "a set without a spoken name gets its number: " + nameless);
+      if (nameless) await removeSet(nameless);
       check(await refusedZip(entries.map((e) => e.name.endsWith("start.wav") ? { name: e.name, data: new Uint8Array(100) } : e)), "a sound in a wrong format is refused");
       const bytes = new TextEncoder().encode("abc".repeat(200));
       const packed = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());

@@ -16,7 +16,7 @@ Where to start, by what you want to do. Every document is in English; the files 
 
 | Document | What you find there |
 |---|---|
-| [User guide of the web app](user-guide.md) | the app at https://sourekv.github.io/CyberBrickSound/: test, copy, edit and write sound sets, with pictures |
+| [User guide of the web app](user-guide.md) | the app at https://sourekv.github.io/CyberBrickSound/: test, copy, edit, write, download and upload sound sets, with pictures |
 | [Controls](controls.md) | what each control of the transmitter does, all sound effects, power-up order |
 | [Set up CyberBrick to work with the module](cyberbrick-setup.md) | import the json, send it to the transmitter and the receiver, check that it works |
 | [CyberBrick app configurations](cyberbrick-config/README.md) | the configuration to import into the app |
@@ -42,7 +42,7 @@ Where to start, by what you want to do. Every document is in English; the files 
 |---|---|
 | [Roadmap](roadmap.md) | everything that is still open |
 | [Rejected ideas](rejected-ideas.md) | what was considered and dropped, and why |
-| [First install from the web page](web-install-design.md) | design, not built: flashing a new module from the browser |
+| [First install from the web page](web-install-design.md) | built: flashing a new module from the browser |
 | [Next revisions of the board](shield-pcb-rev-b.md) | rev B (recommended for a new build, not manufactured yet) and ideas; may be out of date |
 | [Price comparison of assembled boards](shield-cost-comparison.md) | PCBWay and JLCPCB (rev A), AISLER (rev B) |
 | [Ideal against ordered parts](shield-bom-compare.md) | the differences between the full and the ordered bill of materials |
