@@ -103,7 +103,7 @@ such a module cannot remove its name; update its firmware first.
 Everything about the firmware is in the box **Firmware** above the list of sets: the version on the module, the published version and two buttons. The new
 firmware goes to the module over USB or over Bluetooth, whichever you are connected by:
 
-- **The published firmware:** **Version** offers the last three released ones, the current one preselected, and the button **Update to ...** (highlighted when the published version is newer; otherwise it reads **Write ... again** or **Go
+- **The published firmware:** **Version** offers the last three released ones, the latest one preselected, and the button **Update to ...** (highlighted when the published version is newer; otherwise it reads **Write ... again** or **Go
   back to ...**). Confirm, and the page loads the file, checks it and writes it; nothing is saved on the computer. It needs internet; as long as no version
   has been released, the box says so and the button is not there (`firmware-release.md`).
 - **A file of your own:** the button **From a file...**. Choose the file `firmware.bin` that `pio run -e engine_sets` makes

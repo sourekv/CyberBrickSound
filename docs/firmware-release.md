@@ -9,7 +9,7 @@ Version 0.2.2 (the spoken PIN, `ble-link.md`) was released on 2026-12-04: the co
 recordings; of the clean build `0.2.2+8a983af` only the start and the reported version were checked before the tag.
 Version 0.2.3 (the Bluetooth name: own name or `CB SND` plus the end of the address, the page's box Module with Default) was released on 2026-12-06 after the owner had tried the build on a module.
 
-The web page offers the last three released versions for download, the current one preselected (0.2.0 was removed from the page on 2026-12-07). The user connects, sees the version on the module and
+The web page offers the last three released versions for download, the latest one preselected (0.2.0 was removed from the page on 2026-12-07). The user connects, sees the version on the module and
 the published one in the box **Firmware**, presses **Update to ...** and confirms; the page downloads the file, checks its
 size and CRC and sends it over the link in use (`ble-link.md`, "Firmware update over the link"). Nothing is saved on the
 computer and nothing is written without the question. With the same version on the module the button reads **Write ...
