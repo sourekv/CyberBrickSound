@@ -51,8 +51,8 @@ Not started; recorded so the design does not block them.
 The detail is in the document named at the end of each line.
 
 - **A sound set as one file** (2026-12-08): **Download** saves a set from the module as a ZIP, **Upload a set** adds one, over USB or
-  Bluetooth, with no change of the firmware; the list shows each set's share of the memory (`user-guide.md`). Tried with the simulated
-  module only.
+  Bluetooth, with no change of the firmware; the list shows each set's share of the memory (`user-guide.md`). Tried on a real
+  module by the owner (2026-12-08).
 - **First install of a new module from the web page** (2026-12-07): the box **New module**, no PlatformIO needed; an erased module was
   installed with a local test page and plays (`web-install-design.md`, `first-install.md`).
 - **A choice of firmwares on the web page** (2026-12-07): the last three released versions in the box **Firmware** (`firmware-release.md`).
