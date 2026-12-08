@@ -38,9 +38,9 @@ the power LED lit on the board means the servo cable is turned round. More in `g
 
 - A computer with **Chrome or Edge** (version 89 or newer; Windows, macOS, Linux or ChromeOS). Safari, Firefox and
   browsers on phones and tablets have no Web Serial, so the app cannot reach the module there.
-- The module with the **`engine_sets` firmware**, connected to the computer with a USB-C cable. A new module gets the firmware and the
+- The module with the **`engine_sets` firmware**, connected to the computer with a USB-C cable or over Bluetooth. A new module gets the firmware and the
   default sets first: `first-install.md`.
-- Open `web/index.html` in the browser (from disk, or from a web server when the project publishes it).
+- Open the app: **https://sourekv.github.io/CyberBrickSound/** (or `web/index.html` from disk).
 
 ## The steps
 
@@ -54,7 +54,7 @@ make your own. 5. **Write** it to the module.
 ![Start of the app](guide/02-start.png)
 
 Press **Connect over USB** and choose the module's USB port in the browser's list (on Windows it is named like
-"USB Serial Device (COM5)"). When it works the line next to the button reads "Connected, firmware 0.1.0+..., built
+"USB Serial Device (COM5)"). When it works the line next to the button reads "Connected, firmware 0.2.3+..., built
 ..." and the list of sets appears. The firmware version is in the box **Firmware**.
 
 **Over Bluetooth** (without a cable, with the module in the model): switch the receiver on, press **Connect over Bluetooth**
@@ -76,7 +76,7 @@ number of the set it starts with: that is normal.
 
 ### Volume of the whole module
 
-The slider **Volume** above the list of sets sets the overall loudness of the module (0 to 100 %, steps of 5). It is kept in the module (not in
+The slider **Volume** under the list of sets sets the overall loudness of the module (0 to 100 %, steps of 5). It is kept in the module (not in
 the sets; it stays when sets are written), and 60 % is the level the module had before the volume could be set. It acts on the whole sound: engine,
 starter, horn and shift; the spoken names and the PIN are at full level already, so they follow it only downwards. You hear a change with the next
 **Test**. Each set also has its own **Level** in the editor (loudness of that set relative to the others).

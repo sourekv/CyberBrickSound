@@ -1,6 +1,6 @@
 # Roadmap: what is open
 
-Status: 2026-12-07. The one place for everything that is still open: decisions, checks on hardware and the plans for
+Status: 2026-12-08. The one place for everything that is still open: decisions, checks on hardware and the plans for
 later. What has been done is in the short list at the end ("Done"), with a pointer to the document that describes it. The
 other documents describe what exists and link here for what is missing. Ideas that were dropped, with the reasons (among them Wi-Fi for the sets and the firmware, in favour of Bluetooth), are in
 `rejected-ideas.md`.

@@ -11,13 +11,15 @@ engine stop and horn. It never touches the original signal path: if the module f
 
 ## Status
 
-State of 2026-11-26; what is still open: `docs/roadmap.md`.
+State of 2026-12-08; what is still open: `docs/roadmap.md`.
 
 - **The shield board works** (2026-11-21): the first assembled rev A board with a Waveshare ESP32-S3-Zero-N8R8-M and
   the firmware `engine_sets`; USB and the receiver may be connected at the same time. All five assembled boards play (2026-12-05).
 - **Sound sets**: eight default sets on the module, and a web app that tests, writes and renames them, sets the volume
   and updates the firmware, over USB or Bluetooth (2026-11-22); a set can be downloaded and uploaded as one ZIP file
   (2026-12-08).
+- **A new module** gets the firmware and the default sets from the web page, no PlatformIO needed (2026-12-07); the released
+  firmware is 0.2.3.
 - **Prototype** on a breadboard in the truck before it: MAX98357A module, 40 mm 4 Ohm speaker
   in a printed 30 ml sealed box, with a speaker EQ tuned for the box (2026-11-07).
 - **Channel data link works** (2026-11-06): about 27 frames per second, no checksum errors; ignition, starter,
@@ -64,6 +66,11 @@ New here? **`docs/getting-started.md`** goes from the parts to the engine sound 
 | `docs/cyberbrick-code/README.md` | the MicroPython snippets for the receiver (`uart_forward.py`, `blink_test.py`), test wiring and results |
 | `docs/bringup.md` | bring-up of the prototype: measurements on the receiver, breadboard wiring, test order, the USB power rule |
 | `docs/start-stop-horn.md` | engine start, stop and horn: the current design and the earlier notes |
+| `docs/user-guide.md` | guide to the web app, with pictures |
+| `docs/getting-started.md` | from the parts to the engine sound in the truck |
+| `docs/first-install.md` | first install of a new module, from the web page or with PlatformIO |
+| `docs/cyberbrick-setup.md` | setting up CyberBrick to work with the module |
+| `docs/ble-link.md` | the Bluetooth link: PIN, name, firmware update |
 
 **Hardware**
 
@@ -85,6 +92,7 @@ the header of `speaker_box.scad`.
 | `docs/sound-research.md` | engine sound research: constraints of a small speaker, approaches tried, speaker-tuned candidates, lessons |
 | `docs/audio-simulation/README.md` | rendered previews of the engine sounds (`engine_lab` candidates and earlier firmware) |
 | `docs/user-sounds.md` | user-changeable sound sets: the set format, what a sample must meet, the web app and its USB protocol |
+| `docs/layers-design.md` | sets with loops recorded at several engine speeds |
 | `assets/samples/LICENSE-SAMPLES.md` | origin and licence of every sound (CC0 recordings, synthesised sounds, voice prompts) |
 
 **Plans and decisions**
@@ -93,6 +101,8 @@ the header of `speaker_box.scad`.
 |---|---|
 | `docs/roadmap.md` | everything open: next steps, checks on hardware, missing sound features, the development outlook |
 | `docs/web-install-design.md` | design of the first install of a new module from the web page |
+| `docs/firmware-release.md` | releasing a firmware version that the web page offers |
+| `docs/firmware-licences.md` | licences of what is compiled into the published firmware |
 | `docs/rejected-ideas.md` | ideas that were considered and dropped (shield, receiver link, sound, speaker box, USB audio), why, and what is used instead |
 
 ## Structure
@@ -100,7 +110,7 @@ the header of `speaker_box.scad`.
 A short map of every directory: `docs/contents.md`.
 
 - `firmware/` - PlatformIO (Arduino) project; pins and all tunable constants in `firmware/include/config.h`
-- `web/index.html` - the PC tool for the sound sets, also online at https://sourekv.github.io/CyberBrickSound/ (GitHub Pages): open it in Chrome or Edge, connect the module over USB
+- `web/index.html` - the PC tool for the sound sets, also online at https://sourekv.github.io/CyberBrickSound/ (GitHub Pages): open it in Chrome or Edge, connect the module over USB or Bluetooth
 - `tools/` - Python and C++ helpers: sound generation and rendering (`engine_lab.py`, `speaker_model.py`), header
   generators, the speaker-measurement analysis, the shield PCB generators and checks, host tests
 - `assets/samples/` - the CC0 recordings and derived loops (`LICENSE-SAMPLES.md`)

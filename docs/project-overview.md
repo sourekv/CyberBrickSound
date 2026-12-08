@@ -2,8 +2,19 @@
 
 All documents, grouped by what you want to do: [documentation index](README.md).
 
-Status: 2026-11-26. The current firmware is `engine_sets`; it runs on the first rev A shield board (JLCPCB, delivered 2026-11-20, working since 2026-11-21; the other four boards of the order play since 2026-12-05). The breadboard prototype before it ran in the truck with the earlier `engine_lab` firmware. `engine_sets` has
-sound sets, a web page that manages them over USB or Bluetooth, the firmware update and the volume from the page. This page describes the current state; what is open is in `roadmap.md`.
+Status: 2026-12-08. The current firmware is `engine_sets`; it runs on the first rev A shield board (JLCPCB, delivered 2026-11-20, working since 2026-11-21; the other four boards of the order play since 2026-12-05). The breadboard prototype before it ran in the truck with the earlier `engine_lab` firmware. `engine_sets` (released version 0.2.3) has
+sound sets, and a web page that manages them over USB or Bluetooth (a set can be downloaded and uploaded as one ZIP file), updates the
+firmware, sets the volume and the Bluetooth name, and installs a new module. This page describes the current state; what is open is in `roadmap.md`.
+
+## What the module does
+
+- Engine sound that follows the throttle, with a virtual gearbox and a shift sound; no shifting in reverse.
+- Starter, engine stop and horn from the transmitter.
+- Exchangeable sound sets: eight on a new module, your own can be made, and a set can be passed on as one file.
+- BOOT on the module steps through the sets and speaks their names.
+- Setting up in the browser (Chrome or Edge), over USB or Bluetooth: sets, overall volume, Bluetooth name, firmware update.
+- A new module is installed from the web page.
+- One servo cable to the receiver for power and data; the original signal path of the model is not touched.
 
 ## Goal
 
@@ -109,8 +120,9 @@ The constraints that decided everything:
 - Gearbox logic: simulated with `tools/test_gearbox.cpp` (it shifts as designed).
 - Dimensions of the shield: hole spacing 23.0 x 24.0 mm, confirmed from the official CAD model of the receiver (`shield-pcb.md`).
 
-**Not yet checked on hardware:** the shield boards (none made yet) and a few details of the sound; the list is in
-`roadmap.md` "To check on hardware".
+**On the shield boards:** all five assembled rev A boards play (the first since 2026-11-21, the other four since 2026-12-05).
+
+**Not yet checked on hardware:** the list is in `roadmap.md`, "Next" and "To check on hardware".
 
 ## What is open
 

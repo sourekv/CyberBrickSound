@@ -349,7 +349,7 @@ installing Chrome is enough. Tested so far only in Edge on Windows.
 
 - **User guide (2026-11-15):** `user-guide.md`, with pictures made by `tools/make_guide_images.py` (always the light
   look, whatever the system's colour setting is) and a panel "How to use" at the top of the app. The firmware
-  version shows in the connection line and under the list (both confirmed on the real module by the owner,
+  version showed in the connection line and under the list (today in the box Firmware) (both confirmed on the real module by the owner,
   2026-11-15).
 - **Active set (2026-11-15, renamed from "default" on 2026-11-17)**: the row of the set the module starts with after power-up is tinted and has a green
   "active" mark; the button "Activate" on any other row makes it the active set (the protocol keeps the old word: `@default`). Test only
@@ -387,7 +387,7 @@ installing Chrome is enough. Tested so far only in Edge on Windows.
   eight default sets from `web/demo_sets.js` (about 3.3 MB of base64, written by `tools/make_default_sets.py`, or alone
   with `--demo-only`; generated, not committed); without that file, two small demo sets with beeps. Changes live
   only until the app is closed. `index.html#selftest` runs an automatic test against the two small demo sets
-  (13 checks, all passing on 2026-11-14 in Edge).
+  (`python tools/run_page_selftest.py`).
 
 - **Spoken name** (the first row among the sounds, with a panel, 2026-11-29): **Change** opens a panel; write the
   words and **Convert to speech** (or record, or choose a file, or the number only), then **Use in this set** puts the
@@ -441,7 +441,7 @@ full).
 | Command | Answer |
 |---|---|
 | `@hello` | `@ok cbsound 1` |
-| `@info` | `@ok free=<bytes> total=<bytes> set=<folder or -> psram=<bytes> fw=<version> built=<date> layers=1 fwupdate=1 volume=<0..100> name=<own name or empty> addr=<end of the address, b6:34> auth=<no, need, ok> default=<folder or ->`; the app shows the firmware version under the list and marks the active set; `layers=1` the firmware plays layered sets, `fwupdate=1` it takes a firmware update, `volume` the overall volume in percent, `name` the name of the module, `auth` whether a PIN is needed (Bluetooth only) |
+| `@info` | `@ok free=<bytes> total=<bytes> set=<folder or -> psram=<bytes> fw=<version> built=<date> layers=1 fwupdate=1 volume=<0..100> name=<own name or empty> addr=<end of the address, b6:34> auth=<no, need, ok> default=<folder or ->`; the app shows the firmware version in the box Firmware and marks the active set; `layers=1` the firmware plays layered sets, `fwupdate=1` it takes a firmware update, `volume` the overall volume in percent, `name` the name of the module, `auth` whether a PIN is needed (Bluetooth only) |
 | `@auth <pin>` | `@ok`, or `@err wrong pin`; over Bluetooth the first command of a link, until then only `@hello` and `@info` are answered; three wrong PINs give `@err locked` until the next power-up. Over USB it is not needed |
 | `@name <text>` | `@ok restart ...`; the own name of the module (1 to 8 letters, digits, `-`, `_`), kept in NVS, used in the Bluetooth name `<name>-<end of the address>` after the next start. Without `<text>` the own name is removed and the name is `CB SND-<end of the address>`. Up to firmware 0.2.2: `CBSound-<name>`, an empty name was refused |
 | `@volume <0..100>` | `@ok`; the overall volume in percent (60 = the level before it could be set), kept in NVS, heard when the session ends |
@@ -464,9 +464,8 @@ first command until `@bye`, `@select` or 3 s without a command) the engine is si
 firmware writes no log lines. When a session that changed files ends, the module scans `/sets` again and reloads
 the current set without speaking its name; a set that is gone gives way to the first one.
 
-Still to check on the module: that opening the port from the browser does not reset the Zero (the app retries
-`@hello` for about 8 s, so a reset would only cost time), the transfer speed, and writing while the module runs
-from the receiver.
+The app retries `@hello` for about 8 s, because opening the port may restart the module. Transfer speeds over Bluetooth are in
+`ble-link.md`.
 
 ## Trying it (step 1)
 

@@ -34,7 +34,7 @@ otherwise the page may connect again within the 90 seconds.
   sets (the seven default sets are 2 MB, a layered set 0.5 MB). Writing and the firmware update were timed later: see below.
 - The firmware of 1.1 MB went over this link in 59 s (18 kB/s), see "Firmware update over the link".
 
-## What is open (state 2026-11-22)
+## What was open after the first prototype (state 2026-11-22, history)
 
 Everything the first prototype lacked is done or decided: the PIN, the name, the window of 3 minutes after the power-up, leaving the
 session (restart after a change), writing sets and the firmware update. What stays open:
@@ -58,7 +58,7 @@ session (restart after a change), writing sets and the firmware update. What sta
   PIN four two seven one." Nothing to remember or to write down, only someone standing at the model hears it, and with
   several modules each says its own name and PIN. The page asks for it after connecting. (A fixed PIN set over USB
   could be a fallback.)
-- **Open:** how the spoken digits are made (the numbers of the sets are spoken from `number_names.js`; digits would need
+- **Open at that time (since settled, see below):** how the spoken digits are made (the numbers of the sets are spoken from `number_names.js`; digits would need
   the same, as short clips in the firmware or as spoken numbers), the length of the PIN (4 digits is enough against
   someone passing by, the service is up for minutes only), a limit on wrong PINs (for example 3, then the service
   closes), and what happens when the module is mute.
@@ -67,7 +67,7 @@ session (restart after a change), writing sets and the firmware update. What sta
 
 USB remains the basic and the backup way: the same protocol, no PIN, `pio` as before. It is also the way to the first
 flash and the rescue when a firmware does not start (the bootloader is in the chip's ROM), and the way back after a
-firmware update over Bluetooth into the other app slot. The normal `engine_sets` does not contain Bluetooth.
+firmware update over Bluetooth into the other app slot.
 
 ## The prototype with name and PIN (2026-11-22)
 
@@ -233,7 +233,7 @@ firmware of the module did not have to change. How a version is released: `firmw
 
 `@volume <0..100>` sets the volume of the whole module in percent, kept in NVS (the key `volume`, default 60 = the old fixed `MASTER_VOLUME` 0.6); `@info` reports
 `volume=`. It scales the engine, starter, horn and shift (`masterVol` in `engine_sets/main.cpp`); the spoken names and the PIN digits are at full level already and follow it only
-downwards (`voiceGain`). It takes effect when the session ends (the next Test). The page has the slider "Volume" above the list of sets.
+downwards (`voiceGain`). It takes effect when the session ends (the next Test). The page has the slider "Volume" under the list of sets.
 Tried on the real module (2026-11-22): the firmware with the volume (`0.1.0+70170d2`) was sent over Bluetooth with the page's Update firmware, the slider then worked. With an older firmware, whose `@info` has no `volume=`, the page greys the slider out.
 
 ## Why Bluetooth rather than Wi-Fi (the original considerations, 2026-11-18)
