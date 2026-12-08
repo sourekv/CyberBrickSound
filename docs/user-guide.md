@@ -117,7 +117,8 @@ the module stay. Nothing is written without your confirmation. If a new firmware
 
 ![The sets on the module](guide/03-list.png)
 
-Each row is one set: its number (the order of the BOOT button), name, type, size and folder. Under the list: the used
+Each row is one set: its number (the order of the BOOT button), name, type, size (with the share of the
+module's memory for sets it takes) and folder. Under the list: the used
 and free memory of the module (about 4.6 MB of sounds in all).
 
 | Button | What it does |
@@ -127,12 +128,16 @@ and free memory of the module (about 4.6 MB of sounds in all).
 | **Activate** | Makes this the **active** set, the one the module **starts with** after power-up (the row is tinted and has the green "active" mark), and switches the module to it at once: it says the name. On the active set the button is greyed only while the module also has that set chosen. The BOOT button on the module also steps to the next set and makes it the active set. |
 | **Edit** | Opens the set in the editor to change it in place. |
 | **Copy** | Opens a copy as a new set, the easy start for your own: the starter, the horn and the shift sound come along and you change only the engine. |
+| **Download** | Saves the set as one ZIP file (its sounds and `set.json`) on the computer: a backup, or to give it to someone. |
 | **Delete** | Removes the set from the module after a question. It cannot be undone. |
+| **Upload a set** | Adds a set from a ZIP file made by **Download** (or packed by you: one folder with `set.json` and its sounds). Nothing is overwritten: if the number is taken, the set gets a free one. Its spoken name is a recording and stays as it was; if it says the old number, change it (section 4). |
 | **New empty set** | A set from nothing (you have to give it every sound). |
 | **Refresh** | Reads the module again. |
 
 A small green dot after a name appears only when the set chosen on the module right now is **not** the active one, for example after **Test**; a line under
 the list then explains it. After the next power-up the module starts with the active set again.
+
+**Download** and **Upload a set** work over USB and over Bluetooth; over Bluetooth they take longer.
 
 ## 3. Your own set
 

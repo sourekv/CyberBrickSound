@@ -175,6 +175,9 @@ details.guide li { margin-bottom: 4px; }
       <li><strong>Spoken name:</strong> what the module says for a set is its number by default. For your own words press
         <strong>Change</strong>, write them, press <strong>Convert to speech</strong> (or record them, or choose a file) and then
         <strong>Use in this set</strong>. They go to the module with <strong>Write to the module</strong>.</li>
+      <li><strong>Download</strong> saves a set as one ZIP file (its sounds and <code>set.json</code>), as a backup or to give to
+        someone. <strong>Upload a set</strong> adds a set from such a file; if its number is taken, it gets a free one. Both work
+        over USB and over Bluetooth (slower).</li>
       <li><strong>Write to the module</strong> writes only what you changed. <strong>Delete</strong> removes a set after a
         question; it cannot be undone.</li>
     </ul>
@@ -259,7 +262,7 @@ details.guide li { margin-bottom: 4px; }
   <section id="secSets" class="hidden">
     <div class="row" style="justify-content:space-between">
       <h2 style="margin:0">Sound sets on the module</h2>
-      <div class="row"><button id="btnRefresh" class="small">Refresh</button><button id="btnNew" class="small">New empty set</button></div>
+      <div class="row"><button id="btnRefresh" class="small">Refresh</button><button id="btnUpload" class="small" title="add a set from a ZIP file (as made by Download); nothing on the module is overwritten">Upload a set...</button><button id="btnNew" class="small">New empty set</button><input id="zipFile" type="file" accept=".zip" class="hidden"></div>
     </div>
     <div id="readProgText" class="progtext"></div>
     <div class="progress hidden" id="readProg"><div id="readBar"></div></div>
@@ -395,7 +398,7 @@ details.guide li { margin-bottom: 4px; }
 <script>
 "use strict";
 const RATE = 22050;
-const PAGE_VERSION = "2026-11-30 e (the editor in panels, its title on two lines: Sound set and the folder)";   // shown in the log, to tell a cached old page from a new one
+const PAGE_VERSION = "2026-12-08 (a set as a ZIP file: Download and Upload a set; sizes in percent)";   // shown in the log, to tell a cached old page from a new one
 const CHUNK = 3072;                       // bytes per @w line (4096 base64 characters, set_link.h)
 const SPEAKER_BOX_EQ = [                  // LAB_EQ (firmware/include/engine_lab_data.h): the 30 ml box, 40 mm speaker
   [1.10869112, -2.21738224, 1.10869112, -1.92739111, 0.928925821],
@@ -1091,7 +1094,7 @@ let link = null, transport = null, sets = [], info = {}, editor = null;
 
 function setStatus(text, cls) { const s = $("connStatus"); s.textContent = text; s.className = "status " + (cls || "muted"); }
 function busy(on) {
-  for (const id of ["btnRefresh", "btnNew", "btnSave", "btnFw", "btnFwOnline", "fwVersion"]) $(id).disabled = on;
+  for (const id of ["btnRefresh", "btnUpload", "btnNew", "btnSave", "btnFw", "btnFwOnline", "fwVersion"]) $(id).disabled = on;
   for (const b of document.querySelectorAll("#setRows button")) b.disabled = on || b.dataset.never === "1";
 }
 async function guarded(fn) {
@@ -1208,6 +1211,8 @@ async function refresh() {
 
 function kB(n) { return n >= 1048576 ? (n / 1048576).toFixed(2) + " MB" : n < 1024 ? n + " B" : Math.round(n / 1024) + " kB"; }
 function indexOf(folder) { return /^\d\d/.test(folder) ? folder.slice(0, 2) : null; }
+// the share of the module's memory for sets that a set takes
+function share(bytes, total) { if (!(total > 0)) return ""; const p = Math.round(bytes / total * 100); return p < 1 ? "<1 %" : p + " %"; }
 
 function renderSets() {
   const tb = $("setRows");
@@ -1224,7 +1229,8 @@ function renderSets() {
     const layered = j && j.type !== "synth" && Array.isArray(j.layers);
     const type = j ? (j.type === "synth" ? "synth: " + (j.synth === "pulse" ? "old synth" : j.preset || "") : "sample" + (layered ? ", " + j.layers.length + " layers" : "")) : "?";
     if (layered && info.layers !== "1") note = "this firmware does not play layers: it skips the set (update the firmware)";
-    const cells = [idx || "-", j ? j.name || "" : "", type, kB(s.bytes), s.folder];
+    const part = share(s.bytes, +info.total);
+    const cells = [idx || "-", j ? j.name || "" : "", type, kB(s.bytes) + (part ? " (" + part + ")" : ""), s.folder];
     for (const c of cells) { const td = document.createElement("td"); td.textContent = c; tr.appendChild(td); }
     const isDef = s.folder === info.default;
     if (isDef) { tr.className = "isdef"; tr.children[1].insertAdjacentHTML("beforeend", ' <span class="defbadge" title="the active set: the module starts with it after power-up">active</span>'); }
@@ -1254,6 +1260,7 @@ function renderSets() {
     if (inUse) { bd.disabled = true; bd.dataset.never = "1"; }
     btn("Edit", () => openSet(s.folder, false));
     btn("Copy", () => openSet(s.folder, true), "a new set made from this one");
+    btn("Download", () => downloadSet(s.folder), "save this set as a ZIP file on the computer");
     btn("Delete", () => removeSet(s.folder));
     tr.appendChild(td);
     tb.appendChild(tr);
@@ -1429,6 +1436,137 @@ async function updateFromPublished() {
     finally { $("fwProgText").textContent = ""; }
   });
   if (bytes && link) await writeFirmware(`version ${m.version}+${m.git}`, bytes, firmwareOffer(info.fw, m).remark);
+}
+
+// ------------------------------------------------------------------ a set as one ZIP file
+// The ZIP holds the folder of the set with its files as they are on the module (WAV and set.json). Written without
+// compression (the sounds hardly compress); read with or without it, so a set packed again by the user works too.
+function zipStore(entries) {
+  const parts = [], dir = [], enc = new TextEncoder();
+  const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [...u16(v & 0xFFFF), ...u16(v >>> 16)];
+  let offset = 0;
+  for (const e of entries) {
+    const name = enc.encode(e.name), crc = crc32(e.data) >>> 0, n = e.data.length;
+    // version 20, UTF-8 names, method 0 (stored), time 0, date 1980-01-01
+    const common = [...u16(20), ...u16(0x800), ...u16(0), ...u16(0), ...u16(33), ...u32(crc), ...u32(n), ...u32(n), ...u16(name.length), ...u16(0)];
+    parts.push(new Uint8Array([...u32(0x04034b50), ...common]), name, e.data);
+    dir.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...common, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset)]), name);
+    offset += 30 + name.length + n;
+  }
+  const dirSize = dir.reduce((a, x) => a + x.length, 0);
+  const end = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(entries.length), ...u16(entries.length), ...u32(dirSize), ...u32(offset), ...u16(0)]);
+  return concat([...parts, ...dir, end]);
+}
+async function unzip(bytes) {
+  const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), bad = () => new Error("not a readable ZIP file");
+  let end = bytes.length - 22;
+  while (end >= 0 && v.getUint32(end, true) !== 0x06054b50) end--;
+  if (end < 0) throw bad();
+  const out = [], dec = new TextDecoder();
+  let o = v.getUint32(end + 16, true);
+  for (let k = v.getUint16(end + 10, true); k > 0; k--) {
+    if (o + 46 > bytes.length || v.getUint32(o, true) !== 0x02014b50) throw bad();
+    const method = v.getUint16(o + 10, true), crc = v.getUint32(o + 16, true), packed = v.getUint32(o + 20, true), size = v.getUint32(o + 24, true);
+    const nameLen = v.getUint16(o + 28, true), local = v.getUint32(o + 42, true);
+    const name = dec.decode(bytes.subarray(o + 46, o + 46 + nameLen));
+    o += 46 + nameLen + v.getUint16(o + 30, true) + v.getUint16(o + 32, true);
+    if (name.endsWith("/") || /(^|\/)(__MACOSX\/|\.)/.test(name)) continue;       // folders and the extras of some packers
+    if (size > 8e6) throw new Error(name + ": too large for the module");
+    const start = local + 30 + v.getUint16(local + 26, true) + v.getUint16(local + 28, true);
+    let data = bytes.slice(start, start + packed);
+    if (method === 8) data = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+    else if (method !== 0) throw new Error(name + ": packed in a way the page cannot read");
+    if (data.length !== size || (crc32(data) >>> 0) !== crc) throw new Error(name + ": damaged in the ZIP file");
+    out.push({ name, data });
+  }
+  return out;
+}
+// What a ZIP file holds, checked before anything is written: one set, complete, its sounds in the module's format.
+function setFromZip(entries, fileName) {
+  const jsons = entries.filter((e) => /(^|\/)set\.json$/.test(e.name));
+  if (jsons.length !== 1) throw new Error(jsons.length ? "the file holds more than one set: upload one at a time" : "no set.json in the file: it is not a sound set");
+  const prefix = jsons[0].name.slice(0, -"set.json".length), files = new Map();
+  for (const e of entries) {
+    const name = e.name.startsWith(prefix) ? e.name.slice(prefix.length) : "";
+    if (name === "set.json" || /^(name|start|horn|shift|idle|loaded|layer_[1-8])\.wav$/.test(name)) files.set(name, e.data);
+  }
+  let j;
+  try { j = JSON.parse(new TextDecoder().decode(files.get("set.json"))); } catch (e) { throw new Error("set.json is broken"); }
+  const need = ["name.wav", "start.wav", "horn.wav", "shift.wav"];
+  if (j.type !== "synth") {
+    if (Array.isArray(j.layers)) need.push(...j.layers.map((l) => String(l.file))); else need.push("idle.wav", "loaded.wav");
+  }
+  const missing = need.filter((n) => !files.has(n));
+  if (missing.length) throw new Error("the set is not complete, missing: " + missing.join(", "));
+  for (const [name, data] of files) if (name !== "set.json" && !parseModuleWav(data)) throw new Error(name + " is not a WAV in the module's format (22 050 Hz, 16 bit, mono)");
+  const source = prefix.split("/").filter(Boolean).pop() || fileName.replace(/\.zip$/i, "");
+  return { json: j, files, source };
+}
+// the folder for an uploaded set: its own number if free, else a free one; nothing on the module is overwritten
+function folderFor(source, name) {
+  const m = /^(\d\d)(?:_(.*))?$/.exec(source), own = m && !usedIndices(null).has(m[1]);
+  const index = own ? m[1] : firstFreeIndex();
+  if (!index) throw new Error("no free set number left");
+  return { folder: index + "_" + (slug(m ? m[2] || "" : source) || slug(String(name || "")) || "set"), was: m && !own ? m[1] : null };
+}
+async function setToZip(folder) {
+  const files = await link.files(folder);
+  progressStart(files.reduce((a, f) => a + f.bytes, 0), { t: "readProgText", b: "readBar", box: "readProg" });
+  const entries = [];
+  let done = 0;
+  for (const f of files) {
+    entries.push({ name: folder + "/" + f.name, data: await link.get(`/sets/${folder}/${f.name}`, (n) => progressSet(done + n, "Reading " + f.name)) });
+    done += f.bytes; progressSet(done, "Reading " + f.name);
+  }
+  await link.bye();
+  return zipStore(entries);
+}
+function saveFile(name, bytes) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([bytes], { type: "application/zip" }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+async function downloadSet(folder) {
+  await guarded(async () => {
+    $("readProgText").textContent = "Reading " + folder + " from the module..."; $("readProg").classList.remove("hidden");
+    const zip = await setToZip(folder);
+    saveFile(folder + ".zip", zip);
+    log(`downloaded ${folder} as ${folder}.zip (${kB(zip.length)})`, "ok");
+    notify(`Done: ${folder}.zip is saved (in the browser's downloads).`);
+  });
+  $("readProgText").textContent = ""; $("readProg").classList.add("hidden");
+}
+async function uploadSet(bytes, fileName) {
+  let folder = null;
+  await guarded(async () => {
+    const set = setFromZip(await unzip(bytes), fileName);
+    const where = folderFor(set.source, set.json.name);
+    const names = [...set.files.keys()].sort((a, b) => (a === "set.json") - (b === "set.json"));   // set.json last
+    const total = names.reduce((a, n) => a + set.files.get(n).length, 0);
+    info = await link.info();
+    if (total > (+info.free || 0)) throw new Error(`not enough room: ${kB(total)} needed, ${kB(+info.free)} free`);
+    progressStart(total, { t: "readProgText", b: "readBar", box: "readProg" });
+    const dir = "/sets/" + where.folder;
+    let sent = 0;
+    try {
+      for (const n of names) {
+        await link.put(`${dir}/${n}`, set.files.get(n), (k) => progressSet(sent + k, "Writing " + n));
+        sent += set.files.get(n).length;
+      }
+    } catch (e) {
+      try { await link.rm(dir); } catch (again) {}                       // no half a set left behind
+      throw e;
+    }
+    await link.bye();
+    folder = where.folder;
+    const note = where.was ? ` Number ${where.was} was taken, so it is ${folder.slice(0, 2)}; if its spoken name says the number, change it with Edit.` : "";
+    log(`uploaded ${fileName} as ${folder} (${kB(total)}).${note}`, "ok");
+    notify(`Done: the set ${folder} is on the module.${note}`);
+  });
+  $("readProgText").textContent = ""; $("readProg").classList.add("hidden");
+  if (folder) await refresh();
+  return folder;
 }
 
 // ------------------------------------------------------------------ editor
@@ -2117,6 +2255,8 @@ $("btnDisconnect").onclick = disconnect;
 $("pinBox").onsubmit = (e) => { e.preventDefault(); const pin = $("pinInput").value.trim(); if (pin) endPin(pin); };
 $("btnPinCancel").onclick = () => endPin(null);
 $("btnRefresh").onclick = refresh;
+$("btnUpload").onclick = () => $("zipFile").click();
+$("zipFile").onchange = async () => { const f = $("zipFile").files[0]; $("zipFile").value = ""; if (f) await uploadSet(new Uint8Array(await f.arrayBuffer()), f.name); };
 $("btnFw").onclick = () => $("fwFile").click();
 $("btnFwOnline").onclick = updateFromPublished;
 $("fwVersion").onchange = () => { published = versions[+$("fwVersion").value] || null; renderFirmware(); };
@@ -2295,6 +2435,31 @@ async function selftest() {
       check(document.querySelectorAll("#setRows .chosen").length === 1 && !$("markHint").classList.contains("hidden"),
             "another chosen set gets the dot and its explanation");
       stopPlay();
+    }
+
+    // ---- a set as a ZIP file: download, upload, refusals
+    {
+      const first = sets[0].folder, before = sets.length;
+      const zip = await setToZip(first), entries = await unzip(zip);
+      const onModule = (await link.files(first)).map((f) => first + "/" + f.name).sort().join();
+      check(entries.map((e) => e.name).sort().join() === onModule, "Download: the ZIP holds the files of the set");
+      const added = await uploadSet(zip, first + ".zip");
+      check(!!added && added !== first && added.slice(3) === first.slice(3) && sets.length === before + 1, "Upload: the set gets a free number, nothing overwritten: " + added);
+      const a = await link.get(`/sets/${first}/start.wav`), c = await link.get(`/sets/${added}/start.wav`);
+      check(a.length === c.length && a.every((x, i) => x === c[i]), "the uploaded sound is the same");
+      await removeSet(added);
+      const refusedZip = async (list) => (await uploadSet(zipStore(list), "x.zip")) === null && sets.length === before;
+      check(await refusedZip(entries.filter((e) => !e.name.endsWith("set.json"))), "a ZIP without set.json is refused");
+      check(await refusedZip(entries.filter((e) => !e.name.endsWith("start.wav"))), "an incomplete set is refused");
+      check(await refusedZip(entries.map((e) => e.name.endsWith("start.wav") ? { name: e.name, data: new Uint8Array(100) } : e)), "a sound in a wrong format is refused");
+      const bytes = new TextEncoder().encode("abc".repeat(200));
+      const packed = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
+      const z = zipStore([{ name: "a.txt", data: packed }]), v = new DataView(z.buffer);
+      const cd = v.getUint32(z.length - 6, true);                          // make the stored entry a deflated one
+      v.setUint16(8, 8, true); v.setUint16(cd + 10, 8, true);
+      v.setUint32(cd + 16, crc32(bytes) >>> 0, true); v.setUint32(cd + 24, bytes.length, true);
+      check(new TextDecoder().decode((await unzip(z))[0].data) === "abc".repeat(200), "a compressed ZIP is read");
+      check(share(516 * 1024, 4882432) === "11 %" && share(100, 4882432) === "<1 %" && share(1, 0) === "", "the share of the memory a set takes");
     }
 
     // ---- a read that arrives damaged is repeated
