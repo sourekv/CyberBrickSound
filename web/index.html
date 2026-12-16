@@ -132,8 +132,7 @@ details.guide li { margin-bottom: 4px; }
       <li><em>Only if no port appears:</em> close other tabs and programs that use it; if that does not help, hold the button
         <strong>B</strong> on the module, press and release <strong>R</strong>, release <strong>B</strong>.</li>
       <li>When the dialog asks whether to <strong>erase the device</strong>, leave the box unticked: erasing is not needed.</li>
-      <li>After the install unplug the module and plug it in again, then <strong>Connect over USB</strong>. USB alone gives no sound:
-        the amplifier is powered by the receiver.</li>
+      <li><strong class="warn">USB alone gives no sound:</strong> the amplifier is powered by the receiver.</li>
     </ul>
     <div id="newButton"><span class="hint">Loading the installer...</span></div>
     <p class="hint" style="margin:10px 0 0">The firmware is free software, GNU GPL v3 or later:
@@ -396,7 +395,7 @@ details.guide li { margin-bottom: 4px; }
 <script>
 "use strict";
 const RATE = 22050;
-const PAGE_VERSION = "2026-12-08 d (the newest firmware version is marked latest)";   // shown in the log, to tell a cached old page from a new one
+const PAGE_VERSION = "2026-12-16 a (first install: no unplugging needed after the install)";   // shown in the log, to tell a cached old page from a new one
 const CHUNK = 3072;                       // bytes per @w line (4096 base64 characters, set_link.h)
 const SPEAKER_BOX_EQ = [                  // LAB_EQ (firmware/include/engine_lab_data.h): the 30 ml box, 40 mm speaker
   [1.10869112, -2.21738224, 1.10869112, -1.92739111, 0.928925821],

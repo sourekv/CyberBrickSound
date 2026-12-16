@@ -67,7 +67,7 @@ the job is the same as on a developer's computer.
   the box **Firmware**.
 - The name and the volume (NVS) stay, unless the user chooses to erase the whole flash.
 - If no port appears: hold **B**, press and release **R**, release **B**; close other programs and tabs that hold the port.
-- After the install: unplug and plug in again, then **Connect over USB**. The amplifier is powered from the receiver, so USB alone gives no sound.
+- Warning on the page: the amplifier is powered from the receiver, so USB alone gives no sound. No step after the install.
 - Desktop Chrome and Edge only (Web Serial).
 
 ## Licences

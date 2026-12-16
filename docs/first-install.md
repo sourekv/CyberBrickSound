@@ -15,7 +15,8 @@ cannot tell them apart), a USB-C data cable and **Chrome or Edge** on a computer
    press and release **R**, release **B**.
 3. Choose **Install CB SND**. The dialog asks "Do you want to erase the device before installing CB SND?": leave the box **unticked**.
    Erasing is not needed, and on a used module it also removes its name and volume. Confirm; it takes about 2 minutes.
-4. Unplug the module and plug it in again, then **Connect over USB** on the same page: it shows the version and eight sets.
+
+**USB alone gives no sound:** the amplifier is powered by the receiver.
 
 **The install overwrites everything on the module.** To only update a module that works, use the box **Firmware** instead.
 
