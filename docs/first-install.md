@@ -18,8 +18,7 @@ cannot tell them apart), a USB-C data cable and **Chrome or Edge** on a computer
 
 **USB alone gives no sound:** the amplifier is powered by the receiver.
 
-**The install overwrites everything on the module.** To only update a module that works, use the box **Firmware** instead.
-
+**The install overwrites everything on the module.**
 Next: "Check that it works" (the sound) and "What next" below.
 
 ## With PlatformIO
