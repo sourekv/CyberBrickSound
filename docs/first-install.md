@@ -16,9 +16,8 @@ cannot tell them apart), a USB-C data cable and **Chrome or Edge** on a computer
 3. Choose **Install CB SND**. The dialog asks "Do you want to erase the device before installing CB SND?": leave the box **unticked**.
    Erasing is not needed, and on a used module it also removes its name and volume. Confirm; it takes about 2 minutes.
 
-**USB alone gives no sound:** the amplifier is powered by the receiver.
+**The install overwrites everything on the module.** **USB alone gives no sound:** the amplifier is powered by the receiver.
 
-**The install overwrites everything on the module.**
 Next: "Check that it works" (the sound) and "What next" below.
 
 ## With PlatformIO
